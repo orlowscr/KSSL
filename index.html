@@ -93,6 +93,25 @@ summary{cursor:pointer;padding:12px 14px;font:400 18px/1.3 "Lilita One",sans-ser
 section[hidden]{display:none}
 .sec{margin-top:34px}
 .note{color:var(--mute);font-size:13px;margin-top:10px}
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;background:var(--panel);border:3px solid var(--gold);border-radius:18px;padding:12px 18px;margin-bottom:14px;box-shadow:0 5px 0 var(--gold-d)}
+.clock .lbl{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.otc{font:400 clamp(26px,3.2vw,40px)/1.05 "Lilita One",sans-serif;color:var(--gold);text-shadow:0 3px 0 #0009}
+.pk{font-weight:800;color:var(--ink)}
+.last{flex:1;font-weight:700;font-size:17px}
+.board{table-layout:fixed;min-width:760px}
+.board th{text-align:center;font-size:clamp(12px,1.05vw,16px);padding:8px 4px;line-height:1.15}
+.board th img{display:block;width:24px;height:24px;border-radius:7px;margin:0 auto 4px;object-fit:cover}
+.board td{text-align:center;padding:5px 4px;font-weight:700;font-size:clamp(12px,1vw,15px);line-height:1.2;height:clamp(34px,4.2vh,46px);vertical-align:middle}
+.board th:first-child{width:72px}.board td.rd{color:var(--gold);font:400 15px/1 "Lilita One",sans-serif;width:64px;white-space:nowrap}
+.board td.now{box-shadow:inset 0 0 0 3px var(--gold);background:#fbd00018;color:var(--gold)}
+.board td.mii{color:#bcd6ff}
+.avh{margin:18px 0 8px}
+.avail{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 8px}
+.avail span{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:3px 8px;background:var(--panel);border-radius:8px;border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avail .cp{color:var(--gold)}
+.sw{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid #fff6}
+body.tv .sub,body.tv .sync{display:none}body.tv .top{padding-top:10px}body.tv .logo{width:52px;border-width:3px;box-shadow:0 3px 0 var(--red-d),0 0 0 4px var(--red)}body.tv h1{font-size:30px}body.tv nav{margin:10px 0 8px}body.tv header{padding-bottom:18px}body.tv header::after{height:18px}body.tv main{padding-top:14px}body.tv footer{display:none}
+body.tv .wrap{max-width:none;padding:0 24px}body.tv .clock{padding:8px 16px;margin-bottom:10px}body.tv .board td{height:clamp(30px,3.6vh,42px);padding:3px 4px}body.tv .board th{padding:5px 4px}body.tv .avh{margin:10px 0 6px;font-size:18px}body.tv .avail{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:3px 6px}body.tv .avail span{font-size:13px;padding:2px 7px}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
 @media(max-width:600px){.bracket{grid-template-columns:1fr}table{font-size:14px}th,td{padding:8px}.hide-s{display:none}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack tr{border-bottom:2px solid var(--line)}.brand{gap:12px}}
 @media(prefers-reduced-motion:reduce){nav a{transition:none}nav a:hover{transform:none}}
@@ -104,7 +123,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
     <div class="brand"><img class="logo" src="https://cdn.discordapp.com/icons/1329513753934299480/62c936fd8753a20443be0e6833bd7c6d.webp?size=256" alt="KSSL logo" onerror="this.remove()"><div><h1 id="title">KSSL <span>League Hub</span></h1><p class="sub">Mario Super Sluggers fantasy league</p></div></div>
     <div class="sync" id="freshWrap"><span id="fresh">Loading…</span></div>
   </div>
-  <nav aria-label="Pages"><a href="#rosters" data-v="rosters">Rosters</a><a href="#waivers" data-v="waivers">Waivers</a><a href="#standings" data-v="standings">Scores &amp; Standings</a></nav>
+  <nav aria-label="Pages"><a href="#rosters" data-v="rosters">Rosters</a><a href="#waivers" data-v="waivers">Waivers</a><a href="#standings" data-v="standings">Scores &amp; Standings</a><a href="#draft" data-v="draft">Draft Board</a></nav>
 </div></header>
 <main class="wrap">
   <section id="v-rosters"><h2>Rosters</h2><p class="lede">Every team's current roster, in draft order. Free-agent pickups are listed last.</p><div id="rosters"></div></section>
@@ -112,6 +131,11 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
     <div class="tools"><input type="search" id="q" placeholder="Search a character or chemistry partner" aria-label="Search waivers">
       <button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="Captain" aria-pressed="false">Captains</button><button class="chip" data-f="Player" aria-pressed="false">Players</button><button class="chip" data-f="Mii" aria-pressed="false">Miis</button></div>
     <div class="scroll"><table class="stack"><thead><tr><th>Character</th><th>Type</th><th>Good chemistry</th></tr></thead><tbody id="waivers"></tbody></table></div>
+  </section>
+  <section id="v-draft" hidden>
+    <div class="clock"><div><div class="lbl">On the clock</div><div class="otc" id="otc">–</div><div class="pk" id="pk"></div></div><div class="last"><div class="lbl">Last pick</div><div id="lastPick">–</div></div><button class="chip" id="fsBtn" type="button">Full screen</button></div>
+    <div class="scroll"><table class="board" id="board"></table></div>
+    <h3 class="avh" id="availH">Available players</h3><div class="avail" id="avail"></div>
   </section>
   <section id="v-standings" hidden><h2>Scores &amp; Standings</h2><p class="lede">Top two in each conference make the playoffs. The 1 seed hosts.</p>
     <div class="two" id="standings"></div>
@@ -131,7 +155,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
 <script>
 {
 const SHEET="1tJvRc-p20Pv9I-n5BDxyaeKBmYZR_iqJLs-0D4bZiUU";
-const SRC={info:["Setup","B4:B6"],teams:["Setup","B10:F17"],pool:["Character Pool","B4:M98"],standings:["Schedule","B2:G9"],calc:["Schedule","P2:AE9"],games:["Schedule","A13:D84"],po:["Schedule","P98"]};
+const SRC={info:["Setup","B4:B6"],teams:["Setup","B10:F17"],slots:["Setup","A10:A17"],pool:["Character Pool","B4:M98"],standings:["Schedule","B2:G9"],calc:["Schedule","P2:AE9"],games:["Schedule","A13:D84"],po:["Schedule","P98"]};
 const REFRESH_MS=60000;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -140,9 +164,9 @@ let data=JSON.parse($("snap").textContent), filter="all", lastJson="";
 
 function model(R){
   const league=g(R.setup,0,1)||"KSSL", c1=g(R.setup,1,1)||"Conference 1", c2=g(R.setup,2,1)||"Conference 2";
-  const teams=[];for(let i=6;i<14;i++){const t=g(R.setup,i,1);if(t)teams.push({name:t,mgr:g(R.setup,i,2),conf:g(R.setup,i,3),stadium:g(R.setup,i,4),captain:g(R.setup,i,5)})}
+  const teams=[];for(let i=6;i<14;i++){const t=g(R.setup,i,1);if(t)teams.push({slot:+g(R.setup,i,0)||teams.length+1,name:t,mgr:g(R.setup,i,2),conf:g(R.setup,i,3),stadium:g(R.setup,i,4),captain:g(R.setup,i,5)})}
   const calc={};(R.calc||[]).slice(1).forEach(r=>{if(r[0])calc[r[0]]={W:+r[1]||0,L:+r[2]||0,cW:+r[3]||0,RF:+r[4]||0,RA:+r[5]||0,RD:+r[6]||0,pct:+r[7]||0,streak:r[11]||"",cL:+r[12]||0}});
-  const pool={};(R.pool||[]).forEach(r=>{if(r[0])pool[r[6]||r[0]]={name:r[0],type:r[1],color:r[2],good:r[3],status:r[11],team:r[10]}});
+  const pool={};(R.pool||[]).forEach(r=>{if(r[0])pool[r[6]||r[0]]={name:r[0],type:r[1],color:r[2],good:r[3],status:r[11],team:r[10],round:+r[8]||0,pick:+r[9]||0,shown:r[6]||r[0]}});
   const rost={};teams.forEach(t=>rost[t.name]=(R.pool||[]).map((r,i)=>({n:r[6]||r[0],t:r[10],k:+r[9]||1000+i})).filter(p=>p.t===t.name).sort((a,b)=>a.k-b.k).map(p=>p.n));
   const stand=[];(R.standings||[]).slice(1).forEach((r,i)=>{if(r[1])stand.push({team:r[1],rec:r[2],cs:r[3],ls:r[4],rd:r[5],pct:r[6],conf:i<4?c1:c2})});
   const weeks=[];let cur=null;(R.games||[]).forEach(r=>{const a=r[0]||"";if(/^Week/i.test(a)){cur={label:(a.match(/Week\s*\d+/i)||[a])[0],games:[]};weeks.push(cur);return}
@@ -186,14 +210,33 @@ function render(){
   $("results").innerHTML=M.weeks.map((w,i)=>{const played=w.games.filter(x=>score(x.res)).length;
     return `<details ${i===Math.max(lastPlayed,0)?"open":""}><summary>${esc(w.label)} <span style="color:var(--mute);font-weight:600">· ${played}/${w.games.length} played</span></summary><div class="res">${w.games.map(x=>{const s=score(x.res);const a=s?(s[0]>s[1]?"w":"l"):"",b=s?(s[1]>s[0]?"w":"l"):"";
       return `<div><span class="${a}">${esc(x.away)}</span><span class="sc">${s?s[0]+" - "+s[1]:"@"}</span><span class="${b}">${esc(x.home)}</span></div>`}).join("")}</div></details>`}).join("");
+  renderDraft(M);
   $("fresh").textContent=data.syncedAt?"Live from the league sheet · checked "+new Date(data.syncedAt).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"Loading the latest from the league sheet…";
 }
 
-function route(){const v=(location.hash||"#rosters").slice(1);const ok=["rosters","waivers","standings"].includes(v)?v:"rosters";
+const MII={"Red":"#e53935","Orange":"#fb8c00","Yellow":"#fdd835","Light Green":"#9ccc65","Dark Green":"#2e7d32","Dark Blue":"#2747c4","Light Blue":"#4fc3f7","Pink":"#f48fb1","Purple":"#8e24aa","Brown":"#795548","White":"#f5f5f5","Black":"#1b1b1b"};
+function renderDraft(M){
+  const bySlot=[];M.teams.forEach(t=>bySlot[t.slot]=t);
+  const grid=Array.from({length:9},()=>Array(9).fill(null));let made=0,last=null;
+  Object.values(M.pool).forEach(p=>{if(!p.pick||!p.round)return;const o=p.pick-(p.round-1)*8;const sl=p.round%2?o:9-o;if(p.round<=9&&sl>=1&&sl<=8){grid[p.round-1][sl]=p;made++;if(!last||p.pick>last.pick)last=p}});
+  const n=made+1,r=Math.ceil(n/8),o=(n-1)%8+1,sl=r%2?o:9-o,done=made>=72;
+  const logo=t=>t?`<img src="${/mkc/i.test(t.conf)?"assets/mkc.png":"assets/slc.png"}" alt="">`:"";
+  $("otc").textContent=done?"Draft complete":((bySlot[sl]||{}).name||"Slot "+sl);
+  $("pk").textContent=done?"All 72 picks are in":`Pick ${n} of 72 · Round ${r}`;
+  $("lastPick").textContent=last?`#${last.pick} ${last.shown} to ${(bySlot[last.round%2?last.pick-(last.round-1)*8:9-(last.pick-(last.round-1)*8)]||{}).name||""}`:"No picks yet";
+  let h=`<thead><tr><th>Round</th>${[1,2,3,4,5,6,7,8].map(s=>`<th>${logo(bySlot[s])}${esc((bySlot[s]||{}).name||"Slot "+s)}</th>`).join("")}</tr></thead><tbody>`;
+  for(let i=0;i<9;i++){h+=`<tr><td class="rd">${i+1} ${i%2?"←":"→"}</td>`;for(let s=1;s<=8;s++){const p=grid[i][s];const now=!done&&i+1===r&&s===sl;h+=`<td class="${now?"now":""}${p&&p.type==="Mii"?" mii":""}">${p?esc(p.shown):now?"On the clock":""}</td>`}h+=`</tr>`}
+  $("board").innerHTML=h+`</tbody>`;
+  const av=Object.values(M.pool).filter(p=>p.status==="Available");
+  $("availH").textContent=`Available players (${av.length})`;
+  $("avail").innerHTML=av.map(p=>{const sw=p.type==="Mii"?`<i class="sw" style="background:${MII[p.color]||"#888"}"></i>`:"";return `<span class="${p.type==="Captain"?"cp":""}" title="${esc(p.good)}">${sw}${esc(p.shown)}</span>`}).join("");
+}
+function route(){const v=(location.hash||"#rosters").slice(1);const ok=["rosters","waivers","standings","draft"].includes(v)?v:"rosters";document.body.classList.toggle("tv",ok==="draft");
   document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="v-"+ok);
   document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===ok?"page":"false"))}
 addEventListener("hashchange",route);
 $("q").addEventListener("input",render);
+$("fsBtn").addEventListener("click",()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}});
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render()}));
 route();render();
 
@@ -206,8 +249,8 @@ async function grab([sheet,range]){
   const u=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(sheet)}&range=${range}&t=${Date.now()}`;
   const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(r.status);
   const txt=await r.text();if(/^\s*</.test(txt))throw new Error("not shared");return parseCSV(txt)}
-function shape(x){const pad=rows=>rows.map(r=>[""].concat(r));
-  return {setup:[["League name",g(x.info,0,0)],["Conference 1",g(x.info,1,0)],["Conference 2",g(x.info,2,0)],[],[],[]].concat(pad(x.teams)),
+function shape(x){const pad=rows=>rows.map(r=>[""].concat(r));x.teams=(x.teams||[]).map((r,i)=>r);const tr=pad(x.teams).map((r,i)=>{r[0]=g(x.slots,i,0);return r});
+  return {setup:[["League name",g(x.info,0,0)],["Conference 1",g(x.info,1,0)],["Conference 2",g(x.info,2,0)],[],[],[]].concat(tr),
     pool:x.pool,standings:[[]].concat(pad(x.standings)),calc:[[]].concat(x.calc),games:x.games,po:g(x.po,0,0)}}
 let loading=false;
 async function refresh(){if(loading)return;loading=true;
@@ -217,7 +260,8 @@ async function refresh(){if(loading)return;loading=true;
     else{data.syncedAt=Date.now();$("fresh").textContent="Live from the league sheet · checked "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}
   }catch(e){$("fresh").textContent=data.syncedAt?"Couldn't reach the sheet just now. Showing the last update.":"Couldn't reach the league sheet. Showing the starting snapshot."}
   finally{loading=false}}
-refresh();setInterval(()=>{if(document.visibilityState==="visible")refresh()},REFRESH_MS);
+let lastPull=0;const _r=refresh;refresh=async()=>{lastPull=Date.now();return _r()};
+refresh();setInterval(()=>{if(document.visibilityState!=="visible")return;const fast=location.hash==="#draft";if(fast||Date.now()-lastPull>=REFRESH_MS)refresh()},10000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh()});
 }
 </script>
