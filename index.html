@@ -112,6 +112,36 @@ section[hidden]{display:none}
 .sw{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid #fff6}
 body.tv .sub,body.tv .sync{display:none}body.tv .top{padding-top:10px}body.tv .logo{width:52px;border-width:3px;box-shadow:0 3px 0 var(--red-d),0 0 0 4px var(--red)}body.tv h1{font-size:30px}body.tv nav{margin:10px 0 8px}body.tv header{padding-bottom:18px}body.tv header::after{height:18px}body.tv main{padding-top:14px}body.tv footer{display:none}
 body.tv .wrap{max-width:none;padding:0 24px}body.tv .clock{padding:8px 16px;margin-bottom:10px}body.tv .board td{height:clamp(30px,3.6vh,42px);padding:3px 4px}body.tv .board th{padding:5px 4px}body.tv .avh{margin:10px 0 6px;font-size:18px}body.tv .avail{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:3px 6px}body.tv .avail span{font-size:13px;padding:2px 7px}
+.lu-top{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.lu-top label{display:grid;gap:4px;font-weight:800;font-size:13px;color:var(--mute);flex:1 1 180px}
+.lu-top select,.lu-top input{font:600 16px "Nunito",sans-serif;color:var(--ink);background:var(--panel);border:3px solid var(--line);border-radius:12px;padding:9px 12px;min-height:48px}
+.lu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}
+@media(max-width:860px){.lu{grid-template-columns:1fr}}
+.lu-card{background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 0 #0008}
+.lu-h{font:400 20px/1 "Lilita One",sans-serif;letter-spacing:.4px;margin:2px 4px 10px;color:var(--gold)}
+.bench-h{margin-top:14px;color:var(--mute)}
+.order{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.order li{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#22306a,#1a2452);border:3px solid #0006;border-radius:12px;padding:6px 8px;cursor:pointer;min-height:48px;box-shadow:0 3px 0 #0008;user-select:none}
+.order li.sel{border-color:var(--gold);background:linear-gradient(180deg,#4a3b08,#2e2405)}
+.order li:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.order .num{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,var(--gold) 45%,var(--gold-d));color:#4a3500;font:400 16px/1 "Lilita One",sans-serif}
+.bench .num{background:var(--panel2);color:var(--mute)}
+.order .who{flex:1;font-weight:800}
+.order select{font:400 15px "Lilita One",sans-serif;letter-spacing:.4px;color:#fff;background:var(--red);border:2px solid #fff4;border-radius:10px;padding:6px 8px;min-height:40px;width:74px}
+.order select.empty{background:var(--panel2);color:var(--mute)}
+.order .mv{display:flex;flex-direction:column;gap:2px}
+.order .mv button{font:700 12px/1 sans-serif;color:var(--ink);background:#0006;border:0;border-radius:6px;width:30px;height:20px;cursor:pointer}
+#field{width:100%;height:auto;display:block}
+#field .pos{cursor:pointer}
+#field .pos:focus-visible circle{stroke:var(--gold);stroke-width:4}
+#field text{font-family:"Lilita One",sans-serif;pointer-events:none}
+.lu-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:10px;flex-wrap:wrap}
+.go{font:400 20px/1 "Lilita One",sans-serif;letter-spacing:.6px;color:#fff;background:var(--red);border:3px solid #fff3;border-radius:14px;padding:12px 22px;min-height:50px;cursor:pointer;box-shadow:0 5px 0 var(--red-d)}
+.go:disabled{opacity:.6;cursor:wait}
+.lu-msg{margin-top:10px;font-weight:800;min-height:1.4em}
+.lu-msg.ok{color:var(--good)}.lu-msg.err{color:#ff8a80}
+.sub-card ol{margin:6px 0 0;padding-left:22px}.sub-card li{font-size:14px;font-weight:700;margin:2px 0}
+.sub-card .when{color:var(--mute);font-size:12px}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
 @media(max-width:600px){.bracket{grid-template-columns:1fr}table{font-size:14px}th,td{padding:8px}.hide-s{display:none}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack tr{border-bottom:2px solid var(--line)}.brand{gap:12px}}
 @media(prefers-reduced-motion:reduce){nav a{transition:none}nav a:hover{transform:none}}
@@ -123,7 +153,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
     <div class="brand"><img class="logo" src="https://cdn.discordapp.com/icons/1329513753934299480/62c936fd8753a20443be0e6833bd7c6d.webp?size=256" alt="KSSL logo" onerror="this.remove()"><div><h1 id="title">KSSL <span>League Hub</span></h1><p class="sub">Mario Super Sluggers fantasy league</p></div></div>
     <div class="sync" id="freshWrap"><span id="fresh">Loading…</span></div>
   </div>
-  <nav aria-label="Pages"><a href="#rosters" data-v="rosters">Rosters</a><a href="#waivers" data-v="waivers">Waivers</a><a href="#standings" data-v="standings">Scores &amp; Standings</a><a href="#draft" data-v="draft">Draft Board</a></nav>
+  <nav aria-label="Pages"><a href="#rosters" data-v="rosters">Rosters</a><a href="#waivers" data-v="waivers">Waivers</a><a href="#standings" data-v="standings">Scores &amp; Standings</a><a href="#draft" data-v="draft">Draft Board</a><a href="#lineup" data-v="lineup">Lineups</a></nav>
 </div></header>
 <main class="wrap">
   <section id="v-rosters"><h2>Rosters</h2><p class="lede">Every team's current roster, in draft order. Free-agent pickups are listed last.</p><div id="rosters"></div></section>
@@ -136,6 +166,22 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
     <div class="clock"><div><div class="lbl">On the clock</div><div class="otc" id="otc">–</div><div class="pk" id="pk"></div></div><div class="last"><div class="lbl">Last pick</div><div id="lastPick">–</div></div><button class="chip" id="fsBtn" type="button">Full screen</button></div>
     <div class="scroll"><table class="board" id="board"></table></div>
     <h3 class="avh" id="availH">Available players</h3><div class="avail" id="avail"></div>
+  </section>
+  <section id="v-lineup" hidden><h2>Lineup Card</h2><p class="lede">Set your batting order and fielding positions, then submit it for the week.</p>
+    <div class="lu-top">
+      <label>Team<select id="luTeam"></select></label>
+      <label>Week<select id="luWeek"></select></label>
+      <label>Your name<input id="luBy" autocomplete="name" placeholder="Manager"></label>
+      <label>Team PIN<input id="luPin" inputmode="numeric" autocomplete="off" placeholder="If your league uses one"></label>
+    </div>
+    <div class="lu">
+      <div class="lu-card"><div class="lu-h">Batting order</div><ol class="order" id="order"></ol><div class="lu-h bench-h">Bench</div><ol class="order bench" id="bench"></ol>
+        <p class="hint">Tap a player, then tap another player to swap them, or tap a position on the field to move them there.</p></div>
+      <div class="lu-card field-card"><div class="lu-h">Field</div><svg id="field" viewBox="0 10 400 384" role="img" aria-label="Baseball field with positions"></svg>
+        <div class="lu-actions"><button class="chip" id="luReset" type="button">Reset</button><button class="go" id="luSubmit" type="button">Submit lineup</button></div>
+        <div class="lu-msg" id="luMsg" role="status"></div></div>
+    </div>
+    <div class="sec"><h2 id="subH">Submitted lineups</h2><div class="grid" id="subs"></div></div>
   </section>
   <section id="v-standings" hidden><h2>Scores &amp; Standings</h2><p class="lede">Top two in each conference make the playoffs. The 1 seed hosts.</p>
     <div class="two" id="standings"></div>
@@ -155,7 +201,10 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
 <script>
 {
 const SHEET="1tJvRc-p20Pv9I-n5BDxyaeKBmYZR_iqJLs-0D4bZiUU";
-const SRC={info:["Setup","B4:B6"],teams:["Setup","B10:F17"],slots:["Setup","A10:A17"],pool:["Character Pool","B4:M98"],standings:["Schedule","B2:G9"],calc:["Schedule","P2:AE9"],games:["Schedule","A13:D84"],po:["Schedule","P98"]};
+const SRC={info:["Setup","B4:B6"],teams:["Setup","B10:F17"],slots:["Setup","A10:A17"],pool:["Character Pool","B4:M98"],standings:["Schedule","B2:G9"],calc:["Schedule","P2:AE9"],games:["Schedule","A13:D84"],po:["Schedule","P98"],lineups:["Lineups","A2:N600"]};
+const OPTIONAL={lineups:1};
+// Paste the Apps Script web app URL here to switch on lineup submissions.
+const LINEUP_ENDPOINT="";
 const REFRESH_MS=60000;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -210,7 +259,7 @@ function render(){
   $("results").innerHTML=M.weeks.map((w,i)=>{const played=w.games.filter(x=>score(x.res)).length;
     return `<details ${i===Math.max(lastPlayed,0)?"open":""}><summary>${esc(w.label)} <span style="color:var(--mute);font-weight:600">· ${played}/${w.games.length} played</span></summary><div class="res">${w.games.map(x=>{const s=score(x.res);const a=s?(s[0]>s[1]?"w":"l"):"",b=s?(s[1]>s[0]?"w":"l"):"";
       return `<div><span class="${a}">${esc(x.away)}</span><span class="sc">${s?s[0]+" - "+s[1]:"@"}</span><span class="${b}">${esc(x.home)}</span></div>`}).join("")}</div></details>`}).join("");
-  renderDraft(M);
+  renderDraft(M);luRender(M);
   $("fresh").textContent=data.syncedAt?"Live from the league sheet · checked "+new Date(data.syncedAt).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"Loading the latest from the league sheet…";
 }
 
@@ -231,7 +280,89 @@ function renderDraft(M){
   $("availH").textContent=`Available players (${av.length})`;
   $("avail").innerHTML=av.map(p=>{const sw=p.type==="Mii"?`<i class="sw" style="background:${MII[p.color]||"#888"}"></i>`:"";return `<span class="${p.type==="Captain"?"cp":""}" title="${esc(p.good)}">${sw}${esc(p.shown)}</span>`}).join("");
 }
-function route(){const v=(location.hash||"#rosters").slice(1);const ok=["rosters","waivers","standings","draft"].includes(v)?v:"rosters";document.body.classList.toggle("tv",ok==="draft");
+const POS=["P","C","1B","2B","3B","SS","LF","CF","RF"];
+const SPOT={P:[200,232],C:[200,338],"1B":[284,212],"2B":[248,160],SS:[152,160],"3B":[116,212],LF:[78,96],CF:[200,50],RF:[322,96]};
+let LU={team:"",week:"",order:[],pos:{},sel:-1,base:""};
+const WEEKS=["1","2","3","4","5","6","7","8","9","10","CC","F"];
+function luKey(){return "kssl-lu:"+LU.team+":"+LU.week}
+function luSave(){try{localStorage.setItem(luKey(),JSON.stringify({order:LU.order,pos:LU.pos}))}catch(e){}}
+function parseSub(row){return{when:row[0],week:String(row[1]||""),team:row[2],by:row[3],order:row.slice(4,13).map(c=>{const m=/^(.*)\s\(([^)]+)\)$/.exec(c||"");return m?{name:m[1],pos:m[2]}:{name:c||"",pos:""}}),bench:(row[13]||"").split(",").map(x=>x.trim()).filter(Boolean)}}
+function latestSubs(M,week){const out={};(data.ranges.lineups||[]).forEach(r=>{if(!r[2])return;const s=parseSub(r);if(s.week===week)out[s.team]=s});return out}
+function luLoad(M,force){
+  const roster=(M.rost[LU.team]||[]).slice();
+  let st=null;try{st=JSON.parse(localStorage.getItem(luKey())||"null")}catch(e){}
+  const sub=latestSubs(M,LU.week)[LU.team];
+  if(!force&&st&&st.order&&st.order.length===roster.length&&st.order.every(n=>roster.includes(n))){LU.order=st.order;LU.pos=st.pos||{}}
+  else if(!force&&sub&&sub.order.every(o=>roster.includes(o.name))){LU.order=sub.order.map(o=>o.name).concat(roster.filter(n=>!sub.order.some(o=>o.name===n)));LU.pos={};sub.order.forEach(o=>LU.pos[o.name]=o.pos)}
+  else{LU.order=roster;LU.pos={};roster.slice(0,9).forEach((n,i)=>LU.pos[n]=POS[i])}
+  LU.sel=-1;
+}
+function luSwap(i,j){if(i===j)return;const a=LU.order[i],b=LU.order[j];LU.order[i]=b;LU.order[j]=a;
+  if((i<9)!==(j<9)){const top=i<9?a:b,bot=i<9?b:a;LU.pos[bot]=LU.pos[top];delete LU.pos[top]}luSave()}
+function luSetPos(i,p){const name=LU.order[i];if(i>=9||!name)return;const holder=LU.order.slice(0,9).find(n=>LU.pos[n]===p&&n!==name);if(holder)LU.pos[holder]=LU.pos[name]||"";LU.pos[name]=p;luSave()}
+function luRender(M){
+  const tSel=$("luTeam"),wSel=$("luWeek");
+  const tNames=M.teams.map(t=>t.name);
+  if(tSel.dataset.k!==tNames.join("|")){tSel.innerHTML=tNames.map(n=>`<option>${esc(n)}</option>`).join("");tSel.dataset.k=tNames.join("|");let saved="";try{saved=localStorage.getItem("kssl-lu-team")||""}catch(e){}if(tNames.includes(saved))tSel.value=saved}
+  if(!wSel.options.length)wSel.innerHTML=WEEKS.map(w=>`<option value="${w}">${w==="CC"?"Conf. Championship":w==="F"?"Finals":"Week "+w}</option>`).join("");
+  const key=tSel.value+"|"+wSel.value+"|"+(M.rost[tSel.value]||[]).join(",");
+  if(LU.base!==key){LU.team=tSel.value;LU.week=wSel.value;LU.base=key;luLoad(M,false)}
+  const row=(n,i)=>{const p=LU.pos[n]||"";const isTop=i<9;return `<li tabindex="0" data-i="${i}" class="${LU.sel===i?"sel":""}"><span class="num">${isTop?i+1:"–"}</span><span class="who">${esc(n)}</span>${isTop?`<select data-i="${i}" class="${p?"":"empty"}" aria-label="Position for ${esc(n)}"><option value="">–</option>${POS.map(x=>`<option ${x===p?"selected":""}>${x}</option>`).join("")}</select><span class="mv"><button type="button" data-up="${i}" aria-label="Move up">▲</button><button type="button" data-dn="${i}" aria-label="Move down">▼</button></span>`:""}</li>`};
+  if(!LU.order.length){$("order").innerHTML=`<li class="empty" style="cursor:default">No players on this team yet.</li>`;$("bench").innerHTML=""}
+  else{$("order").innerHTML=LU.order.slice(0,9).map(row).join("");const b=LU.order.slice(9);$("bench").innerHTML=b.length?b.map((n,k)=>row(n,k+9)).join(""):`<li style="cursor:default;color:var(--mute)">Nobody on the bench</li>`}
+  // field
+  const who={};LU.order.slice(0,9).forEach(n=>{if(LU.pos[n])who[LU.pos[n]]=n});
+  let f=`<path d="M200 352 L18 170 A258 258 0 0 1 382 170 Z" fill="#2f8f3a" stroke="#1d5e25" stroke-width="4"/>
+  ${[0,1,2,3,4,5].map(k=>`<path d="M200 352 L${18+k*61} ${170-Math.round(Math.sin(Math.PI*k/6)*95)}" stroke="#ffffff10" stroke-width="22"/>`).join("")}
+  <path d="M200 340 L296 238 Q200 120 104 238 Z" fill="#b5713b"/>
+  <path d="M200 312 L262 250 L200 188 L138 250 Z" fill="#3aa24a"/>
+  <circle cx="200" cy="250" r="16" fill="#b5713b"/><rect x="194" y="246" width="12" height="4" fill="#fff"/>
+  ${[[262,250],[200,188],[138,250]].map(([x,y])=>`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="#fff" transform="rotate(45 ${x} ${y})"/>`).join("")}
+  <path d="M193 312 h14 v6 l-7 7 l-7 -7z" fill="#fff"/>`;
+  const selName=LU.sel>=0&&LU.sel<9?LU.order[LU.sel]:null;
+  POS.forEach(p=>{const [x,y]=SPOT[p];const n=who[p];const hot=selName&&LU.pos[selName]===p;
+    f+=`<g class="pos" tabindex="0" role="button" data-p="${p}" aria-label="${p}${n?": "+esc(n):": empty"}"><circle cx="${x}" cy="${y}" r="19" fill="${n?"#e52521":"#1c2650"}" stroke="${hot?"#fbd000":"#fff"}" stroke-width="${hot?5:3}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" fill="#fff">${p}</text>${n?`<text x="${x}" y="${y+36}" text-anchor="middle" font-size="13" fill="#fff" stroke="#0b1024" stroke-width="4" paint-order="stroke">${esc(n.length>16?n.slice(0,15)+"…":n)}</text>`:""}</g>`});
+  $("field").innerHTML=f;
+  // submitted lineups
+  const subs=latestSubs(M,LU.week);
+  $("subH").textContent=`Submitted lineups · ${LU.week==="CC"?"Conf. Championship":LU.week==="F"?"Finals":"Week "+LU.week}`;
+  $("subs").innerHTML=M.teams.map(t=>{const s=subs[t.name];return `<article class="card sub-card" style="--c:${/mkc/i.test(t.conf)?"var(--mkc)":"var(--slc)"}"><div class="hd"><h3>${esc(t.name)}</h3></div>${s?`<div class="when">Submitted ${esc(s.when)}${s.by?" by "+esc(s.by):""}</div><ol>${s.order.map(o=>`<li>${esc(o.name)} <span style="color:var(--gold)">${esc(o.pos)}</span></li>`).join("")}</ol>`:`<div class="empty">Not submitted yet.</div>`}</article>`}).join("");
+}
+document.addEventListener("click",e=>{
+  const v=$("v-lineup");if(v.hidden)return;
+  const up=e.target.closest("[data-up]"),dn=e.target.closest("[data-dn]");
+  if(up){const i=+up.dataset.up;if(i>0)luSwap(i,i-1);LU.sel=-1;render();return}
+  if(dn){const i=+dn.dataset.dn;if(i<LU.order.length-1)luSwap(i,i+1);LU.sel=-1;render();return}
+  if(e.target.closest("select"))return;
+  const li=e.target.closest(".order li[data-i]");
+  if(li){const i=+li.dataset.i;if(LU.sel<0)LU.sel=i;else if(LU.sel===i)LU.sel=-1;else{luSwap(LU.sel,i);LU.sel=-1}render();return}
+  const g=e.target.closest("#field .pos");
+  if(g){const p=g.dataset.p;if(LU.sel>=0&&LU.sel<9){luSetPos(LU.sel,p);LU.sel=-1}else{const i=LU.order.slice(0,9).findIndex(n=>LU.pos[n]===p);LU.sel=i>=0?i:-1}render()}
+});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".order li[data-i],#field .pos")){e.preventDefault();e.target.click()}});
+document.addEventListener("change",e=>{
+  if(e.target.matches(".order select")){luSetPos(+e.target.dataset.i,e.target.value);render()}
+  if(e.target.id==="luTeam"){try{localStorage.setItem("kssl-lu-team",e.target.value)}catch(x){}render()}
+  if(e.target.id==="luWeek")render();
+});
+$("luReset").addEventListener("click",()=>{const M=model(data.ranges);luLoad(M,true);luSave();render()});
+$("luSubmit").addEventListener("click",async()=>{
+  const msg=$("luMsg");msg.className="lu-msg";
+  const top=LU.order.slice(0,9);
+  if(top.length<9){msg.className="lu-msg err";msg.textContent="You need 9 players to submit a lineup.";return}
+  const used=top.map(n=>LU.pos[n]).filter(Boolean);const miss=POS.filter(p=>!used.includes(p));
+  if(miss.length){msg.className="lu-msg err";msg.textContent="Every position needs a player. Missing: "+miss.join(", ");return}
+  if(!LINEUP_ENDPOINT){msg.className="lu-msg err";msg.textContent="Lineup submissions aren't switched on yet. Ask the commissioner.";return}
+  const btn=$("luSubmit");btn.disabled=true;btn.textContent="Submitting…";
+  try{
+    const r=await fetch(LINEUP_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({team:LU.team,week:LU.week,by:$("luBy").value.trim(),pin:$("luPin").value.trim(),order:top.map(n=>({name:n,pos:LU.pos[n]})),bench:LU.order.slice(9)})});
+    const j=await r.json();
+    if(j.ok){msg.className="lu-msg ok";msg.textContent="Lineup submitted. It will show below within a minute.";setTimeout(refresh,4000)}
+    else{msg.className="lu-msg err";msg.textContent=j.error||"The lineup wasn't saved. Try again."}
+  }catch(err){msg.className="lu-msg err";msg.textContent="Couldn't reach the lineup service. Check your connection and try again."}
+  finally{btn.disabled=false;btn.textContent="Submit lineup"}
+});
+function route(){const v=(location.hash||"#rosters").slice(1);const ok=["rosters","waivers","standings","draft","lineup"].includes(v)?v:"rosters";document.body.classList.toggle("tv",ok==="draft");
   document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="v-"+ok);
   document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===ok?"page":"false"))}
 addEventListener("hashchange",route);
@@ -251,10 +382,10 @@ async function grab([sheet,range]){
   const txt=await r.text();if(/^\s*</.test(txt))throw new Error("not shared");return parseCSV(txt)}
 function shape(x){const pad=rows=>rows.map(r=>[""].concat(r));x.teams=(x.teams||[]).map((r,i)=>r);const tr=pad(x.teams).map((r,i)=>{r[0]=g(x.slots,i,0);return r});
   return {setup:[["League name",g(x.info,0,0)],["Conference 1",g(x.info,1,0)],["Conference 2",g(x.info,2,0)],[],[],[]].concat(tr),
-    pool:x.pool,standings:[[]].concat(pad(x.standings)),calc:[[]].concat(x.calc),games:x.games,po:g(x.po,0,0)}}
+    pool:x.pool,standings:[[]].concat(pad(x.standings)),calc:[[]].concat(x.calc),games:x.games,po:g(x.po,0,0),lineups:x.lineups||[]}}
 let loading=false;
 async function refresh(){if(loading)return;loading=true;
-  try{const keys=Object.keys(SRC);const vals=await Promise.all(keys.map(k=>grab(SRC[k])));
+  try{const keys=Object.keys(SRC);const vals=await Promise.all(keys.map(k=>OPTIONAL[k]?grab(SRC[k]).catch(()=>[]):grab(SRC[k])));
     const x={};keys.forEach((k,i)=>x[k]=vals[i]);const json=JSON.stringify(x);
     if(json!==lastJson){lastJson=json;data={syncedAt:Date.now(),ranges:shape(x)};render()}
     else{data.syncedAt=Date.now();$("fresh").textContent="Live from the league sheet · checked "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}
