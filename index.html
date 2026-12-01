@@ -145,7 +145,7 @@ function model(R){
   const pool={};(R.pool||[]).forEach(r=>{if(r[0])pool[r[6]||r[0]]={name:r[0],type:r[1],color:r[2],good:r[3],status:r[11],team:r[10]}});
   const rost={};teams.forEach(t=>rost[t.name]=(R.pool||[]).map((r,i)=>({n:r[6]||r[0],t:r[10],k:+r[9]||1000+i})).filter(p=>p.t===t.name).sort((a,b)=>a.k-b.k).map(p=>p.n));
   const stand=[];(R.standings||[]).slice(1).forEach((r,i)=>{if(r[1])stand.push({team:r[1],rec:r[2],cs:r[3],ls:r[4],rd:r[5],pct:r[6],conf:i<4?c1:c2})});
-  const weeks=[];let cur=null;(R.games||[]).forEach(r=>{const a=r[0]||"";if(/^Week/i.test(a)){cur={label:a.replace(/:\s*/,": ").replace(/\((.*)\)/,"$1"),games:[]};weeks.push(cur);return}
+  const weeks=[];let cur=null;(R.games||[]).forEach(r=>{const a=r[0]||"";if(/^Week/i.test(a)){cur={label:(a.match(/Week\s*\d+/i)||[a])[0],games:[]};weeks.push(cur);return}
     if(cur&&r[1]&&r[3]&&r[1]!=="AWAY")cur.games.push({away:r[1],res:(r[2]||"").trim(),home:r[3]})});
   const P=String(R.po||"").split("|");const po=[0,5,10].map(o=>({date:P[o]||"",title:P[o+1]||"",away:P[o+2]||"",res:P[o+3]||"",home:P[o+4]||""}));
   return {league,c1,c2,teams,calc,pool,rost,stand,weeks,po,champ:P[15]||""};
@@ -179,7 +179,7 @@ function render(){
       return `<tr class="${+s.cs<=2?"in":""}"><td><span class="seed">${esc(s.cs)}</span></td><td><b>${esc(s.team)}</b></td><td class="num">${c.W??0}-${c.L??0}</td><td class="num">${c.cW??0}-${c.cL??0}</td><td class="num">${esc(s.pct)}</td><td class="num">${rd>0?"+"+rd:rd}</td><td class="num hide-s">${c.RF??0}</td><td class="num hide-s">${c.RA??0}</td><td class="num">${esc(c.streak||"–")}</td></tr>`}).join("")}</tbody></table></div></div>`}).join("");
   // playoffs
   const box=p=>{const s=score(p.res);const aw=s&&s[0]>s[1],hw=s&&s[1]>s[0];
-    const lg=/finals/i.test(p.title)?"":`<img src="${/mkc/i.test(p.title)?"assets/mkc.png":"assets/slc.png"}" alt="">`;return `<div class="game"><div class="lbl">${lg}${esc(p.title)} · ${esc(p.date)}</div><div class="row ${aw?"w":""}"><span>${esc(p.away||"TBD")}</span><span>${s?s[0]:""}</span></div><div class="row ${hw?"w":""}"><span>${esc(p.home||"TBD")}</span><span>${s?s[1]:""}</span></div></div>`};
+    const lg=/finals/i.test(p.title)?"":`<img src="${/mkc/i.test(p.title)?"assets/mkc.png":"assets/slc.png"}" alt="">`;return `<div class="game"><div class="lbl">${lg}${esc(p.title)}</div><div class="row ${aw?"w":""}"><span>${esc(p.away||"TBD")}</span><span>${s?s[0]:""}</span></div><div class="row ${hw?"w":""}"><span>${esc(p.home||"TBD")}</span><span>${s?s[1]:""}</span></div></div>`};
   $("playoffs").innerHTML=`<div class="bracket">${box(M.po[0])}${box(M.po[1])}${box(M.po[2])}</div><div class="champ">★ Champion: <span>${esc(M.champ&&M.champ!=="TBD"?M.champ:"To be decided")}</span></div><p class="note">Until the regular season ends, the matchups show the current top two seeds.</p>`;
   // results
   const lastPlayed=M.weeks.reduce((a,w,i)=>w.games.some(x=>score(x.res))?i:a,-1);
