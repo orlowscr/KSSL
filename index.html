@@ -5,95 +5,104 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KSSL League Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a clean league office at night, quiet and easy to scan.
-   IDEA: the dugout lineup card: every team's card pinned in one place.
-   PICTURE: the roster cards themselves, then the standings table.
-   COLOUR and TYPE: near-black ground, Mario red accent, star gold for seeds; Lilita One titles, Nunito Sans text.
-   LAYOUT: header with three tabs; one view at a time; cards in a grid, tables full width. */
-:root{color-scheme:dark;--bg:#0e1014;--panel:#161a21;--panel2:#1c212a;--line:#272d38;--ink:#e9ecf1;--mute:#8d95a5;--red:#ef4b4b;--gold:#ffc53d;--slc:#ffd966;--mkc:#ef9a9a;--good:#5bd38a}
+/* VOICE: a ballpark under the night sky, bright and playful but easy to scan.
+   IDEA: a Mario Super Sluggers lineup board: chunky buttons, coin-gold seeds, grass and dirt under the header.
+   PICTURE: the league logo and conference badges up top, team cards as the main picture.
+   COLOUR and TYPE: night-blue ground, Mario red, coin gold, grass green; Lilita One titles with a 3D drop, Nunito text.
+   LAYOUT: header scene with logo and tabs, then one view at a time: card grid, searchable list, standings tables. */
+:root{color-scheme:dark;--bg:#0b1024;--bg2:#121a38;--panel:#151d3b;--panel2:#1c2650;--line:#2a3669;--ink:#f4f6ff;--mute:#a3acd1;--red:#e52521;--red-d:#8e0f0c;--gold:#fbd000;--gold-d:#b88a00;--grass:#43b047;--grass-d:#2a7a2e;--dirt:#9c5a2b;--slc:#ef8f8f;--mkc:#ffd966;--good:#43b047}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;color:var(--ink);font:16px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 72% 9%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 30%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 88% 34%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 25% 6%,#fff5 50%,transparent 51%),linear-gradient(180deg,var(--bg2),var(--bg) 420px);background-repeat:no-repeat;background-color:var(--bg);min-height:100vh}
+html{background:var(--bg)}
 a{color:inherit}
-header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#151821,var(--bg))}
+header{position:relative;padding-bottom:30px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(180deg,var(--grass) 0 9px,var(--grass-d) 9px 12px,transparent 12px),repeating-linear-gradient(90deg,var(--dirt) 0 46px,#87481f 46px 48px),var(--dirt);border-top:3px solid #2b6e2e}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-top:28px}
-h1{font:400 clamp(32px,5vw,46px)/1.05 "Lilita One",sans-serif;margin:0;letter-spacing:.5px}
-h1 span{color:var(--red)}
-.sub{color:var(--mute);margin:6px 0 0;font-size:15px}
-.sync{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;flex-wrap:wrap}
-.sync button{font:inherit;font-weight:800;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
-.sync button:hover{border-color:var(--red)}
-.sync button:focus-visible,nav a:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-nav{display:flex;gap:6px;margin-top:22px;overflow-x:auto}
-nav a{flex:none;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:10px 10px 0 0;color:var(--mute);border-bottom:3px solid transparent;min-height:44px}
-nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
-main{padding:28px 0 64px}
-h2{font:400 28px/1.1 "Lilita One",sans-serif;margin:0 0 6px;letter-spacing:.3px}
-h3{font-size:17px;margin:0}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-top:26px}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{width:clamp(64px,9vw,92px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 5px 0 var(--red-d),0 0 0 7px var(--red);background:var(--panel)}
+h1{font:400 clamp(32px,5.2vw,52px)/1 "Lilita One",sans-serif;margin:0;letter-spacing:1px;color:#fff;text-shadow:0 4px 0 var(--red-d),0 0 1px #000}
+h1 span{color:var(--gold);text-shadow:0 4px 0 var(--gold-d)}
+.sub{color:var(--mute);margin:8px 0 0;font-size:15px;font-weight:700}
+.sync{color:var(--mute);font-size:14px;font-weight:700;background:#0008;border:2px solid var(--line);border-radius:999px;padding:6px 14px}
+nav{display:flex;gap:10px;margin:22px 0 18px;overflow-x:auto;padding:4px 2px 8px}
+nav a{flex:none;text-decoration:none;font:400 18px/1 "Lilita One",sans-serif;letter-spacing:.5px;padding:12px 20px;border-radius:14px;color:var(--ink);background:var(--panel2);border:3px solid #0006;box-shadow:0 5px 0 #0009;min-height:44px;transition:transform .08s}
+nav a:hover{transform:translateY(-2px)}
+nav a[aria-current=page]{background:var(--red);box-shadow:0 5px 0 var(--red-d);border-color:#fff3}
+nav a:focus-visible,input:focus-visible,.chip:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{padding:30px 0 70px}
+h2{font:400 32px/1.1 "Lilita One",sans-serif;margin:0 0 6px;letter-spacing:.6px;text-shadow:0 3px 0 #0009}
+h3{font:400 21px/1.15 "Lilita One",sans-serif;margin:0;letter-spacing:.4px}
 .lede{color:var(--mute);margin:0 0 22px}
-.conf{display:flex;align-items:center;gap:10px;margin:28px 0 14px;font-weight:800;font-size:18px}
+.conf{display:flex;align-items:center;gap:12px;margin:30px 0 14px;font:400 26px/1 "Lilita One",sans-serif;letter-spacing:.6px}
 .conf:first-of-type{margin-top:8px}
-.dot{width:12px;height:12px;border-radius:50%;flex:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;border-top:4px solid var(--c,var(--line))}
-.card .meta{color:var(--mute);font-size:14px;margin:2px 0 10px}
-.rec{float:right;font-weight:800;font-size:14px;background:var(--panel2);border-radius:8px;padding:2px 8px;font-variant-numeric:tabular-nums}
-.cap{font-size:14px;margin-bottom:8px}.cap b{color:var(--gold)}
-ol.ros{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-ol.ros li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.conf img{width:52px;height:52px;border-radius:14px;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 0 #0009}
+.dot{width:16px;height:16px;border-radius:50%;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--panel);border:3px solid var(--c,var(--line));border-radius:18px;padding:0 16px 12px;box-shadow:0 6px 0 #0008;overflow:hidden}
+.card .hd{display:flex;align-items:center;gap:10px;margin:0 -16px 10px;padding:12px 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,var(--panel2)),var(--panel2))}
+.card .hd img{width:34px;height:34px;border-radius:10px;object-fit:cover;border:2px solid #fff}
+.card .hd h3{flex:1}
+.card .meta{color:var(--mute);font-size:14px;margin:0 0 8px}
+.rec{font:400 16px/1 "Lilita One",sans-serif;background:#0007;border-radius:10px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.cap{font-size:14px;margin-bottom:8px;font-weight:700}.cap b{color:var(--gold)}
+ol.ros{list-style:none;margin:0;padding:0}
+ol.ros li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:2px dotted var(--line);font-size:15px;font-weight:600}
 ol.ros li:last-child{border-bottom:0}
-ol.ros .n{color:var(--mute);width:22px;flex:none;font-variant-numeric:tabular-nums}
+ol.ros .n{color:var(--gold);width:24px;flex:none;font:400 15px/1.5 "Lilita One",sans-serif}
 ol.ros .nm{flex:1}
 .tag{font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;white-space:nowrap;align-self:center}
-.t-mii{background:#23314a;color:#9cc2ff}.t-cap{background:#3a2f12;color:var(--gold)}
+.t-mii{background:#20407a;color:#bcd6ff}.t-cap{background:var(--gold);color:#3a2a00}
 .empty{color:var(--mute);font-size:14px;padding:10px 0}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-input[type=search]{flex:1 1 260px;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
-.chip{font:inherit;font-weight:800;font-size:14px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
-.chip[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:800;background:var(--panel2)}
+input[type=search]{flex:1 1 260px;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:3px solid var(--line);border-radius:14px;padding:10px 14px;min-height:48px}
+.chip{font:400 16px/1 "Lilita One",sans-serif;letter-spacing:.4px;color:var(--ink);background:var(--panel2);border:3px solid #0006;border-radius:14px;padding:10px 16px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 #0009}
+.chip[aria-pressed=true]{background:var(--gold);color:#3a2a00;box-shadow:0 4px 0 var(--gold-d)}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:3px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 0 #0008}
+th,td{padding:10px 12px;text-align:left;border-bottom:2px solid var(--line);vertical-align:top}
+th{font:400 14px/1.2 "Lilita One",sans-serif;letter-spacing:.4px;color:var(--gold);background:var(--panel2)}
 tr:last-child td{border-bottom:0}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 td.chem{color:var(--mute);font-size:14px}
-tr.in td:first-child{box-shadow:inset 3px 0 0 var(--good)}
-.seed{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--panel2);font-weight:800;font-size:13px}
-tr.in .seed{background:var(--good);color:#0b1a11}
-.scroll{overflow-x:auto}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px}
-.bracket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
-.game{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.game .lbl{font-size:12px;font-weight:800;color:var(--mute);text-transform:none}
-.game .row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-weight:600}
+.seed{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--panel2);font:400 15px/1 "Lilita One",sans-serif;border:2px solid var(--line)}
+tr.in .seed{background:radial-gradient(circle at 35% 30%,#fff3b0,var(--gold) 45%,var(--gold-d));color:#4a3500;border-color:#fff8;box-shadow:0 3px 0 #0009}
+tr.in td{background:#43b04712}
+.scroll{overflow-x:auto;padding-bottom:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.bracket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.game{background:var(--panel);border:3px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 5px 0 #0008}
+.game .lbl{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--mute);margin-bottom:4px}
+.game .lbl img{width:26px;height:26px;border-radius:8px;object-fit:cover}
+.game .row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-weight:700}
 .game .row.w{color:var(--gold);font-weight:800}
-.champ{margin-top:12px;text-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;font-weight:800}
+.champ{margin-top:14px;text-align:center;background:linear-gradient(180deg,#3b2c00,#1d1600);border:3px solid var(--gold);border-radius:16px;padding:14px;font:400 22px/1.2 "Lilita One",sans-serif;letter-spacing:.5px;box-shadow:0 5px 0 var(--gold-d)}
 .champ span{color:var(--gold)}
-details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
-summary{cursor:pointer;padding:12px 14px;font-weight:800;min-height:44px}
+details{background:var(--panel);border:3px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;padding:12px 14px;font:400 18px/1.3 "Lilita One",sans-serif;letter-spacing:.4px;min-height:44px}
 .res{display:grid;gap:4px;padding:0 14px 12px;max-width:620px}
 .res div{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;font-size:15px}
-.res .sc{font-weight:800;font-variant-numeric:tabular-nums;color:var(--mute)}
+.res .sc{font:400 16px/1.5 "Lilita One",sans-serif;font-variant-numeric:tabular-nums;color:var(--mute)}
 .res .w{color:var(--ink);font-weight:800}.res .l{color:var(--mute)}
 .res div span:last-child{text-align:right}
-.how{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:26px}
-.how ol{margin:8px 0 0;padding-left:22px}.how li{margin:6px 0}
+.how{background:var(--panel);border:3px solid var(--gold);border-radius:18px;padding:18px 22px;margin-top:30px;box-shadow:0 6px 0 var(--gold-d)}
+.how ol{margin:10px 0 0;padding-left:22px}.how li{margin:6px 0}.how li::marker{color:var(--gold);font-weight:800}
 .how p{color:var(--mute);margin:10px 0 0;font-size:15px}
 section[hidden]{display:none}
-.sec{margin-top:30px}
+.sec{margin-top:34px}
 .note{color:var(--mute);font-size:13px;margin-top:10px}
-@media(max-width:600px){.bracket{grid-template-columns:1fr}table{font-size:14px}th,td{padding:8px}.hide-s{display:none}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
-@media(prefers-reduced-motion:no-preference){.card{transition:border-color .2s}.card:hover{border-color:#3a4150}}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
+@media(max-width:600px){.bracket{grid-template-columns:1fr}table{font-size:14px}th,td{padding:8px}.hide-s{display:none}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack tr{border-bottom:2px solid var(--line)}.brand{gap:12px}}
+@media(prefers-reduced-motion:reduce){nav a{transition:none}nav a:hover{transform:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="top">
-    <div><h1 id="title">KSSL <span>League Hub</span></h1><p class="sub">Mario Super Sluggers fantasy league</p></div>
-    <div class="sync"><span id="fresh">Loading…</span></div>
+    <div class="brand"><img class="logo" src="https://cdn.discordapp.com/icons/1329513753934299480/62c936fd8753a20443be0e6833bd7c6d.webp?size=256" alt="KSSL logo" onerror="this.remove()"><div><h1 id="title">KSSL <span>League Hub</span></h1><p class="sub">Mario Super Sluggers fantasy league</p></div></div>
+    <div class="sync" id="freshWrap"><span id="fresh">Loading…</span></div>
   </div>
   <nav aria-label="Pages"><a href="#rosters" data-v="rosters">Rosters</a><a href="#waivers" data-v="waivers">Waivers</a><a href="#standings" data-v="standings">Standings</a></nav>
 </div></header>
@@ -117,6 +126,7 @@ section[hidden]{display:none}
     </div>
   </section>
 </main>
+<footer>KSSL fan league site. Mario Super Sluggers is a Nintendo game; this site is not affiliated with Nintendo.</footer>
 <script id="snap" type="application/json">{"syncedAt":null,"ranges":{"setup":[["League name","KSSL Season 4"],["Conference 1","SLC"],["Conference 2","MKC"],["Draft night","Wed Jan 13, 2027"],[],["Draft Slot","Team","Manager","Conference","Home Stadium","Captain"],["1","Team 1","","SLC"],["2","Team 2","","SLC"],["3","Team 3","","SLC"],["4","Team 4","","SLC"],["5","Team 5","","MKC"],["6","Team 6","","MKC"],["7","Team 7","","MKC"],["8","Team 8","","MKC"]],"pool":[["Mario","Captain","","Luigi, Peach, Yoshi, Pianta, Noki, Red Mii","Bowser, Wario, Bowser Jr., King Boo","","Mario","","","","Team 2","Rostered"],["Luigi","Captain","","Mario, Daisy, Dark Green Mii","Waluigi, Boo, King Boo, Dry Bones, Bowser","","Luigi","","","","","Available"],["Peach","Captain","","Daisy, Mario, Toad, Toadette, Toadsworth, Pink Mii","Bowser, Birdo","","Peach","","","","","Available"],["Daisy","Captain","","Peach, Luigi, Birdo, Orange Mii","Hammer Bro","","Daisy","","","","","Available"],["Yoshi","Captain","","Birdo, Mario, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Baby DK, Light Green Mii","Magikoopa, Shy Guy, Boo, King Boo","","Yoshi","","","","","Available"],["Birdo","Captain","","Yoshi, Daisy, Shy Guy, Toadette, Petey Piranha, Pink Mii","Peach, Tiny Kong, Wario, Blooper, Waluigi","","Birdo","","","","","Available"],["Wario","Captain","","Waluigi, Yellow Mii","Mario, Birdo","","Wario","","","","","Available"],["Waluigi","Captain","","Wario, Purple Mii","Luigi, Birdo","","Waluigi","","","","","Available"],["Donkey Kong","Captain","","Diddy Kong, Dixie Kong, Funky Kong, Tiny Kong, Brown Mii","Kritter, King K. Rool","","Donkey Kong","","","","","Available"],["Diddy Kong","Captain","","Donkey Kong, Dixie Kong, Funky Kong, Tiny Kong","None","","Diddy Kong","","","","","Available"],["Bowser","Captain","","Bowser Jr., Dry Bones, Hammer Bro, Koopa Troopa, Paratroopa, Magikoopa, Black Mii","Mario, Luigi, Peach, Toad, Toadsworth, Toadette, Baby Peach, Baby Daisy, Baby Mario, Baby Luigi, Baby DK, King K. Rool","","Bowser","","","","","Available"],["Bowser Jr.","Captain","","Bowser, Koopa Troopa, Hammer Bro, Magikoopa, Black Mii","Mario, Pianta, Noki","","Bowser Jr.","","","","","Available"],["Red Yoshi","Player","","Birdo, Mario, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Baby DK, Red Mii","Magikoopa, Shy Guy, Boo, King Boo","","Red Yoshi","","","","","Available"],["Blue Yoshi","Player","","Birdo, Mario, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Baby DK, Dark Blue Mii","Magikoopa, Shy Guy, Boo, King Boo","","Blue Yoshi","","","","","Available"],["Yellow Yoshi","Player","","Birdo, Mario, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Baby DK, Yellow Mii","Magikoopa, Shy Guy, Boo, King Boo","","Yellow Yoshi","","","","","Available"],["Light Blue Yoshi","Player","","Birdo, Mario, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Baby DK, Light Blue Mii","Magikoopa, Shy Guy, Boo, King Boo","","Light Blue Yoshi","","","","","Available"],["Pink Yoshi","Player","","Birdo, Mario, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Baby DK, Pink Mii","Magikoopa, Shy Guy, Boo, King Boo","","Pink Yoshi","","","","","Available"],["Baby Mario","Player","","Yoshi, Baby Luigi, Baby Peach, Baby Daisy, Baby DK, Red Mii","Magikoopa, Shy Guy, Boo, King Boo, Bowser, Petey Piranha","","Baby Mario","","","","","Available"],["Baby Luigi","Player","","Yoshi, Baby Mario, Baby Peach, Baby Daisy, Baby DK, Dark Green Mii","None","","Baby Luigi","","","","","Available"],["Baby Peach","Player","","Yoshi, Baby Mario, Baby Luigi, Baby Daisy, Baby DK, Toad, Toadsworth, Pink Mii","Petey Piranha, Shy Guy, Boo, King Boo, Dry Bones, Bowser","","Baby Peach","","","","","Available"],["Baby Daisy","Player","","Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby DK, Orange Mii","Bowser, Petey Piranha, Boo, King Boo, Dry Bones","","Baby Daisy","","","","","Available"],["Baby DK","Player","","Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Dixie Kong, Funky Kong, Tiny Kong, Brown Mii","Bowser, King K. Rool, Kritter, Shy Guy, Petey Piranha","","Baby DK","","","","","Available"],["Red Toad","Player","","Peach, Toadette, Toadsworth, Pianta, Baby Peach, Red Mii","Bowser, Goomba, Paragoomba","","Red Toad","","","","","Available"],["Blue Toad","Player","","Peach, Toadette, Toadsworth, Pianta, Baby Peach, Dark Blue Mii","Bowser, Goomba, Paragoomba","","Blue Toad","","","","","Available"],["Yellow Toad","Player","","Peach, Toadette, Toadsworth, Pianta, Baby Peach, Yellow Mii","Bowser, Goomba, Paragoomba","","Yellow Toad","","","","","Available"],["Green Toad","Player","","Peach, Toadette, Toadsworth, Pianta, Baby Peach, Dark Green Mii","Bowser, Goomba, Paragoomba","","Green Toad","","","","","Available"],["Purple Toad","Player","","Peach, Toadette, Toadsworth, Pianta, Baby Peach, Purple Mii","Bowser, Goomba, Paragoomba","","Purple Toad","","","","","Available"],["Toadette","Player","","Peach, Birdo, Toad, Toadsworth, Noki, Pink Mii","None","","Toadette","","","","","Available"],["Toadsworth","Player","","Peach, Toad, Toadette, Pianta, Baby Peach, Brown Mii","Paratroopa, Goomba, Paragoomba, Bowser","","Toadsworth","","","","","Available"],["Blue Pianta","Player","","Mario, Noki, Toad, Toadsworth, Dark Blue Mii","Petey Piranha, Bowser Jr., Goomba","","Blue Pianta","","","","","Available"],["Red Pianta","Player","","Mario, Noki, Toad, Toadsworth, Red Mii","Petey Piranha, Bowser Jr., Goomba","","Red Pianta","","","","","Available"],["Yellow Pianta","Player","","Mario, Noki, Toad, Toadsworth, Yellow Mii","Petey Piranha, Bowser Jr., Goomba","","Yellow Pianta","","","","","Available"],["Blue Noki","Player","","Mario, Pianta, Toadette, Dark Blue Mii","Bowser Jr., Petey Piranha, Hammer Bro","","Blue Noki","","","","","Available"],["Red Noki","Player","","Mario, Pianta, Toadette, Red Mii","Bowser Jr., Petey Piranha, Hammer Bro","","Red Noki","","","","","Available"],["Green Noki","Player","","Mario, Pianta, Toadette, Dark Green Mii","Bowser Jr., Petey Piranha, Hammer Bro","","Green Noki","","","","","Available"],["Red Shy Guy","Player","","Birdo, Boo, Monty Mole, Red Mii","Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby DK","","Red Shy Guy","","","","","Available"],["Blue Shy Guy","Player","","Birdo, Boo, Monty Mole, Dark Blue Mii","Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby DK","","Blue Shy Guy","","","","","Available"],["Yellow Shy Guy","Player","","Birdo, Boo, Monty Mole, Yellow Mii","Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby DK","","Yellow Shy Guy","","","","","Available"],["Green Shy Guy","Player","","Birdo, Boo, Monty Mole, Dark Green Mii","Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby DK","","Green Shy Guy","","","","","Available"],["Grey Shy Guy","Player","","Birdo, Boo, Monty Mole, Black Mii","Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby DK","","Grey Shy Guy","","","","","Available"],["Green Koopa","Player","","Bowser, Bowser Jr., Paratroopa, Goomba, Dry Bones, Dark Green Mii","None","","Green Koopa","","","","","Available"],["Red Koopa","Player","","Bowser, Bowser Jr., Paratroopa, Goomba, Dry Bones, Red Mii","None","","Red Koopa","","","","","Available"],["Red Paratroopa","Player","","Bowser, Koopa Troopa, Paragoomba, Red Mii","Toadsworth","","Red Paratroopa","","","","","Available"],["Green Paratroopa","Player","","Bowser, Koopa Troopa, Paragoomba, Dark Green Mii","Toadsworth","","Green Paratroopa","","","","","Available"],["Green Kritter","Player","","King K. Rool, Dark Green Mii","Donkey Kong, Diddy Kong, Dixie Kong, Tiny Kong, Funky Kong, Baby DK","","Green Kritter","","","","","Available"],["Blue Kritter","Player","","King K. Rool, Dark Blue Mii","Donkey Kong, Diddy Kong, Dixie Kong, Tiny Kong, Funky Kong, Baby DK","","Blue Kritter","","","","","Available"],["Red Kritter","Player","","King K. Rool, Red Mii","Donkey Kong, Diddy Kong, Dixie Kong, Tiny Kong, Funky Kong, Baby DK","","Red Kritter","","","","","Available"],["Brown Kritter","Player","","King K. Rool, Brown Mii","Donkey Kong, Diddy Kong, Dixie Kong, Tiny Kong, Funky Kong, Baby DK","","Brown Kritter","","","","","Available"],["Blue Magikoopa","Player","","Bowser, Bowser Jr., Hammer Bro, Boo, Dark Blue Mii","Yoshi, Baby Mario, Baby Luigi","","Blue Magikoopa","","","","","Available"],["Red Magikoopa","Player","","Bowser, Bowser Jr., Hammer Bro, Boo, Red Mii","Yoshi, Baby Mario, Baby Luigi","","Red Magikoopa","","","","","Available"],["Green Magikoopa","Player","","Bowser, Bowser Jr., Hammer Bro, Boo, Dark Green Mii","Yoshi, Baby Mario, Baby Luigi","","Green Magikoopa","","","","","Available"],["Yellow Magikoopa","Player","","Bowser, Bowser Jr., Hammer Bro, Boo, Yellow Mii","Yoshi, Baby Mario, Baby Luigi","","Yellow Magikoopa","","","","","Available"],["Dry Bones","Player","","Bowser, Koopa Troopa, White Mii","Luigi, Dixie Kong, Baby Peach, Baby Daisy","","Dry Bones","","","","","Available"],["Green Dry Bones","Player","","Bowser, Koopa Troopa, Dark Green Mii","Luigi, Dixie Kong, Baby Peach, Baby Daisy","","Green Dry Bones","","","","","Available"],["Dark Dry Bones","Player","","Bowser, Koopa Troopa, Red Mii","Luigi, Dixie Kong, Baby Peach, Baby Daisy","","Dark Dry Bones","","","","","Available"],["Blue Dry Bones","Player","","Bowser, Koopa Troopa, Dark Blue Mii","Luigi, Dixie Kong, Baby Peach, Baby Daisy","","Blue Dry Bones","","","","","Available"],["Hammer Bro","Player","","Bowser, Bowser Jr., Magikoopa, Dark Green Mii","Daisy, Noki","","Hammer Bro","","","","","Available"],["Fire Bro","Player","","Bowser, Bowser Jr., Magikoopa, Red Mii","Daisy, Noki","","Fire Bro","","","","","Available"],["Boomerang Bro","Player","","Bowser, Bowser Jr., Magikoopa, Dark Blue Mii","Daisy, Noki","","Boomerang Bro","","","","","Available"],["Monty Mole","Player","","Goomba, Shy Guy, Paragoomba, Brown Mii","None","","Monty Mole","","","","","Available"],["Blooper","Player","","Boo, Petey Piranha, Wiggler, White Mii","Birdo","","Blooper","","","","","Available"],["Petey Piranha","Player","","Birdo, King Boo, Wiggler, Blooper, Light Green Mii","Pianta, Noki, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Baby DK","","Petey Piranha","","","","","Available"],["Wiggler","Player","","Blooper, Petey Piranha, King Boo, Yellow Mii","None","","Wiggler","","","","","Available"],["Goomba","Player","","Paragoomba, Monty Mole, Koopa Troopa, Brown Mii","Toad, Toadette, Toadsworth, Pianta","","Goomba","","","","","Available"],["Paragoomba","Player","","Goomba, Monty Mole, Paratroopa, Brown Mii","Toad, Toadette, Toadsworth","","Paragoomba","","","","","Available"],["Boo","Player","","King Boo, Shy Guy, Magikoopa, Blooper, White Mii","Luigi, Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy","","Boo","","","","","Available"],["King Boo","Player","","Petey Piranha, Boo, King K. Rool, Wiggler, White Mii","Mario, Luigi, Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy","","King Boo","","","","","Available"],["Dixie Kong","Player","","Donkey Kong, Diddy Kong, Funky Kong, Tiny Kong, Baby DK, Pink Mii","King K. Rool, Kritter, Dry Bones","","Dixie Kong","","","","","Available"],["Tiny Kong","Player","","Donkey Kong, Diddy Kong, Dixie Kong, Funky Kong, Baby DK, Light Blue Mii","Birdo, King K. Rool, Kritter","","Tiny Kong","","","","","Available"],["Funky Kong","Player","","Donkey Kong, Diddy Kong, Dixie Kong, Tiny Kong, Baby DK, Light Blue Mii","King K. Rool, Kritter","","Funky Kong","","","","","Available"],["King K. Rool","Player","","Kritter, King Boo, Dark Green Mii","Bowser, Donkey Kong, Diddy Kong, Dixie Kong, Tiny Kong, Funky Kong, Baby DK","","King K. Rool","","","","","Available"],["Red Mii 1","Mii","Red","Mario, Baby Mario, Red Yoshi, Red Toad, Red Pianta, Red Noki, Red Shy Guy, Red Koopa, Red Paratroopa, Red Kritter, Red Magikoopa, Dark Dry Bones, Fire Bro, other Red Miis","None","","Red Mii 1","","","","","Available"],["Red Mii 2","Mii","Red","Mario, Baby Mario, Red Yoshi, Red Toad, Red Pianta, Red Noki, Red Shy Guy, Red Koopa, Red Paratroopa, Red Kritter, Red Magikoopa, Dark Dry Bones, Fire Bro, other Red Miis","None","","Red Mii 2","","","","","Available"],["Orange Mii 1","Mii","Orange","Daisy, Baby Daisy, other Orange Miis","None","","Orange Mii 1","","","","","Available"],["Orange Mii 2","Mii","Orange","Daisy, Baby Daisy, other Orange Miis","None","","Orange Mii 2","","","","","Available"],["Yellow Mii 1","Mii","Yellow","Wario, Wiggler, Yellow Yoshi, Yellow Toad, Yellow Pianta, Yellow Shy Guy, Yellow Magikoopa, other Yellow Miis","None","","Yellow Mii 1","","","","","Available"],["Yellow Mii 2","Mii","Yellow","Wario, Wiggler, Yellow Yoshi, Yellow Toad, Yellow Pianta, Yellow Shy Guy, Yellow Magikoopa, other Yellow Miis","None","","Yellow Mii 2","","","","","Available"],["Light Green Mii 1","Mii","Light Green","Yoshi, Petey Piranha, other Light Green Miis","None","","Light Green Mii 1","","","","","Available"],["Light Green Mii 2","Mii","Light Green","Yoshi, Petey Piranha, other Light Green Miis","None","","Light Green Mii 2","","","","","Available"],["Dark Green Mii 1","Mii","Dark Green","Luigi, Baby Luigi, King K. Rool, Green Toad, Green Noki, Green Shy Guy, Green Koopa, Green Paratroopa, Green Kritter, Green Magikoopa, Green Dry Bones, Hammer Bro, other Dark Green Miis","None","","Dark Green Mii 1","","","","","Available"],["Dark Green Mii 2","Mii","Dark Green","Luigi, Baby Luigi, King K. Rool, Green Toad, Green Noki, Green Shy Guy, Green Koopa, Green Paratroopa, Green Kritter, Green Magikoopa, Green Dry Bones, Hammer Bro, other Dark Green Miis","None","","Dark Green Mii 2","","","","","Available"],["Dark Blue Mii 1","Mii","Dark Blue","Blue Yoshi, Blue Toad, Blue Pianta, Blue Noki, Blue Shy Guy, Blue Kritter, Blue Magikoopa, Blue Dry Bones, Boomerang Bro, other Dark Blue Miis","None","","Dark Blue Mii 1","","","","","Available"],["Dark Blue Mii 2","Mii","Dark Blue","Blue Yoshi, Blue Toad, Blue Pianta, Blue Noki, Blue Shy Guy, Blue Kritter, Blue Magikoopa, Blue Dry Bones, Boomerang Bro, other Dark Blue Miis","None","","Dark Blue Mii 2","","","","","Available"],["Light Blue Mii 1","Mii","Light Blue","Light Blue Yoshi, Tiny Kong, Funky Kong, other Light Blue Miis","None","","Light Blue Mii 1","","","","","Available"],["Light Blue Mii 2","Mii","Light Blue","Light Blue Yoshi, Tiny Kong, Funky Kong, other Light Blue Miis","None","","Light Blue Mii 2","","","","","Available"],["Pink Mii 1","Mii","Pink","Peach, Birdo, Baby Peach, Toadette, Dixie Kong, Pink Yoshi, other Pink Miis","None","","Pink Mii 1","","","","","Available"],["Pink Mii 2","Mii","Pink","Peach, Birdo, Baby Peach, Toadette, Dixie Kong, Pink Yoshi, other Pink Miis","None","","Pink Mii 2","","","","","Available"],["Purple Mii 1","Mii","Purple","Waluigi, Purple Toad, other Purple Miis","None","","Purple Mii 1","","","","","Available"],["Purple Mii 2","Mii","Purple","Waluigi, Purple Toad, other Purple Miis","None","","Purple Mii 2","","","","","Available"],["Brown Mii 1","Mii","Brown","Donkey Kong, Baby DK, Toadsworth, Goomba, Paragoomba, Monty Mole, Brown Kritter, other Brown Miis","None","","Brown Mii 1","","","","","Available"],["Brown Mii 2","Mii","Brown","Donkey Kong, Baby DK, Toadsworth, Goomba, Paragoomba, Monty Mole, Brown Kritter, other Brown Miis","None","","Brown Mii 2","","","","","Available"],["White Mii 1","Mii","White","Boo, King Boo, Blooper, Dry Bones, other White Miis","None","","White Mii 1","","","","","Available"],["White Mii 2","Mii","White","Boo, King Boo, Blooper, Dry Bones, other White Miis","None","","White Mii 2","","","","","Available"],["Black Mii 1","Mii","Black","Bowser, Bowser Jr., Grey Shy Guy, other Black Miis","None","","Black Mii 1","","","","","Available"],["Black Mii 2","Mii","Black","Bowser, Bowser Jr., Grey Shy Guy, other Black Miis","None","","Black Mii 2","","","","","Available"]],"standings":[["Conference:","Teams:","Record:","Conference Seed:","League Seed:","RD:","Win %:"],["SLC","Team 1","0-0","1","1","0","0.000"],["","Team 2","0-0","2","2","0","0.000"],["","Team 3","0-0","3","3","0","0.000"],["","Team 4","0-0","4","4","0","0.000"],["MKC","Team 5","0-0","1","5","0","0.000"],["","Team 6","0-0","2","6","0","0.000"],["","Team 7","0-0","3","7","0","0.000"],["","Team 8","0-0","4","8","0","0.000"]],"calc":[["Team","W","L","Conf W","RF","RA","RD","Win %","Tiebreak key","Conf seed","League seed","Streak","Conf L","Conf Win %","Tie group","H2H net"],["Team 1","0","0","0","0","0","0","0","100.5","1","1","","0","0","0","0"],["Team 2","0","0","0","0","0","0","0","100.5","2","2","","0","0","0","0"],["Team 3","0","0","0","0","0","0","0","100.5","3","3","","0","0","0","0"],["Team 4","0","0","0","0","0","0","0","100.5","4","4","","0","0","0","0"],["Team 5","0","0","0","0","0","0","0","100.5","1","5","","0","0","0","0"],["Team 6","0","0","0","0","0","0","0","100.5","2","6","","0","0","0","0"],["Team 7","0","0","0","0","0","0","0","100.5","3","7","","0","0","0","0"],["Team 8","0","0","0","0","0","0","0","100.5","4","8","","0","0","0","0"]],"games":[["Week 1: (Jan. 19/21)","AWAY","Results:","HOME"],["Conference Matches Week 1","Team 2","","Team 1"],["","Team 4","","Team 3"],["","Team 6","","Team 5"],["","Team 8","","Team 7"],[],[],["Week 2: (Jan. 26/28)","AWAY","Results:","HOME"],["Conference Matches Week 2","Team 3","","Team 1"],["","Team 2","","Team 4"],["","Team 7","","Team 5"],["","Team 6","","Team 8"],[],[],["Week 3: (Feb. 2/4)","AWAY","Results:","HOME"],["Cross-Conference Matches Week 1","Team 1","","Team 5"],["","Team 2","","Team 6"],["","Team 3","","Team 7"],["","Team 4","","Team 8"],[],[],["Week 4: (Feb. 9/11)","AWAY","Results:","HOME"],["Conference Matches Week 3","Team 4","","Team 1"],["","Team 3","","Team 2"],["","Team 8","","Team 5"],["","Team 7","","Team 6"],[],[],["Week 5: (Feb. 16/18)","AWAY","Results:","HOME"],["Cross-Conference Matches Week 2","Team 6","","Team 1"],["","Team 7","","Team 2"],["","Team 8","","Team 3"],["","Team 5","","Team 4"],[],[],["Week 6: (Feb. 23/25)","AWAY","Results:","HOME"],["Cross-Conference Matches Week 3","Team 1","","Team 7"],["","Team 2","","Team 8"],["","Team 3","","Team 5"],["","Team 4","","Team 6"],[],[],["TRADE DEADLINE (TUE. MAR. 2)"],[],["Week 7: (Mar. 2/4)","AWAY","Results:","HOME"],["Conference Matches Week 4","Team 1","","Team 2"],["","Team 3","","Team 4"],["","Team 5","","Team 6"],["","Team 7","","Team 8"],[],[],["Week 8: (Mar. 9/11)","AWAY","Results:","HOME"],["Cross-Conference Matches Week 4","Team 8","","Team 1"],["","Team 5","","Team 2"],["","Team 6","","Team 3"],["","Team 7","","Team 4"],[],[],["SPRING BREAK, NO GAMES (MAR. 15-21)"],[],["Week 9: (Mar. 23/25)","AWAY","Results:","HOME"],["Conference Matches Week 5","Team 1","","Team 3"],["","Team 4","","Team 2"],["","Team 5","","Team 7"],["","Team 8","","Team 6"],[],[],["Week 10: (Mar. 30/Apr. 1)","AWAY","Results:","HOME"],["Conference Matches Week 6","Team 1","","Team 4"],["","Team 2","","Team 3"],["","Team 5","","Team 8"],["","Team 6","","Team 7"]],"po":"Apr. 6/8|SLC CHAMPIONSHIP|Team 2||Team 1|Apr. 13/15|FINALS|TBD||TBD|Apr. 6/8|MKC CHAMPIONSHIP|Team 6||Team 5|TBD"}}</script>
 <script>
 {
@@ -145,12 +155,14 @@ function score(res){const m=/^(\d+)\s*-\s*(\d+)$/.exec(res||"");return m?[+m[1],
 function render(){
   const M=model(data.ranges);
   $("title").innerHTML=esc(M.league)+' <span>League Hub</span>';document.title=M.league+" Hub";
-  const col=c=>c===M.c1?"var(--slc)":"var(--mkc)";
+  const logoOf=c=>/slc/i.test(c)?"assets/slc.png":/mkc/i.test(c)?"assets/mkc.png":(c===M.c1?"assets/slc.png":"assets/mkc.png");
+  const col=c=>/mkc/i.test(c)?"var(--mkc)":/slc/i.test(c)?"var(--slc)":(c===M.c1?"var(--slc)":"var(--mkc)");
+  const confHd=cf=>`<div class="conf"><img src="${logoOf(cf)}" alt="">${esc(cf)}</div>`;
   // rosters
-  let h="";[M.c1,M.c2].forEach(cf=>{h+=`<div class="conf"><span class="dot" style="background:${col(cf)}"></span>${esc(cf)}</div><div class="grid">`;
+  let h="";[M.c1,M.c2].forEach(cf=>{h+=confHd(cf)+`<div class="grid">`;
     M.teams.filter(t=>t.conf===cf).forEach(t=>{const list=M.rost[t.name]||[],c=M.calc[t.name]||{W:0,L:0};
       const meta=[t.mgr&&"Manager: "+t.mgr,t.stadium].filter(Boolean).map(esc).join(" · ")||"&nbsp;";
-      h+=`<article class="card" style="--c:${col(cf)}"><span class="rec">${c.W}-${c.L}</span><h3>${esc(t.name)}</h3><div class="meta">${meta}</div>`;
+      h+=`<article class="card" style="--c:${col(cf)}"><div class="hd"><img src="${logoOf(cf)}" alt=""><h3>${esc(t.name)}</h3><span class="rec">${c.W}-${c.L}</span></div><div class="meta">${meta}</div>`;
       if(t.captain)h+=`<div class="cap"><b>★</b> Captain: ${esc(t.captain)}</div>`;
       h+=list.length?`<ol class="ros">${list.map((p,i)=>{const info=M.pool[p]||{};const tag=info.type==="Mii"?'<span class="tag t-mii">Mii</span>':info.type==="Captain"?'<span class="tag t-cap">Captain</span>':"";return `<li><span class="n">${i+1}</span><span class="nm">${esc(p)}</span>${tag}</li>`}).join("")}</ol>`:`<div class="empty">No players yet. Rosters fill in on draft night.</div>`;
       h+=`</article>`});h+=`</div>`});
@@ -163,12 +175,12 @@ function render(){
   $("waivers").innerHTML=rows.length?rows.map(p=>`<tr><td data-l="Character"><b>${esc(p.name)}</b></td><td data-l="Type">${p.type==="Mii"?'<span class="tag t-mii">Mii</span>':p.type==="Captain"?'<span class="tag t-cap">Captain</span>':"Player"}</td><td data-l="Chemistry" class="chem">${esc(p.good)}</td></tr>`).join(""):`<tr><td colspan="3" class="empty">No characters match.</td></tr>`;
   // standings
   $("standings").innerHTML=[M.c1,M.c2].map(cf=>{const rs=M.stand.filter(s=>s.conf===cf);
-    return `<div><div class="conf"><span class="dot" style="background:${col(cf)}"></span>${esc(cf)}</div><div class="scroll"><table><thead><tr><th>Seed</th><th>Team</th><th class="num">W-L</th><th class="num">Conf</th><th class="num">Pct</th><th class="num">RD</th><th class="num hide-s">RF</th><th class="num hide-s">RA</th><th class="num">Streak</th></tr></thead><tbody>${rs.map(s=>{const c=M.calc[s.team]||{};const rd=+s.rd||0;
+    return `<div>${confHd(cf)}<div class="scroll"><table><thead><tr><th>Seed</th><th>Team</th><th class="num">W-L</th><th class="num">Conf</th><th class="num">Pct</th><th class="num">RD</th><th class="num hide-s">RF</th><th class="num hide-s">RA</th><th class="num">Streak</th></tr></thead><tbody>${rs.map(s=>{const c=M.calc[s.team]||{};const rd=+s.rd||0;
       return `<tr class="${+s.cs<=2?"in":""}"><td><span class="seed">${esc(s.cs)}</span></td><td><b>${esc(s.team)}</b></td><td class="num">${c.W??0}-${c.L??0}</td><td class="num">${c.cW??0}-${c.cL??0}</td><td class="num">${esc(s.pct)}</td><td class="num">${rd>0?"+"+rd:rd}</td><td class="num hide-s">${c.RF??0}</td><td class="num hide-s">${c.RA??0}</td><td class="num">${esc(c.streak||"–")}</td></tr>`}).join("")}</tbody></table></div></div>`}).join("");
   // playoffs
   const box=p=>{const s=score(p.res);const aw=s&&s[0]>s[1],hw=s&&s[1]>s[0];
-    return `<div class="game"><div class="lbl">${esc(p.title)} · ${esc(p.date)}</div><div class="row ${aw?"w":""}"><span>${esc(p.away||"TBD")}</span><span>${s?s[0]:""}</span></div><div class="row ${hw?"w":""}"><span>${esc(p.home||"TBD")}</span><span>${s?s[1]:""}</span></div></div>`};
-  $("playoffs").innerHTML=`<div class="bracket">${box(M.po[0])}${box(M.po[1])}${box(M.po[2])}</div><div class="champ">Champion: <span>${esc(M.champ&&M.champ!=="TBD"?M.champ:"To be decided")}</span></div><p class="note">Until the regular season ends, the matchups show the current top two seeds.</p>`;
+    const lg=/finals/i.test(p.title)?"":`<img src="${/mkc/i.test(p.title)?"assets/mkc.png":"assets/slc.png"}" alt="">`;return `<div class="game"><div class="lbl">${lg}${esc(p.title)} · ${esc(p.date)}</div><div class="row ${aw?"w":""}"><span>${esc(p.away||"TBD")}</span><span>${s?s[0]:""}</span></div><div class="row ${hw?"w":""}"><span>${esc(p.home||"TBD")}</span><span>${s?s[1]:""}</span></div></div>`};
+  $("playoffs").innerHTML=`<div class="bracket">${box(M.po[0])}${box(M.po[1])}${box(M.po[2])}</div><div class="champ">★ Champion: <span>${esc(M.champ&&M.champ!=="TBD"?M.champ:"To be decided")}</span></div><p class="note">Until the regular season ends, the matchups show the current top two seeds.</p>`;
   // results
   const lastPlayed=M.weeks.reduce((a,w,i)=>w.games.some(x=>score(x.res))?i:a,-1);
   $("results").innerHTML=M.weeks.map((w,i)=>{const played=w.games.filter(x=>score(x.res)).length;
