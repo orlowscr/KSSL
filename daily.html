@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KSSL Daily Draft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1024;--bg2:#121a38;--panel:#151d3b;--panel2:#1c2650;--line:#2a3669;--ink:#f4f6ff;--mute:#a3acd1;--red:#e52521;--red-d:#8e0f0c;--gold:#fbd000;--gold-d:#b88a00;--grass:#43b047;--grass-d:#2a7a2e;--dirt:#9c5a2b;--good:#43b047;--bad:#ff8a80}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;background:var(--bg);min-height:100vh;overflow-x:clip}
+header{position:relative;padding-bottom:30px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(180deg,var(--grass) 0 9px,var(--grass-d) 9px 12px,transparent 12px),repeating-linear-gradient(90deg,var(--dirt) 0 46px,#87481f 46px 48px),var(--dirt);border-top:3px solid #2b6e2e}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-top:26px}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{width:clamp(64px,9vw,92px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 5px 0 var(--red-d),0 0 0 7px var(--red);background:var(--panel)}
+h1{font:400 clamp(32px,5.2vw,52px)/1 "Lilita One",sans-serif;margin:0;letter-spacing:1px;color:#fff;text-shadow:0 4px 0 var(--red-d),0 0 1px #000}
+h1 span{color:var(--gold);text-shadow:0 4px 0 var(--gold-d)}
+.sub{color:var(--mute);margin:8px 0 0;font-size:15px;font-weight:700}
+.sync{color:var(--mute);font-size:14px;font-weight:700;background:#0008;border:2px solid var(--line);border-radius:999px;padding:6px 14px}
+.sync b{color:var(--ink)}
+nav{display:flex;gap:10px;margin:22px 0 18px;overflow-x:auto;padding:4px 2px 8px}
+nav a{flex:0 0 auto;text-decoration:none;font:400 18px/1 "Lilita One",sans-serif;letter-spacing:.5px;padding:12px 20px;border-radius:14px;color:var(--ink);background:var(--panel2);border:3px solid #0006;box-shadow:0 5px 0 #0009;min-height:44px;transition:transform .08s}
+nav a:hover{transform:translateY(-2px)}
+nav a[aria-current=page]{background:var(--red);box-shadow:0 5px 0 var(--red-d);border-color:#fff3}
+main{padding:30px 0 70px}
+h2{font:400 32px/1.1 "Lilita One",sans-serif;margin:0 0 6px;letter-spacing:.6px;text-shadow:0 3px 0 #0009}
+h3{font:400 21px/1.15 "Lilita One",sans-serif;margin:0;letter-spacing:.4px}
+.lede{color:var(--mute);margin:0 0 22px}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+.hidden{display:none!important}
+.how{background:var(--panel);border:3px solid var(--gold);border-radius:18px;padding:18px 22px;box-shadow:0 6px 0 var(--gold-d);max-width:760px}
+.how ol{margin:10px 0 0;padding-left:22px}.how li{margin:6px 0}.how li::marker{color:var(--gold);font-weight:800}
+.lu-top{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.lu-top label{display:grid;gap:4px;font-weight:800;font-size:13px;color:var(--mute);flex:1 1 220px}
+.lu-top input{font:600 16px Nunito,sans-serif;color:var(--ink);background:var(--panel);border:3px solid var(--line);border-radius:12px;padding:9px 12px;min-height:48px}
+.go{font:400 20px/1 "Lilita One",sans-serif;letter-spacing:.6px;color:#fff;background:var(--red);border:3px solid #fff3;border-radius:14px;padding:12px 22px;min-height:50px;cursor:pointer;box-shadow:0 5px 0 var(--red-d)}
+.go:disabled{opacity:.5;cursor:not-allowed}
+.chip{font:400 16px/1 "Lilita One",sans-serif;letter-spacing:.4px;color:var(--ink);background:var(--panel2);border:3px solid #0006;border-radius:14px;padding:10px 16px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 #0009}
+.chip[aria-pressed=true]{background:var(--gold);color:#3a2a00;box-shadow:0 4px 0 var(--gold-d)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+input[type=search]{flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:3px solid var(--line);border-radius:14px;padding:10px 14px;min-height:48px}
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;background:var(--panel);border:3px solid var(--gold);border-radius:18px;padding:12px 18px;margin-bottom:14px;box-shadow:0 5px 0 var(--gold-d)}
+.clock .lbl{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.otc{font:400 clamp(24px,3vw,38px)/1.05 "Lilita One",sans-serif;color:var(--gold);text-shadow:0 3px 0 #0009}
+.clock.mine{border-color:var(--grass);box-shadow:0 5px 0 var(--grass-d)}
+.clock.mine .otc{color:#7be07f}
+.last{flex:1;font-weight:700;font-size:16px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}}
+.scroll{overflow:auto}
+.poolwrap{max-height:620px;overflow:auto;border-radius:18px;box-shadow:0 6px 0 #0008}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:3px solid var(--line);border-radius:18px;overflow:hidden}
+.poolwrap table{box-shadow:none}
+th,td{padding:9px 10px;text-align:left;border-bottom:2px solid var(--line);vertical-align:middle}
+th{font:400 14px/1.2 "Lilita One",sans-serif;letter-spacing:.4px;color:var(--gold);background:var(--panel2);position:sticky;top:0;z-index:1}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.can{cursor:pointer}
+tr.can:hover td{background:#fbd0000f}
+tr.no td{opacity:.35}
+.ovr{font:400 17px/1 "Lilita One",sans-serif;color:var(--gold)}
+.st{font-weight:800}.st.hi{color:#7be07f}.st.lo{color:var(--mute)}
+.tag{font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.t-mii{background:#20407a;color:#bcd6ff}.t-cap{background:var(--gold);color:#3a2a00}.t-pl{background:#0005;color:var(--mute)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #fff6;margin-right:5px;vertical-align:middle}
+.cg{color:#9fe3ad;font-weight:800;font-size:13px}.cb{color:var(--bad);font-weight:800;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--panel);border:3px solid var(--c,var(--line));border-radius:18px;padding:0 14px 10px;box-shadow:0 6px 0 #0008;overflow:hidden}
+.card .hd{display:flex;align-items:center;gap:10px;margin:0 -14px 8px;padding:10px 14px;background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--line)) 30%,var(--panel2)),var(--panel2))}
+.card .hd h3{flex:1;font-size:18px}
+.card.mine{--c:var(--grass)}
+.card.otc-now{--c:var(--gold)}
+.rec{font:400 15px/1 "Lilita One",sans-serif;background:#0007;border-radius:10px;padding:5px 9px;font-variant-numeric:tabular-nums}
+ol.ros{list-style:none;margin:0;padding:0}
+ol.ros li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:2px dotted var(--line);font-size:14px;font-weight:600}
+ol.ros li:last-child{border-bottom:0}
+ol.ros .n{color:var(--gold);width:22px;flex:0 0 auto;font:400 14px/1.5 "Lilita One",sans-serif}
+ol.ros .nm{flex:1}
+.empty{color:var(--mute);font-size:14px;padding:6px 0}
+.log{max-height:220px;overflow:auto;font-size:14px;font-weight:600}
+.log div{padding:3px 0;border-bottom:1px dotted var(--line)}
+.log .me{color:#7be07f}
+.sec{margin-top:28px}
+/* lineup */
+.lu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}
+@media(max-width:900px){.lu{grid-template-columns:1fr}}
+.lu-card{background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 0 #0008}
+.lu-h{font:400 20px/1 "Lilita One",sans-serif;letter-spacing:.4px;margin:2px 4px 10px;color:var(--gold)}
+.bench-h{margin-top:14px;color:var(--mute)}
+.order{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.order li{display:flex;align-items:center;gap:10px;background:linear-gradient(#22306a,#1a2452);border:3px solid #0006;border-radius:12px;padding:6px 8px;cursor:pointer;min-height:48px;box-shadow:0 3px 0 #0008;user-select:none}
+.order li.sel{border-color:var(--gold);background:linear-gradient(#4a3b08,#2e2405)}
+.order .num{display:grid;place-items:center;width:30px;height:30px;flex:0 0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,var(--gold) 45%,var(--gold-d));color:#4a3500;font:400 16px/1 "Lilita One",sans-serif}
+.bench .num{background:var(--panel2);color:var(--mute)}
+.order .who{flex:1;font-weight:800;line-height:1.2}
+.order .who small{display:block;font-weight:700;color:var(--mute);font-size:12px}
+.order select{font:400 15px "Lilita One",sans-serif;letter-spacing:.4px;color:#fff;background:var(--red);border:2px solid #fff4;border-radius:10px;padding:6px 8px;min-height:40px;width:74px}
+.order select.empty{background:var(--panel2);color:var(--mute)}
+.order .mv{display:flex;flex-direction:column;gap:2px}
+.order .mv button{font:700 12px/1 sans-serif;color:var(--ink);background:#0006;border:0;border-radius:6px;width:30px;height:20px;cursor:pointer}
+.link{display:block;text-align:center;font-size:11px;font-weight:800;height:14px;line-height:14px;margin:-3px 0}
+#field{width:100%;height:auto;display:block}
+#field .pos{cursor:pointer}
+#field text{font-family:"Lilita One",sans-serif;pointer-events:none}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.meter{background:var(--panel2);border-radius:12px;padding:8px 10px;text-align:center}
+.meter .v{font:400 26px/1 "Lilita One",sans-serif;color:var(--gold)}
+.meter .k{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.lu-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap}
+.lu-msg{margin-top:8px;font-weight:800;min-height:1.4em;color:var(--bad)}
+.chemlist{font-size:13px;font-weight:700;margin-top:10px;display:grid;gap:3px}
+/* results */
+.champ{margin-top:14px;text-align:center;background:linear-gradient(#3a2c00,#1d1600);border:3px solid var(--gold);border-radius:16px;padding:14px;font:400 22px/1.2 "Lilita One",sans-serif;letter-spacing:.5px;box-shadow:0 5px 0 var(--gold-d)}
+.champ span{color:var(--gold)}
+.bracket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+@media(max-width:700px){.bracket{grid-template-columns:1fr}.meters{grid-template-columns:repeat(2,1fr)}}
+.game{background:var(--panel);border:3px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 5px 0 #0008}
+.game .lbl{font-weight:800;font-size:13px;color:var(--mute);margin-bottom:4px}
+.game .row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-weight:700}
+.game .row.w{color:var(--gold)}
+.game .gs{font-size:12px;color:var(--mute);margin-top:4px}
+.big{font:400 clamp(40px,7vw,64px)/1 "Lilita One",sans-serif;color:var(--gold);text-shadow:0 4px 0 var(--gold-d);margin:6px 0}
+.share{white-space:pre;background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:12px 14px;font:700 14px/1.5 ui-monospace,Consolas,monospace;display:inline-block;text-align:left;margin-top:10px}
+tr.in td{background:#43b04712}
+tr.you td{color:#7be07f;font-weight:800}
+.seed{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--panel2);font:400 15px/1 "Lilita One",sans-serif;border:2px solid var(--line)}
+tr.in .seed{background:radial-gradient(circle at 35% 30%,#fff3b0,var(--gold) 45%,var(--gold-d));color:#4a3500}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.res{display:grid;gap:4px;font-size:14px;font-weight:700}
+.res div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0}
+.W{color:#7be07f}.L{color:var(--bad)}
+#v-intro{max-width:760px;margin:0 auto}
+#v-intro>h2,#v-intro>.lede{text-align:center}
+.live{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;margin-top:14px}
+@media(max-width:900px){.live{grid-template-columns:1fr}}
+.speed{display:flex;gap:6px;flex-wrap:wrap}
+.speed .chip{min-height:40px;padding:8px 12px;font-size:15px}
+.gcard{background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 0 #0008}
+.gcard.mine{border-color:var(--grass)}
+.gcard .gt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.gcard .gt h3{font-size:20px}
+.status{font:400 15px/1 "Lilita One",sans-serif;letter-spacing:.4px;background:var(--red);color:#fff;border-radius:10px;padding:6px 10px;white-space:nowrap}
+.status.fin{background:var(--panel2);color:var(--gold)}
+.ls{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;border-radius:12px;overflow:hidden;border:3px solid var(--line);box-shadow:none}
+.ls th,.ls td{padding:7px 4px;text-align:center;border-bottom:2px solid var(--line);font-weight:800;font-size:15px}
+.ls th{position:static;font-size:13px}
+.ls td.tm,.ls th.tm{text-align:left;padding-left:10px;width:40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.ls td.tot{color:var(--gold);font:400 19px/1 "Lilita One",sans-serif;background:#0003}
+.ls td.now{background:#fbd00022}
+.ls .lead{color:var(--gold)}
+.ls small{color:var(--mute);font-weight:700;font-size:12px;margin-left:6px}
+.pbp{list-style:none;margin:10px 0 0;padding:0;max-height:170px;overflow:auto;font-size:14px;font-weight:700}
+.pbp li{padding:5px 2px;border-bottom:1px dotted var(--line);display:flex;gap:8px}
+.pbp li .inn{color:var(--gold);flex:0 0 58px;font-weight:800}
+.pbp li.new{animation:flash 1s}
+@keyframes flash{from{background:#fbd00033}to{background:transparent}}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin-top:14px}
+.mini{background:var(--panel);border:3px solid var(--line);border-radius:14px;padding:8px 12px;box-shadow:0 4px 0 #0008;font-weight:800;font-size:14px}
+.mini .r{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.mini .r b{font:400 17px/1.2 "Lilita One",sans-serif}
+.mini .r.lead{color:var(--gold)}
+.mini .s{font-size:12px;color:var(--mute);margin-top:2px}
+.mini-st{box-shadow:none}
+.mini-st td{padding:7px 8px;font-size:14px}
+.lb-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 10px}
+.lb-head h3{flex:1}
+.lb-head select{font:600 15px Nunito,sans-serif;color:var(--ink);background:var(--panel);border:3px solid var(--line);border-radius:12px;padding:6px 10px;min-height:42px}
+.lb td small{display:block;color:var(--mute);font-size:12px;font-weight:700}
+.lb tr.me td{background:#43b04722}
+.medal{font-size:18px}
+.lb-msg{font-weight:800;margin-top:8px;color:var(--mute)}
+.lb-msg.ok{color:var(--good)}.lb-msg.err{color:var(--bad)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div class="brand"><img class="logo" src="https://cdn.discordapp.com/icons/1329513753934299480/62c936fd8753a20443be0e6833bd7c6d.webp?size=256" alt="KSSL logo" onerror="this.remove()"><div><h1>KSSL <span>Daily Draft</span></h1><p class="sub">Mario Super Sluggers fantasy league</p></div></div>
+    <div class="sync" id="dayInfo"></div>
+  </div>
+  <nav aria-label="Pages">
+    <a href="./#rosters">Rosters</a>
+    <a href="./#waivers">Waivers</a>
+    <a href="./#standings">Scores &amp; Standings</a>
+    <a href="./#lineup">Lineups</a>
+    <a href="./#draft">Draft Board</a>
+    <a href="./#news">Announcements</a>
+    <a href="#" aria-current="page">Daily Draft</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<!-- ============ INTRO ============ -->
+<section id="v-intro">
+  <h2>Daily Draft</h2>
+  <p class="lede">One draft a day. Beat 7 CPU managers, set your lineup, and see if your squad can win the tournament.</p>
+  <div class="how">
+    <h3>Today's draft</h3>
+    <ol>
+      <li>You pick <b id="introSlot"></b> overall in an 8-team, 10-round <b>snake draft</b>.</li>
+      <li>Each team needs at least <b>one captain</b>. Your first captain leads the team and gets the star bonus. You can draft more captains as regular players.</li>
+      <li>Ratings come from <b>Mario Super Sluggers</b> (Pitching, Batting, Fielding, Speed). <b>Chemistry</b> comes from the league sheet.</li>
+      <li>Set your batting order and fielding positions. Good chemistry between batters next to each other in the order, and between fielders next to each other on the field, makes your team stronger.</li>
+      <li>We simulate a 14-game season. The top 4 play best-of-3 semis and a best-of-3 final.</li>
+    </ol>
+    <div class="lu-top">
+      <label>Your name (for the leaderboard)<input id="mgrName" maxlength="24" placeholder="e.g. Cooper"></label>
+      <label>Your team name<input id="teamName" maxlength="28" placeholder="e.g. Cooper's Crushers"></label>
+    </div>
+    <button class="go" id="startBtn">Start Draft</button>
+    <p class="note">You get one try per day. If you leave mid-draft, you'll pick up where you left off.</p>
+  </div>
+  <div class="sec lb-box"></div>
+</section>
+
+<!-- ============ DRAFT ============ -->
+<section id="v-draft" class="hidden">
+  <div class="clock" id="clock"></div>
+  <div class="dgrid">
+    <div>
+      <div class="tools">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="Captain" aria-pressed="false">Captains</button>
+        <button class="chip" data-f="Player" aria-pressed="false">Players</button>
+        <button class="chip" data-f="Mii" aria-pressed="false">Miis</button>
+        <input type="search" id="search" placeholder="Search characters…">
+      </div>
+      <div class="poolwrap"><table>
+        <thead><tr><th>Character</th><th class="num">P</th><th class="num">B</th><th class="num">F</th><th class="num">S</th><th class="num">OVR</th><th class="num" title="Chemistry with players already on your team">Chem</th></tr></thead>
+        <tbody id="pool"></tbody>
+      </table></div>
+      <p class="note">P/B/F/S = Pitching / Batting / Fielding / Speed (1–10). Chem shows <span class="cg">good</span> / <span class="cb">bad</span> links with your current roster. Hover a row to see its full chemistry.</p>
+    </div>
+    <div>
+      <div class="lu-card"><div class="lu-h">Your team</div><ol class="ros" id="myTeam"></ol></div>
+      <div class="lu-card sec"><div class="lu-h">Pick log</div><div class="log" id="log"></div></div>
+    </div>
+  </div>
+  <h3 class="sec" style="margin-bottom:12px">Draft board</h3>
+  <div class="grid" id="board"></div>
+</section>
+
+<!-- ============ LINEUP ============ -->
+<section id="v-lineup" class="hidden">
+  <h2>Lineup Card</h2>
+  <p class="lede">Tap two hitters to swap their spots in the batting order. Tap two positions on the field to swap who plays there. Your 10th player sits on the bench.</p>
+  <div class="lu">
+    <div class="lu-card">
+      <div class="lu-h">Batting order</div>
+      <p class="note" id="orderHint" style="margin:-4px 4px 10px"></p>
+      <ol class="order" id="order"></ol>
+      <div class="lu-h bench-h">Bench</div>
+      <ol class="order bench" id="bench"></ol>
+    </div>
+    <div class="lu-card">
+      <div class="lu-h">Field</div>
+      <svg id="field" viewBox="0 0 440 420" role="group" aria-label="Fielding positions"></svg>
+      <p class="note" id="fieldHint" style="text-align:center;margin-top:4px"></p>
+      <div class="meters" id="meters"></div>
+      <div class="chemlist" id="chemlist"></div>
+    </div>
+  </div>
+  <div class="lu-actions">
+    <button class="chip" id="autoBtn">Auto-fill</button>
+    <button class="go" id="playBtn">Play Season ▶</button>
+  </div>
+  <div class="lu-msg" id="luMsg"></div>
+</section>
+
+<!-- ============ LIVE SEASON / PLAYOFFS ============ -->
+<section id="v-live" class="hidden">
+  <div class="clock" id="liveHead"></div>
+  <div id="bracketWrap"></div>
+  <div class="live">
+    <div>
+      <div id="feature"></div>
+      <div class="lu-actions" id="liveActions"></div>
+      <div class="minis" id="others"></div>
+    </div>
+    <div><div class="lu-card"><div class="lu-h">Standings</div><table class="mini-st"><tbody id="liveStand"></tbody></table><p class="note">Top 4 make the tournament.</p></div></div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="v-results" class="hidden">
+  <div class="how" style="max-width:none;text-align:center">
+    <div class="note" style="margin:0">Today's result</div>
+    <div class="big" id="finish"></div>
+    <div id="finishSub" style="font-weight:800"></div>
+    <div><div class="share" id="shareTxt"></div></div>
+    <div style="margin-top:12px"><button class="chip" id="copyBtn">Copy result</button></div>
+    <div class="lb-msg" id="submitMsg"></div>
+    <p class="note">Come back tomorrow for a new draft slot.</p>
+  </div>
+  <div class="sec lb-box"></div>
+  <h3 class="sec" style="margin-bottom:8px">Tournament</h3>
+  <div id="playoffs"></div>
+  <div class="two sec">
+    <div><h3 style="margin-bottom:8px">Final standings</h3><div class="scroll"><table><thead><tr><th>#</th><th>Team</th><th class="num">W-L</th><th class="num">RD</th><th class="num">OFF</th><th class="num">DEF</th><th class="num">CHEM</th></tr></thead><tbody id="standings"></tbody></table></div></div>
+    <div><h3 style="margin-bottom:8px">Your season</h3><div class="lu-card"><div class="res" id="myGames"></div></div></div>
+  </div>
+  <h3 class="sec" style="margin-bottom:12px">All lineups</h3>
+  <div class="grid" id="allTeams"></div>
+</section>
+</main>
+<footer>KSSL Daily Draft · new draft every day at midnight</footer>
+
+<script>
+/* =================================================================
+   DATA
+   ================================================================= */
+// Super Sluggers ratings: [Pitching, Batting, Fielding, Speed] (1-10)
+const STATS = {
+  "Mario":[6,7,7,6],"Luigi":[6,6,7,7],"Peach":[9,4,6,6],"Daisy":[6,6,7,6],"Yoshi":[6,6,6,8],"Birdo":[6,7,5,5],
+  "Wario":[5,8,5,4],"Waluigi":[8,5,7,6],"Donkey Kong":[5,9,6,5],"Diddy Kong":[6,5,7,8],"Bowser":[6,10,4,3],"Bowser Jr.":[5,7,6,5],
+  "Red Yoshi":[6,6,6,8],"Blue Yoshi":[6,6,6,8],"Yellow Yoshi":[6,6,6,8],"Light Blue Yoshi":[6,6,6,8],"Pink Yoshi":[6,6,6,8],
+  "Baby Mario":[4,4,6,7],"Baby Luigi":[4,3,7,8],"Baby Peach":[5,3,7,8],"Baby Daisy":[4,4,7,7],"Baby DK":[3,7,5,7],
+  "Red Toad":[4,4,7,8],"Blue Toad":[4,4,7,8],"Yellow Toad":[4,4,7,8],"Green Toad":[4,4,7,8],"Purple Toad":[4,4,7,8],
+  "Toadette":[5,3,8,9],"Toadsworth":[6,3,5,3],
+  "Blue Pianta":[5,6,5,4],"Red Pianta":[4,8,4,3],"Yellow Pianta":[4,7,5,4],
+  "Blue Noki":[6,4,7,5],"Red Noki":[5,5,6,5],"Green Noki":[6,4,6,6],
+  "Red Shy Guy":[6,5,6,6],"Blue Shy Guy":[6,5,6,6],"Yellow Shy Guy":[6,5,6,6],"Green Shy Guy":[6,5,6,6],"Grey Shy Guy":[6,5,6,6],
+  "Green Koopa":[4,4,6,8],"Red Koopa":[5,4,6,7],"Red Paratroopa":[5,4,7,7],"Green Paratroopa":[5,4,7,7],
+  "Green Kritter":[5,7,4,4],"Blue Kritter":[5,7,4,4],"Red Kritter":[6,6,4,4],"Brown Kritter":[4,8,4,3],
+  "Blue Magikoopa":[8,4,6,5],"Red Magikoopa":[7,5,6,5],"Green Magikoopa":[7,5,6,5],"Yellow Magikoopa":[7,5,6,5],
+  "Dry Bones":[7,4,6,5],"Green Dry Bones":[7,4,6,6],"Dark Dry Bones":[6,5,6,5],"Blue Dry Bones":[7,4,6,6],
+  "Hammer Bro":[5,8,5,4],"Fire Bro":[6,7,5,4],"Boomerang Bro":[5,6,7,5],
+  "Monty Mole":[4,4,7,8],"Blooper":[6,5,6,6],"Petey Piranha":[7,9,3,2],"Wiggler":[3,6,6,9],
+  "Goomba":[3,4,5,6],"Paragoomba":[3,3,6,7],"Boo":[8,4,5,5],"King Boo":[8,8,4,3],
+  "Dixie Kong":[6,5,7,7],"Tiny Kong":[5,6,7,6],"Funky Kong":[5,8,5,5],"King K. Rool":[6,9,4,2],
+};
+const MII_STATS = [5,5,5,5];
+
+// Chemistry from the KSSL league sheet: name | good | bad
+const CHEM_RAW = `Mario|Luigi, Peach, Yoshi, Pianta, Noki, Red Mii|Bowser, Wario, Bowser Jr., King Boo
+Luigi|Mario, Daisy, Dark Green Mii|Waluigi, Boo, King Boo, Dry Bones, Bowser
+Peach|Daisy, Mario, Toad, Toadette, Toadsworth, Pink Mii|Bowser, Birdo
+Daisy|Peach, Luigi, Birdo, Orange Mii|Hammer Bro
+Yoshi|Birdo, Mario, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Baby DK, Light Green Mii|Magikoopa, Shy Guy, Boo, King Boo
+Birdo|Yoshi, Daisy, Shy Guy, Toadette, Petey Piranha, Pink Mii|Peach, Tiny Kong, Wario, Blooper, Waluigi
+Wario|Waluigi, Yellow Mii|Mario, Birdo
+Waluigi|Wario, Purple Mii|Luigi, Birdo
+Donkey Kong|Diddy Kong, Dixie Kong, Funky Kong, Tiny Kong, Brown Mii|Kritter, King K. Rool
+Diddy Kong|Donkey Kong, Dixie Kong, Funky Kong, Tiny Kong|
+Bowser|Bowser Jr., Dry Bones, Hammer Bro, Koopa Troopa, Paratroopa, Magikoopa, Black Mii|Mario, Luigi, Peach, Toad, Toadsworth, Toadette, Baby Peach, Baby Daisy, Baby Mario, Baby Luigi, Baby DK, King K. Rool
+Bowser Jr.|Bowser, Koopa Troopa, Hammer Bro, Magikoopa, Black Mii|Mario, Pianta, Noki
+Red Yoshi|Birdo, Mario, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Baby DK, Red Mii|Magikoopa, Shy Guy, Boo, King Boo
+Blue Yoshi|Birdo, Mario, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Baby DK, Dark Blue Mii|Magikoopa, Shy Guy, Boo, King Boo
+Yellow Yoshi|Birdo, Mario, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Baby DK, Yellow Mii|Magikoopa, Shy Guy, Boo, King Boo
+Light Blue Yoshi|Birdo, Mario, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Baby DK, Light Blue Mii|Magikoopa, Shy Guy, Boo, King Boo
+Pink Yoshi|Birdo, Mario, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Baby DK, Pink Mii|Magikoopa, Shy Guy, Boo, King Boo
+Baby Mario|Yoshi, Baby Luigi, Baby Peach, Baby Daisy, Baby DK, Red Mii|Magikoopa, Shy Guy, Boo, King Boo, Bowser, Petey Piranha
+Baby Luigi|Yoshi, Baby Mario, Baby Peach, Baby Daisy, Baby DK, Dark Green Mii|
+Baby Peach|Yoshi, Baby Mario, Baby Luigi, Baby Daisy, Baby DK, Toad, Toadsworth, Pink Mii|Petey Piranha, Shy Guy, Boo, King Boo, Dry Bones, Bowser
+Baby Daisy|Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby DK, Orange Mii|Bowser, Petey Piranha, Boo, King Boo, Dry Bones
+Baby DK|Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Dixie Kong, Funky Kong, Tiny Kong, Brown Mii|Bowser, King K. Rool, Kritter, Shy Guy, Petey Piranha
+Red Toad|Peach, Toadette, Toadsworth, Pianta, Baby Peach, Red Mii|Bowser, Goomba, Paragoomba
+Blue Toad|Peach, Toadette, Toadsworth, Pianta, Baby Peach, Dark Blue Mii|Bowser, Goomba, Paragoomba
+Yellow Toad|Peach, Toadette, Toadsworth, Pianta, Baby Peach, Yellow Mii|Bowser, Goomba, Paragoomba
+Green Toad|Peach, Toadette, Toadsworth, Pianta, Baby Peach, Dark Green Mii|Bowser, Goomba, Paragoomba
+Purple Toad|Peach, Toadette, Toadsworth, Pianta, Baby Peach, Purple Mii|Bowser, Goomba, Paragoomba
+Toadette|Peach, Birdo, Toad, Toadsworth, Noki, Pink Mii|
+Toadsworth|Peach, Toad, Toadette, Pianta, Baby Peach, Brown Mii|Paratroopa, Goomba, Paragoomba, Bowser
+Blue Pianta|Mario, Noki, Toad, Toadsworth, Dark Blue Mii|Petey Piranha, Bowser Jr., Goomba
+Red Pianta|Mario, Noki, Toad, Toadsworth, Red Mii|Petey Piranha, Bowser Jr., Goomba
+Yellow Pianta|Mario, Noki, Toad, Toadsworth, Yellow Mii|Petey Piranha, Bowser Jr., Goomba
+Blue Noki|Mario, Pianta, Toadette, Dark Blue Mii|Bowser Jr., Petey Piranha, Hammer Bro
+Red Noki|Mario, Pianta, Toadette, Red Mii|Bowser Jr., Petey Piranha, Hammer Bro
+Green Noki|Mario, Pianta, Toadette, Dark Green Mii|Bowser Jr., Petey Piranha, Hammer Bro
+Red Shy Guy|Birdo, Boo, Monty Mole, Red Mii|Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby DK
+Blue Shy Guy|Birdo, Boo, Monty Mole, Dark Blue Mii|Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby DK
+Yellow Shy Guy|Birdo, Boo, Monty Mole, Yellow Mii|Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby DK
+Green Shy Guy|Birdo, Boo, Monty Mole, Dark Green Mii|Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby DK
+Grey Shy Guy|Birdo, Boo, Monty Mole, Black Mii|Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby DK
+Green Koopa|Bowser, Bowser Jr., Paratroopa, Goomba, Dry Bones, Dark Green Mii|
+Red Koopa|Bowser, Bowser Jr., Paratroopa, Goomba, Dry Bones, Red Mii|
+Red Paratroopa|Bowser, Koopa Troopa, Paragoomba, Red Mii|Toadsworth
+Green Paratroopa|Bowser, Koopa Troopa, Paragoomba, Dark Green Mii|Toadsworth
+Green Kritter|King K. Rool, Dark Green Mii|Donkey Kong, Diddy Kong, Dixie Kong, Tiny Kong, Funky Kong, Baby DK
+Blue Kritter|King K. Rool, Dark Blue Mii|Donkey Kong, Diddy Kong, Dixie Kong, Tiny Kong, Funky Kong, Baby DK
+Red Kritter|King K. Rool, Red Mii|Donkey Kong, Diddy Kong, Dixie Kong, Tiny Kong, Funky Kong, Baby DK
+Brown Kritter|King K. Rool, Brown Mii|Donkey Kong, Diddy Kong, Dixie Kong, Tiny Kong, Funky Kong, Baby DK
+Blue Magikoopa|Bowser, Bowser Jr., Hammer Bro, Boo, Dark Blue Mii|Yoshi, Baby Mario, Baby Luigi
+Red Magikoopa|Bowser, Bowser Jr., Hammer Bro, Boo, Red Mii|Yoshi, Baby Mario, Baby Luigi
+Green Magikoopa|Bowser, Bowser Jr., Hammer Bro, Boo, Dark Green Mii|Yoshi, Baby Mario, Baby Luigi
+Yellow Magikoopa|Bowser, Bowser Jr., Hammer Bro, Boo, Yellow Mii|Yoshi, Baby Mario, Baby Luigi
+Dry Bones|Bowser, Koopa Troopa, White Mii|Luigi, Dixie Kong, Baby Peach, Baby Daisy
+Green Dry Bones|Bowser, Koopa Troopa, Dark Green Mii|Luigi, Dixie Kong, Baby Peach, Baby Daisy
+Dark Dry Bones|Bowser, Koopa Troopa, Red Mii|Luigi, Dixie Kong, Baby Peach, Baby Daisy
+Blue Dry Bones|Bowser, Koopa Troopa, Dark Blue Mii|Luigi, Dixie Kong, Baby Peach, Baby Daisy
+Hammer Bro|Bowser, Bowser Jr., Magikoopa, Dark Green Mii|Daisy, Noki
+Fire Bro|Bowser, Bowser Jr., Magikoopa, Red Mii|Daisy, Noki
+Boomerang Bro|Bowser, Bowser Jr., Magikoopa, Dark Blue Mii|Daisy, Noki
+Monty Mole|Goomba, Shy Guy, Paragoomba, Brown Mii|
+Blooper|Boo, Petey Piranha, Wiggler, White Mii|Birdo
+Petey Piranha|Birdo, King Boo, Wiggler, Blooper, Light Green Mii|Pianta, Noki, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy, Baby DK
+Wiggler|Blooper, Petey Piranha, King Boo, Yellow Mii|
+Goomba|Paragoomba, Monty Mole, Koopa Troopa, Brown Mii|Toad, Toadette, Toadsworth, Pianta
+Paragoomba|Goomba, Monty Mole, Paratroopa, Brown Mii|Toad, Toadette, Toadsworth
+Boo|King Boo, Shy Guy, Magikoopa, Blooper, White Mii|Luigi, Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy
+King Boo|Petey Piranha, Boo, King K. Rool, Wiggler, White Mii|Mario, Luigi, Yoshi, Baby Mario, Baby Luigi, Baby Peach, Baby Daisy
+Dixie Kong|Donkey Kong, Diddy Kong, Funky Kong, Tiny Kong, Baby DK, Pink Mii|King K. Rool, Kritter, Dry Bones
+Tiny Kong|Donkey Kong, Diddy Kong, Dixie Kong, Funky Kong, Baby DK, Light Blue Mii|Birdo, King K. Rool, Kritter
+Funky Kong|Donkey Kong, Diddy Kong, Dixie Kong, Tiny Kong, Baby DK, Light Blue Mii|King K. Rool, Kritter
+King K. Rool|Kritter, King Boo, Dark Green Mii|Bowser, Donkey Kong, Diddy Kong, Dixie Kong, Tiny Kong, Funky Kong, Baby DK
+Red Mii|Mario, Baby Mario, Red Yoshi, Red Toad, Red Pianta, Red Noki, Red Shy Guy, Red Koopa, Red Paratroopa, Red Kritter, Red Magikoopa, Dark Dry Bones, Fire Bro|
+Orange Mii|Daisy, Baby Daisy|
+Yellow Mii|Wario, Wiggler, Yellow Yoshi, Yellow Toad, Yellow Pianta, Yellow Shy Guy, Yellow Magikoopa|
+Light Green Mii|Yoshi, Petey Piranha|
+Dark Green Mii|Luigi, Baby Luigi, King K. Rool, Green Toad, Green Noki, Green Shy Guy, Green Koopa, Green Paratroopa, Green Kritter, Green Magikoopa, Green Dry Bones, Hammer Bro|
+Dark Blue Mii|Blue Yoshi, Blue Toad, Blue Pianta, Blue Noki, Blue Shy Guy, Blue Kritter, Blue Magikoopa, Blue Dry Bones, Boomerang Bro|
+Light Blue Mii|Light Blue Yoshi, Tiny Kong, Funky Kong|
+Pink Mii|Peach, Birdo, Baby Peach, Toadette, Dixie Kong, Pink Yoshi|
+Purple Mii|Waluigi, Purple Toad|
+Brown Mii|Donkey Kong, Baby DK, Toadsworth, Goomba, Paragoomba, Monty Mole, Brown Kritter|
+White Mii|Boo, King Boo, Blooper, Dry Bones|
+Black Mii|Bowser, Bowser Jr., Grey Shy Guy|`;
+
+// Draft pool (KSSL roster list)
+const CAPTAINS = ["Mario","Luigi","Peach","Daisy","Yoshi","Birdo","Wario","Waluigi","Donkey Kong","Diddy Kong","Bowser","Bowser Jr."];
+const PLAYERS = ["Red Yoshi","Blue Yoshi","Yellow Yoshi","Light Blue Yoshi","Pink Yoshi","Baby Mario","Baby Luigi","Baby Peach","Baby Daisy","Baby DK","Red Toad","Blue Toad","Yellow Toad","Green Toad","Purple Toad","Toadette","Toadsworth","Blue Pianta","Red Pianta","Yellow Pianta","Blue Noki","Red Noki","Green Noki","Red Shy Guy","Blue Shy Guy","Yellow Shy Guy","Green Shy Guy","Grey Shy Guy","Green Koopa","Red Koopa","Red Paratroopa","Green Paratroopa","Green Kritter","Blue Kritter","Red Kritter","Brown Kritter","Blue Magikoopa","Red Magikoopa","Green Magikoopa","Yellow Magikoopa","Dry Bones","Green Dry Bones","Dark Dry Bones","Blue Dry Bones","Hammer Bro","Fire Bro","Boomerang Bro","Monty Mole","Blooper","Petey Piranha","Wiggler","Goomba","Paragoomba","Boo","King Boo","Dixie Kong","Tiny Kong","Funky Kong","King K. Rool"];
+const MIIS = [["Cole Tabb","Red"],["Jered Calhoun","Red"],["Nick Chubb","Orange"],["Cam","Orange"],["Riley","Yellow"],["David","Yellow"],["Austin Hedges","Light Green"],["Ross","Light Green"],["Randy B","Dark Green"],["Mitch","Dark Green"],["The Rizzler","Dark Blue"],["Deklan","Dark Blue"],["Kyrie Irving","Light Blue"],["Don Lucious","Light Blue"],["Lucia","Pink"],["Sam Cowan","Pink"],["DCL","Purple"],["James Harden","Purple"],["Herold Fannin Jr","Brown"],["Beef Boss","Brown"],["Kai","White"],["Owen Turner","White"],["Darth Vader","Black"],["Lebron","Black"]];
+const MII_HEX = {"Red":"#e53935","Orange":"#fb8c00","Yellow":"#fdd835","Light Green":"#9ccc65","Dark Green":"#2e7d32","Dark Blue":"#2747c4","Light Blue":"#4fc3f7","Pink":"#f48fb1","Purple":"#8e24aa","Brown":"#795548","White":"#fafafa","Black":"#212121"};
+
+const NAME_A = ["Mushroom","Koopa","Star","Fire Flower","Bob-omb","Thwomp","Chain Chomp","Banana","Warp Pipe","Bullet Bill","Green Shell","Super","Galaxy","Lakitu","Cheep Cheep","Piranha","Blue Shell","Power Star","Toad Town","Rainbow Road","Coin Block","Lava","Moonlight","Spiny"];
+const NAME_B = ["Sluggers","Smashers","Bombers","Blasters","Crushers","Kings","Comets","Stompers","Rockets","Hammers","Thunder","Bandits","Barons","Brawlers","Dingers","Mashers","Bashers","Knights","Wildcards","Outlaws"];
+
+// Same Apps Script web app the Lineups page uses (see apps-script/Lineups.gs)
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbx1vgqFUIEh_VXNoktMv0r2Jb7de3Gjw96dITSYBEhCUxBSXI67PiuLdTlePIyy1p2J/exec";
+
+const ROUNDS = 10, TEAMS = 8, TOTAL = ROUNDS*TEAMS;
+const POS = ["P","C","1B","2B","3B","SS","LF","CF","RF"];
+const SPOT = {P:[220,256],C:[220,370],"1B":[302,236],"2B":[272,176],SS:[168,176],"3B":[138,236],LF:[92,150],CF:[220,106],RF:[348,150]};
+// Fielders that work together (for fielding chemistry)
+const ADJ = [["P","C"],["P","1B"],["P","2B"],["P","SS"],["P","3B"],["C","1B"],["C","3B"],["1B","2B"],["2B","SS"],["SS","3B"],["2B","CF"],["SS","CF"],["1B","RF"],["3B","LF"],["LF","CF"],["CF","RF"]];
+
+/* =================================================================
+   Build player objects + chemistry
+   ================================================================= */
+const CHEM = {};
+CHEM_RAW.split("\n").forEach(l=>{const [n,g,b]=l.split("|");CHEM[n]={good:(g||"").split(",").map(s=>s.trim()).filter(Boolean),bad:(b||"").split(",").map(s=>s.trim()).filter(Boolean)}});
+function baseOf(n){
+  if(/Yoshi$/.test(n)) return "Yoshi";
+  if(/^(Red|Blue|Yellow|Green|Purple) Toad$/.test(n)) return "Toad";
+  if(/Pianta$/.test(n)) return "Pianta";
+  if(/Noki$/.test(n)) return "Noki";
+  if(/Shy Guy$/.test(n)) return "Shy Guy";
+  if(/^(Green|Red) Koopa$/.test(n)) return "Koopa Troopa";
+  if(/Paratroopa$/.test(n)) return "Paratroopa";
+  if(/Kritter$/.test(n)) return "Kritter";
+  if(/Magikoopa$/.test(n)) return "Magikoopa";
+  if(/Dry Bones$/.test(n)) return "Dry Bones";
+  return n;
+}
+function mk(name,type,color){
+  const [p,b,f,s] = type==="Mii"?MII_STATS:STATS[name];
+  const ch = type==="Mii"?CHEM[color+" Mii"]:CHEM[name];
+  const pl = {name,type,color,p,b,f,s,base:baseOf(name),good:ch.good,bad:ch.bad};
+  const raw = 1.1*b+0.8*f+0.6*s+0.3*p+0.9*Math.max(0,p-6);
+  pl.ovr = Math.round(40+(raw-12)*7.5+(type==="Captain"?4:0));
+  return pl;
+}
+const POOL = [
+  ...CAPTAINS.map(n=>mk(n,"Captain")),
+  ...PLAYERS.map(n=>mk(n,"Player")),
+  ...MIIS.map(([n,c])=>mk(n,"Mii",c)),
+];
+const BY = Object.fromEntries(POOL.map(p=>[p.name,p]));
+function lists(list,c){
+  for(const t of list){
+    if(t===c.name||t===c.base) return true;
+    if(c.type==="Mii"&&t===c.color+" Mii") return true;
+  }
+  return false;
+}
+const _chemCache={};
+function chem(a,b){ // +1 good, -1 bad, 0 neutral
+  if(a===b) return 0;
+  const k=a.name+"|"+b.name; if(k in _chemCache) return _chemCache[k];
+  let v=0;
+  if(a.type==="Mii"&&b.type==="Mii"&&a.color===b.color) v=1;
+  else if(lists(a.good,b)||lists(b.good,a)) v=1;
+  if(lists(a.bad,b)||lists(b.bad,a)) v=-1;
+  return _chemCache[k]=_chemCache[b.name+"|"+a.name]=v;
+}
+
+/* =================================================================
+   Seeded RNG
+   ================================================================= */
+function h32(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rngOf = s=>mulberry(h32(s));
+const shuffle=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const DEV = new URLSearchParams(location.search).has("dev");
+const d = new Date();
+const DATE = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const SALT = DEV ? String(Math.random()) : "";   // dev mode: fresh random draft every reload
+const SEED = "kssl-"+DATE+SALT;
+const KEY = "kssl-daily-draft-"+DATE+SALT;
+
+const dayR = rngOf(SEED);
+const MY_SLOT = Math.floor(dayR()*TEAMS);
+const cpuNames = (()=>{const used=new Set(),out=[];const A=shuffle([...NAME_A],dayR),B=shuffle([...NAME_B],dayR);for(let i=0;out.length<TEAMS-1;i++){const n=A[i%A.length]+" "+B[i%B.length];if(!used.has(n)){used.add(n);out.push(n)}}return out})();
+
+/* =================================================================
+   State (saved after every action so a reload resumes)
+   ================================================================= */
+let S = JSON.parse(localStorage.getItem(KEY)||"null");
+function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+function newState(myName,manager){
+  const teams = []; let ci=0;
+  for(let i=0;i<TEAMS;i++) teams.push(i===MY_SLOT?{name:myName,me:true,roster:[]}:{name:cpuNames[ci++],me:false,roster:[]});
+  return {phase:"draft",pick:0,teams,log:[],lineup:null,result:null,manager,submitted:false};
+}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ord=n=>{const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+const P = n=>BY[n];
+
+/* =================================================================
+   Draft
+   ================================================================= */
+const teamAt = n=>{const r=Math.floor(n/TEAMS),i=n%TEAMS;return r%2===0?i:TEAMS-1-i};
+const taken = ()=>new Set(S.teams.flatMap(t=>t.roster));
+const hasCap = t=>t.roster.some(n=>P(n).type==="Captain");
+const capOf = names=>names.find(n=>P(n).type==="Captain");  // first captain drafted leads the team
+function legal(t,p,tk){
+  if(tk.has(p.name)) return false;
+  if(p.type!=="Captain"&&!hasCap(t)&&ROUNDS-t.roster.length===1) return false;
+  // An extra captain is only allowed if enough captains are left for every team that still needs one
+  if(p.type==="Captain"&&hasCap(t)){
+    const capsLeft=CAPTAINS.filter(n=>!tk.has(n)).length, needing=S.teams.filter(x=>!hasCap(x)).length;
+    if(capsLeft-1<needing) return false;
+  }
+  return true;
+}
+function chemWith(t,p){let g=0,b=0;for(const n of t.roster){const c=chem(p,P(n));if(c>0)g++;else if(c<0)b++}return [g,b]}
+function cpuPick(ti){
+  const t=S.teams[ti],tk=taken();
+  let best=null,bs=-1e9;
+  for(const p of POOL){
+    if(!legal(t,p,tk)) continue;
+    const [g,b]=chemWith(t,p);
+    let sc = p.ovr + g*1.6 - b*2.4 + rngOf(SEED+"|"+S.pick+"|"+p.name)()*7;
+    if(p.type==="Captain") sc += hasCap(t) ? -4 : 3 + t.roster.length;  // extra captains are just players (no star bonus)
+    if(p.p>=8 && !t.roster.some(n=>P(n).p>=8)) sc += 3;  // want a real pitcher
+    if(sc>bs){bs=sc;best=p}
+  }
+  return best;
+}
+function doPick(ti,p){
+  const t=S.teams[ti];
+  t.roster.push(p.name);
+  S.log.unshift({n:S.pick+1,r:Math.floor(S.pick/TEAMS)+1,t:ti,p:p.name});
+  S.pick++; save();
+}
+let timer=null;
+function step(){
+  clearTimeout(timer);
+  renderDraft();
+  if(S.pick>=TOTAL){ timer=setTimeout(toLineup,700); return; }
+  const ti=teamAt(S.pick);
+  if(ti===MY_SLOT) return;
+  timer=setTimeout(()=>{doPick(ti,cpuPick(ti));step()},260);
+}
+let filter="all";
+function statCell(v){return `<td class="num st ${v>=8?"hi":v<=3?"lo":""}">${v}</td>`}
+function nameCell(p){
+  const sw=p.type==="Mii"?`<i class="sw" style="background:${MII_HEX[p.color]}"></i>`:"";
+  const tag=p.type==="Captain"?' <span class="tag t-cap">Captain</span>':p.type==="Mii"?` <span class="tag t-mii">${p.color} Mii</span>`:"";
+  return `${sw}<b>${esc(p.name)}</b>${tag}`;
+}
+function renderDraft(){
+  const me=S.teams[MY_SLOT],tk=taken();
+  const ti=S.pick<TOTAL?teamAt(S.pick):-1, mine=ti===MY_SLOT;
+  const cl=$("clock"); cl.className="clock"+(mine?" mine":"");
+  let until=""; if(!mine&&ti>=0){for(let n=S.pick;n<TOTAL;n++)if(teamAt(n)===MY_SLOT){until=`You pick in ${n-S.pick}`;break}}
+  const last=S.log[0];
+  cl.innerHTML = ti<0?`<div class="otc">Draft complete!</div>`:
+   `<div><div class="lbl">Round ${Math.floor(S.pick/TEAMS)+1} · Pick ${S.pick+1}</div><div class="otc">${mine?"You're on the clock":esc(S.teams[ti].name)}</div></div>
+    <div class="last">${last?`Last pick: <b>${esc(last.p)}</b> to ${esc(S.teams[last.t].name)}`:"First pick of the draft"}${!mine&&until?` · <span style="color:var(--gold)">${until}</span>`:""}${mine&&!hasCap(me)&&ROUNDS-me.roster.length===1?` · <span style="color:var(--gold)">Last pick: you must take a captain</span>`:""}</div>`;
+
+  const q=$("search").value.toLowerCase();
+  const rows=POOL.filter(p=>!tk.has(p.name)&&(filter==="all"||p.type===filter)&&(!q||p.name.toLowerCase().includes(q)||(p.color||"").toLowerCase().includes(q)))
+    .sort((a,b)=>b.ovr-a.ovr);
+  $("pool").innerHTML=rows.map(p=>{
+    const ok=mine&&legal(me,p,tk); const [g,b]=chemWith(me,p);
+    const tip=`Good: ${p.good.join(", ")||"None"}${p.type==="Mii"?", other "+p.color+" Miis":""}\nBad: ${p.bad.join(", ")||"None"}`;
+    return `<tr class="${ok?"can":mine?"no":""}" data-n="${esc(p.name)}" title="${esc(tip)}"><td>${nameCell(p)}</td>${statCell(p.p)}${statCell(p.b)}${statCell(p.f)}${statCell(p.s)}<td class="num ovr">${p.ovr}</td><td class="num">${g?`<span class="cg">+${g}</span>`:""}${g&&b?" ":""}${b?`<span class="cb">−${b}</span>`:""}${!g&&!b?'<span style="color:var(--mute)">–</span>':""}</td></tr>`}).join("")||`<tr><td colspan="7" class="empty">No characters match.</td></tr>`;
+
+  $("myTeam").innerHTML=me.roster.length?me.roster.map((n,i)=>{const p=P(n);return `<li><span class="n">${i+1}</span><span class="nm">${p.type==="Captain"&&n!==capOf(me.roster)?nameCell(p).replace(">Captain<",">Captain · as player<"):nameCell(p)}</span><span class="ovr">${p.ovr}</span></li>`}).join(""):`<li class="empty">No picks yet. You pick ${ord(MY_SLOT+1)}.</li>`;
+  $("log").innerHTML=S.log.map(l=>`<div class="${l.t===MY_SLOT?"me":""}">${l.r}.${String((l.n-1)%TEAMS+1)} · #${l.n} — ${esc(S.teams[l.t].name)}: <b>${esc(l.p)}</b></div>`).join("");
+  $("board").innerHTML=S.teams.map((t,i)=>`<article class="card ${t.me?"mine":""} ${i===ti?"otc-now":""}"><div class="hd"><h3>${i+1}. ${esc(t.name)}</h3>${t.me?'<span class="rec">YOU</span>':""}</div><ol class="ros">${t.roster.map((n,k)=>`<li><span class="n">${k+1}</span><span class="nm">${esc(n)}</span>${n===capOf(t.roster)?'<span class="tag t-cap">C</span>':""}</li>`).join("")||'<li class="empty">—</li>'}</ol></article>`).join("");
+}
+$("pool").addEventListener("click",e=>{
+  const tr=e.target.closest("tr.can"); if(!tr) return;
+  if(teamAt(S.pick)!==MY_SLOT) return;
+  doPick(MY_SLOT,P(tr.dataset.n)); step();
+});
+document.querySelectorAll(".chip[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll(".chip[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderDraft()});
+$("search").oninput=renderDraft;
+
+/* =================================================================
+   Team rating model (uses lineup, positions and chemistry)
+   ================================================================= */
+const SLOT_W=[1.12,1.1,1.08,1.05,1.0,0.97,0.94,0.92,0.9];
+function rate(lu){ // lu = {order:[10 names], pos:{name:pos}}
+  const bat=lu.order.slice(0,9).map(P);
+  const at={}; lu.order.slice(0,9).forEach(n=>{if(lu.pos[n])at[lu.pos[n]]=P(n)});
+  // Offense: batting + a little speed, weighted by spot in the order
+  let off=0; bat.forEach((p,i)=>off+=SLOT_W[i]*(p.b+0.3*p.s));
+  let batChem=0; for(let i=0;i<9;i++){batChem+=chem(bat[i],bat[(i+1)%9])}
+  const cap=lu.cap||capOf(lu.order);
+  if(cap&&lu.order.slice(0,9).includes(cap)) off+=2;  // team captain's star swings
+  off+=batChem*0.8;
+  // Defense: pitcher matters most, then fielders by position
+  let def=0;
+  for(const pos of POS){const p=at[pos]; if(!p){def-=6;continue}
+    if(pos==="P") def+=p.p*2.5;
+    else if(pos==="C") def+=p.f*0.8;
+    else if(["1B","2B","3B","SS"].includes(pos)) def+=p.f*0.9+p.s*0.3;
+    else def+=p.f*0.6+p.s*0.6;
+  }
+  let fieldChem=0; for(const [a,b] of ADJ){if(at[a]&&at[b]) fieldChem+=chem(at[a],at[b])}
+  def+=fieldChem>0?fieldChem*0.6:fieldChem*0.8;
+  // Clubhouse chemistry: every pair in the starting 9
+  let team=0; for(let i=0;i<9;i++)for(let j=i+1;j<9;j++)team+=chem(bat[i],bat[j]);
+  off+=team*0.12; def+=team*0.12;
+  return {off,def,batChem,fieldChem,team,chem:batChem+fieldChem+team};
+}
+// Simple lineup builder (CPU + Auto-fill): good, not perfect — you can beat it
+function autoLineup(names){
+  const ps=names.map(P);
+  const pitcher=[...ps].sort((a,b)=>(b.p*2.5)-(a.p*2.5)||b.f-a.f)[0];
+  const val=p=>p.b+0.7*p.f+0.4*p.s;
+  const rest=ps.filter(p=>p!==pitcher).sort((a,b)=>val(b)-val(a));
+  const bench=rest.pop();
+  const pos={[pitcher.name]:"P"}; const pool=[...rest];
+  const fit={SS:p=>p.f*0.9+p.s*0.3,CF:p=>p.f*0.6+p.s*0.6,"2B":p=>p.f*0.9+p.s*0.3,"3B":p=>p.f*0.9+p.s*0.3,LF:p=>p.f*0.6+p.s*0.6,RF:p=>p.f*0.6+p.s*0.6,"1B":p=>p.f*0.9+p.s*0.3,C:p=>p.f*0.8};
+  for(const k of ["SS","CF","2B","3B","LF","RF","1B","C"]){pool.sort((a,b)=>fit[k](b)-fit[k](a));pos[pool.shift().name]=k}
+  const nine=[pitcher,...rest].sort((a,b)=>(b.b+0.3*b.s)-(a.b+0.3*a.s));
+  return {order:[...nine.map(p=>p.name),bench.name],pos,cap:capOf(names)};
+}
+
+/* =================================================================
+   Lineup card
+   ================================================================= */
+let LU=null, sel=-1, selPos=null;  // sel = highlighted batting spot, selPos = highlighted field position
+function toLineup(){
+  S.phase="lineup";
+  if(!S.lineup) S.lineup=autoLineup(S.teams[MY_SLOT].roster);
+  save(); show("lineup"); LU=S.lineup; renderLineup();
+}
+function renderLineup(){
+  const row=(n,i)=>{const p=P(n),pos=LU.pos[n]||"";
+    const opts=["–",...POS].map(o=>`<option ${o===(pos||"–")?"selected":""}>${o}</option>`).join("");
+    return `<li class="${i===sel?"sel":""}" data-i="${i}" tabindex="0"><span class="num">${i<9?i+1:"B"}</span><span class="who">${esc(n)}${n===(LU.cap||capOf(LU.order))?' <span class="tag t-cap">C</span>':""}<small>P${p.p} · B${p.b} · F${p.f} · S${p.s}</small></span>${i<9?`<select class="${pos?"":"empty"}" data-i="${i}">${opts}</select>`:""}<span class="mv"><button data-up="${i}" aria-label="Move up">▲</button><button data-dn="${i}" aria-label="Move down">▼</button></span></li>`};
+  // chemistry links between consecutive batters
+  let html=""; for(let i=0;i<9;i++){html+=row(LU.order[i],i); if(i<8){const c=chem(P(LU.order[i]),P(LU.order[i+1]));html+=`<span class="link ${c>0?"cg":c<0?"cb":""}">${c>0?"♥ good chemistry":c<0?"✕ bad chemistry":""}</span>`}}
+  $("order").innerHTML=html;
+  $("bench").innerHTML=row(LU.order[9],9);
+  // field
+  const at={}; LU.order.slice(0,9).forEach(n=>{if(LU.pos[n])at[LU.pos[n]]=n});
+  let f=`<defs><clipPath id="fan"><path d="M220 372 L8 160 A300 300 0 0 1 432 160 Z"/></clipPath></defs>
+  <rect x="0" y="0" width="440" height="420" rx="18" fill="#23692b"/>
+  <path d="M220 372 L8 160 A300 300 0 0 1 432 160 Z" fill="#2f8f3a" stroke="#1d5e25" stroke-width="4"/>
+  <g clip-path="url(#fan)">${[-3,-1,1,3].map(k=>{const a=k*Math.PI/16;return `<path d="M220 372 L${220+420*Math.sin(a)} ${372-420*Math.cos(a)}" stroke="#ffffff0d" stroke-width="40"/>`}).join("")}</g>
+  <path d="M220 364 L322 262 Q220 110 118 262 Z" fill="#b5713b"/>
+  <path d="M220 330 L281 269 L220 208 L159 269 Z" fill="#3aa24a"/>
+  <circle cx="220" cy="269" r="16" fill="#b5713b"/><rect x="214" y="265" width="12" height="4" fill="#fff"/>
+  ${[[288,269],[220,201],[152,269]].map(([x,y])=>`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="#fff" transform="rotate(45 ${x} ${y})"/>`).join("")}
+  <path d="M213 336 h14 v6 l-7 7 l-7 -7z" fill="#fff"/>`;
+  for(const [a,b] of ADJ){if(!at[a]||!at[b])continue;const c=chem(P(at[a]),P(at[b]));if(!c)continue;const [x1,y1]=SPOT[a],[x2,y2]=SPOT[b];
+    f+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c>0?"#7be07f":"#ff5d5d"}" stroke-width="4" stroke-dasharray="${c>0?"0":"6 5"}" opacity=".9"/>`}
+  POS.forEach(p=>{const [x,y]=SPOT[p],n=at[p],hot=selPos===p;
+    f+=`<g class="pos" data-p="${p}">${hot?`<circle cx="${x}" cy="${y}" r="27" fill="#fbd00055"/>`:""}<circle cx="${x}" cy="${y}" r="19" fill="${hot?"#b88a00":n?"#e52521":"#1c2650"}" stroke="${hot?"#fbd000":"#fff"}" stroke-width="${hot?5:3}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" fill="#fff">${p}</text>${n?`<text x="${x}" y="${y+34}" text-anchor="middle" font-size="12.5" fill="#fff" stroke="#0b1024" stroke-width="4" paint-order="stroke">${esc(n.length>15?n.slice(0,14)+"…":n)}</text>`:""}</g>`});
+  $("field").innerHTML=f;
+  $("fieldHint").innerHTML=selPos?`<b style="color:var(--gold)">${selPos}${at[selPos]?" · "+esc(at[selPos]):""}</b> selected. Tap another position to swap, or tap it again to cancel.`:"Tap a position, then tap another position to swap those two players.";
+  $("orderHint").innerHTML=sel>=0?`<b style="color:var(--gold)">${esc(LU.order[sel])}</b> selected. ${sel===9?"Tap a starter to swap them out. Your bench player takes over their position.":"Tap another hitter to swap batting order. Positions stay the same."}`:"Tap a hitter, then tap another hitter to swap their spots in the order. Positions don't change.";
+  // meters
+  const r=rate(LU);
+  $("meters").innerHTML=[["Offense",r.off.toFixed(0)],["Defense",r.def.toFixed(0)],["Bat chem",(r.batChem>0?"+":"")+r.batChem],["Field chem",(r.fieldChem>0?"+":"")+r.fieldChem]].map(([k,v])=>`<div class="meter"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+  const nine=LU.order.slice(0,9).map(P),links=[];
+  for(let i=0;i<9;i++)for(let j=i+1;j<9;j++){const c=chem(nine[i],nine[j]);if(c)links.push(`<span class="${c>0?"cg":"cb"}">${c>0?"♥":"✕"} ${esc(nine[i].name)} & ${esc(nine[j].name)}</span>`)}
+  $("chemlist").innerHTML=`<div class="lu-h" style="font-size:16px;margin:4px 0 2px">Team chemistry (${r.team>0?"+":""}${r.team})</div>`+(links.join("")||'<span class="empty">No chemistry links among your starting 9.</span>');
+  const missing=POS.filter(p=>!at[p]); $("luMsg").textContent=missing.length?`Fill every position: ${missing.join(", ")} still empty.`:"";
+  $("playBtn").disabled=missing.length>0;
+  save();
+}
+function setPos(name,p){ // assign; whoever had p swaps to name's old spot
+  const old=LU.pos[name]; const other=Object.keys(LU.pos).find(n=>LU.pos[n]===p&&LU.order.indexOf(n)<9);
+  if(other&&other!==name){ if(old) LU.pos[other]=old; else delete LU.pos[other]; }
+  if(p) LU.pos[name]=p; else delete LU.pos[name];
+}
+function swapPos(a,b){ // swap whoever plays position a with whoever plays b
+  const starters=LU.order.slice(0,9), na=starters.find(n=>LU.pos[n]===a), nb=starters.find(n=>LU.pos[n]===b);
+  if(na) LU.pos[na]=b; if(nb) LU.pos[nb]=a;
+}
+function swap(i,j){
+  if(j<0||j>9) return;
+  const a=LU.order[i],b=LU.order[j];
+  [LU.order[i],LU.order[j]]=[b,a];
+  // moving someone to the bench: the new starter takes their position
+  if(i===9||j===9){const bench=LU.order[9],starter=i===9?LU.order[j]:LU.order[i];
+    if(LU.pos[bench]){LU.pos[starter]=LU.pos[bench];delete LU.pos[bench]}}
+  sel=sel===i?j:sel===j?i:sel;
+}
+$("v-lineup").addEventListener("click",e=>{
+  const up=e.target.closest("[data-up]"),dn=e.target.closest("[data-dn]");
+  if(up){const i=+up.dataset.up;swap(i,i-1);renderLineup();return}
+  if(dn){const i=+dn.dataset.dn;swap(i,i+1);renderLineup();return}
+  if(e.target.closest("select")) return;
+  const g=e.target.closest(".pos");
+  if(g){ const p=g.dataset.p; sel=-1;
+    if(selPos===null) selPos=p; else if(selPos===p) selPos=null; else {swapPos(selPos,p);selPos=null}
+    renderLineup(); return; }
+  const li=e.target.closest("li[data-i]");
+  if(li){const i=+li.dataset.i; selPos=null; if(sel>=0&&sel!==i){swap(sel,i);sel=-1} else sel=sel===i?-1:i; renderLineup()}
+});
+$("v-lineup").addEventListener("change",e=>{const s=e.target.closest("select[data-i]");if(!s)return;setPos(LU.order[+s.dataset.i],s.value==="–"?null:s.value);renderLineup()});
+$("autoBtn").onclick=()=>{S.lineup=LU=autoLineup(S.teams[MY_SLOT].roster);sel=-1;selPos=null;renderLineup()};
+$("playBtn").onclick=()=>playSeason();
+
+/* =================================================================
+   Season + tournament
+   Every game is simulated inning by inning up front (seeded by your
+   lineup, so the outcome is fixed), then played back live.
+   ================================================================= */
+function poisson(m,r){let n=0,L=Math.exp(-m),p=1;do{n++;p*=r()}while(p>L);return n-1}
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function buildSchedule(){ // round robin (circle method) twice, home/away flipped the second time
+  let arr=[...Array(TEAMS).keys()];const rounds=[];
+  for(let k=0;k<TEAMS-1;k++){
+    const g=[];for(let i=0;i<TEAMS/2;i++){let a=arr[i],h=arr[TEAMS-1-i];if((k+i)%2)[a,h]=[h,a];g.push([a,h])}
+    rounds.push(g);arr=[arr[0],arr[TEAMS-1],...arr.slice(1,TEAMS-1)];
+  }
+  return [...rounds,...rounds.map(g=>g.map(([a,h])=>[h,a]))];
+}
+function simulateAll(){
+  const r=rngOf(SEED+"|season|"+JSON.stringify(S.lineup));
+  const T=S.teams.map((t,i)=>{const lu=t.me?S.lineup:autoLineup(t.roster);return {i,lu,rt:rate(lu),w:0,l:0,rf:0,ra:0,bat:0}});
+  const avgO=sum(T.map(t=>t.rt.off))/TEAMS, avgD=sum(T.map(t=>t.rt.def))/TEAMS;
+  const exp=(A,B)=>Math.max(0.6,4.6*Math.exp(0.045*(A.rt.off-avgO)-0.04*(B.rt.def-avgD)));
+  function play(T0,runs,hits,inn,top){ // describe a scoring half-inning
+    const nine=T0.lu.order.slice(0,9), faced=3+hits+(r()<0.25?1:0);
+    const who=nine[(T0.bat+faced-1)%9]; T0.bat=(T0.bat+faced)%9;
+    if(!runs) return null;
+    const b=P(who).b, hr=r()<(runs===1?0.14:0.22)+0.05*(b-5);
+    let t;
+    if(hr) t=runs===1?"solo home run":runs===4?"GRAND SLAM!":`${runs}-run homer`;
+    else if(runs===1) t=r()<0.6?"RBI single":"RBI double";
+    else if(runs<=3) t=r()<0.5?`${runs}-run double`:`${runs}-run single`;
+    else t=`caps a ${runs}-run rally`;
+    return {who,t,hr};
+  }
+  function simGame(A,B){ // A away, B home
+    const g={a:A.i,h:B.i,la:[],lh:[],ha:[],hh:[],plays:[]};
+    A.bat=0;B.bat=0;
+    const la=exp(A,B)/9, lb=exp(B,A)/9;
+    const half=(T0,lam,arr,harr,inn,top)=>{
+      const runs=poisson(lam,r), hits=runs?runs+(r()<0.5?1:0):(r()<0.45?1:0)+(r()<0.12?1:0);
+      arr.push(runs);harr.push(hits);
+      const pl=play(T0,runs,hits,inn,top);
+      if(pl) g.plays.push({hi:g.la.length+g.lh.length-1,inn,top,team:T0.i,...pl,sa:sum(g.la),sh:sum(g.lh)});
+    };
+    for(let inn=1;;inn++){
+      half(A,la,g.la,g.ha,inn,true);
+      if(inn>=9&&sum(g.lh)>sum(g.la))break;            // home team doesn't need to bat
+      half(B,lb,g.lh,g.hh,inn,false);
+      if(inn>=9&&sum(g.la)!==sum(g.lh))break;
+    }
+    g.sa=sum(g.la);g.sh=sum(g.lh);g.w=g.sa>g.sh?A.i:B.i;
+    return g;
+  }
+  const weeks=buildSchedule().map(w=>w.map(([a,h])=>simGame(T[a],T[h])));
+  for(const w of weeks)for(const g of w){
+    const A=T[g.a],B=T[g.h];A.rf+=g.sa;A.ra+=g.sh;B.rf+=g.sh;B.ra+=g.sa;
+    (g.w===g.a?A:B).w++;(g.w===g.a?B:A).l++;
+  }
+  const stand=[...T].sort((x,y)=>y.w-x.w||(y.rf-y.ra)-(x.rf-x.ra)||y.rt.off-x.rt.off);
+  // best-of-3: higher seed (A) hosts games 1 and 3
+  const series=(A,B,label)=>{const games=[];let wa=0,wb=0;
+    while(wa<2&&wb<2){const g=games.length===1?simGame(A,B):simGame(B,A);games.push(g);g.w===A.i?wa++:wb++}
+    return {label,a:A.i,b:B.i,wa,wb,w:wa>wb?A.i:B.i,games,gs:games.map(g=>g.a===A.i?`${g.sa}-${g.sh}`:`${g.sh}-${g.sa}`)}};
+  const s1=series(stand[0],stand[3],"Semifinal · 1 vs 4"), s2=series(stand[1],stand[2],"Semifinal · 2 vs 3");
+  const fin=series(T[s1.w],T[s2.w],"KSSL Final");
+  const poOrder=[];for(let k=0;k<3;k++){if(s1.games[k])poOrder.push(["s1",k]);if(s2.games[k])poOrder.push(["s2",k])}
+  fin.games.forEach((_,k)=>poOrder.push(["fin",k]));
+  const me=T[MY_SLOT], place=stand.indexOf(me)+1;
+  const rank = fin.w===MY_SLOT?4:(fin.a===MY_SLOT||fin.b===MY_SLOT)?3:place<=4?2:1;
+  const finish = ["Missed playoffs","Semifinalist","🥈 Runner-up","🏆 Champion"][rank-1];
+  const myGames=[];for(const w of weeks)for(const g of w){if(g.a===MY_SLOT)myGames.push({opp:S.teams[g.h].name,f:g.sa,a:g.sh});else if(g.h===MY_SLOT)myGames.push({opp:S.teams[g.a].name,f:g.sh,a:g.sa})}
+  S.result={stand:stand.map(t=>({i:t.i,w:t.w,l:t.l,rd:t.rf-t.ra,off:t.rt.off,def:t.rt.def,chem:t.rt.chem})),
+    lineups:T.map(t=>t.lu),weeks,s1,s2,fin,poOrder,finish,rank,place,w:me.w,l:me.l,rd:me.rf-me.ra,rec:`${me.w}-${me.l}`,games:myGames};
+}
+function playSeason(){
+  simulateAll();
+  S.phase="season";S.prog={week:0,po:0};save();
+  show("live");playWeek();
+}
+
+/* ---------- live playback ---------- */
+let anim=null, SPEED=+(localStorage.getItem("kssl-draft-speed")||1);
+const stopAnim=()=>{clearTimeout(anim);anim=null};
+const halves=g=>g.la.length+g.lh.length;
+function runGames(games,render,done){
+  stopAnim();const ks=games.map(()=>0);
+  const tick=()=>{let all=true;games.forEach((g,i)=>{if(ks[i]<halves(g))ks[i]++;if(ks[i]<halves(g))all=false});
+    render(ks);anim=all?setTimeout(done,900/SPEED):setTimeout(tick,380/SPEED)};
+  render(ks);anim=setTimeout(tick,380/SPEED);
+}
+function scoreAt(g,k){const t=Math.ceil(k/2),b=Math.floor(k/2);return {t,b,sa:sum(g.la.slice(0,t)),sh:sum(g.lh.slice(0,b)),ha:sum(g.ha.slice(0,t)),hh:sum(g.hh.slice(0,b))}}
+function statusAt(g,k){
+  if(k>=halves(g)){const inns=g.la.length;return inns>9?`Final/${inns}`:"Final"}
+  if(!k) return "First pitch";
+  const last=k-1;return `${last%2?"Bot":"Top"} ${ord(Math.floor(last/2)+1)}`;
+}
+const tname=i=>esc(S.teams[i].name)+(i===MY_SLOT?" (You)":"");
+function recs(){ // records from finished regular-season weeks
+  const R=S.result,rc=S.teams.map(()=>({w:0,l:0,rd:0}));
+  R.weeks.slice(0,S.prog.week).forEach(w=>w.forEach(g=>{rc[g.w].w++;rc[g.w===g.a?g.h:g.a].l++;rc[g.a].rd+=g.sa-g.sh;rc[g.h].rd+=g.sh-g.sa}));
+  return rc;
+}
+function bigGame(g,k,label,rc){
+  const s=scoreAt(g,k),fin=k>=halves(g),cols=Math.max(9,s.t);
+  const cell=(arr,n,i,isHome)=>i<n?arr[i]:(fin&&isHome&&i===g.lh.length&&i<g.la.length?"X":"");
+  const nowCol=fin?-1:Math.floor((k-1)/2);
+  const row=(i,arr,n,tot,h,isHome)=>`<tr><td class="tm ${fin&&g.w===i?"lead":""}">${tname(i)}${rc?`<small>${rc[i].w}-${rc[i].l}</small>`:""}</td>${Array.from({length:cols},(_,c)=>`<td class="${c===nowCol?"now":""}">${cell(arr,n,c,isHome)}</td>`).join("")}<td class="tot">${tot}</td><td>${h}</td></tr>`;
+  const plays=g.plays.filter(p=>p.hi<k).reverse();
+  return `<div class="gcard ${g.a===MY_SLOT||g.h===MY_SLOT?"mine":""}"><div class="gt"><h3>${label}</h3><span class="status ${fin?"fin":""}">${statusAt(g,k)}</span></div>
+  <div class="scroll"><table class="ls"><thead><tr><th class="tm">Team</th>${Array.from({length:cols},(_,c)=>`<th>${c+1}</th>`).join("")}<th>R</th><th>H</th></tr></thead><tbody>
+  ${row(g.a,g.la,s.t,s.sa,s.ha,false)}${row(g.h,g.lh,s.b,s.sh,s.hh,true)}</tbody></table></div>
+  <ul class="pbp">${plays.length?plays.map((p,j)=>`<li class="${j===0&&p.hi===k-1?"new":""}"><span class="inn">${p.top?"Top":"Bot"} ${ord(p.inn)}</span><span><b>${esc(p.who)}</b> (${esc(S.teams[p.team].name)}) ${esc(p.t)} · ${p.sa}-${p.sh}</span></li>`).join(""):`<li class="empty">No runs yet.</li>`}</ul>
+  ${fin?`<div class="champ" style="font-size:18px;margin-top:10px">${g.w===MY_SLOT?"✅ ":""}<span>${tname(g.w)}</span> win ${Math.max(g.sa,g.sh)}-${Math.min(g.sa,g.sh)}</div>`:""}</div>`;
+}
+function miniGame(g,k,rc){
+  const s=scoreAt(g,k),fin=k>=halves(g);
+  const r=(i,v,o)=>`<div class="r ${fin&&v>o?"lead":""}"><span>${tname(i)} <small style="color:var(--mute)">${rc[i].w}-${rc[i].l}</small></span><b>${v}</b></div>`;
+  return `<div class="mini">${r(g.a,s.sa,s.sh)}${r(g.h,s.sh,s.sa)}<div class="s">${statusAt(g,k)}</div></div>`;
+}
+function renderStand(){
+  const rc=recs();const order=S.teams.map((_,i)=>i).sort((a,b)=>rc[b].w-rc[a].w||rc[b].rd-rc[a].rd);
+  $("liveStand").innerHTML=order.map((i,k)=>`<tr class="${k<4?"in":""} ${i===MY_SLOT?"you":""}"><td><span class="seed">${k+1}</span></td><td><b>${tname(i)}</b></td><td class="num">${rc[i].w}-${rc[i].l}</td><td class="num">${rc[i].rd>0?"+":""}${rc[i].rd}</td></tr>`).join("");
+}
+function speedChips(extra){
+  return `<div class="speed">${[1,2,4].map(v=>`<button class="chip" data-speed="${v}" aria-pressed="${SPEED===v}">${v}x</button>`).join("")}${extra||""}</div>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-speed]");if(!b)return;
+  SPEED=+b.dataset.speed;localStorage.setItem("kssl-draft-speed",SPEED);
+  document.querySelectorAll("[data-speed]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.speed===SPEED));
+});
+function playWeek(){
+  const R=S.result;
+  if(S.prog.week>=R.weeks.length){S.phase="bracket";save();poStage();return}
+  show("live");$("bracketWrap").innerHTML="";$("liveActions").innerHTML="";
+  const wk=S.prog.week, games=[...R.weeks[wk]].sort((x,y)=>(y.a===MY_SLOT||y.h===MY_SLOT)-(x.a===MY_SLOT||x.h===MY_SLOT));
+  const rc=recs(), me=rc[MY_SLOT];
+  $("liveHead").innerHTML=`<div><div class="lbl">Regular season</div><div class="otc">Week ${wk+1} of ${R.weeks.length}</div></div><div class="last">Your record: <b>${me.w}-${me.l}</b></div>${speedChips(`<button class="chip" id="skipBtn">Skip to playoffs ⏭</button>`)}`;
+  $("skipBtn").onclick=()=>{stopAnim();S.prog.week=R.weeks.length;save();renderStand();playWeek()};
+  renderStand();
+  runGames(games,ks=>{
+    $("feature").innerHTML=bigGame(games[0],ks[0],`Week ${wk+1}`,rc);
+    $("others").innerHTML=games.slice(1).map((g,i)=>miniGame(g,ks[i+1],rc)).join("");
+  },()=>{S.prog.week++;save();renderStand();anim=setTimeout(playWeek,1400/SPEED)});
+}
+function seriesWins(sid){ // wins revealed so far
+  const R=S.result,s=R[sid];let wa=0,wb=0;
+  R.poOrder.slice(0,S.prog.po).forEach(([id,k])=>{if(id===sid){s.games[k].w===s.a?wa++:wb++}});
+  return {wa,wb,done:wa===2||wb===2};
+}
+function bracketHTML(){
+  const R=S.result,x1=seriesWins("s1"),x2=seriesWins("s2"),xf=seriesWins("fin");
+  const box=(s,x,ta,tb)=>`<div class="game"><div class="lbl">${s.label} · best of 3</div><div class="row ${x.done&&x.wa===2?"w":""}"><span>${ta}</span><span>${x.wa}</span></div><div class="row ${x.done&&x.wb===2?"w":""}"><span>${tb}</span><span>${x.wb}</span></div></div>`;
+  const seedOf=i=>R.stand.findIndex(t=>t.i===i)+1;
+  const lab=i=>`<b style="color:var(--gold)">${seedOf(i)}</b> ${tname(i)}`;
+  return `<div class="bracket">${box(R.s1,x1,lab(R.s1.a),lab(R.s1.b))}${box(R.s2,x2,lab(R.s2.a),lab(R.s2.b))}${box(R.fin,xf,x1.done?lab(R.s1.w):"Winner 1 vs 4",x2.done?lab(R.s2.w):"Winner 2 vs 3")}</div>${xf.done?`<div class="champ">★ Champion: <span>${tname(R.fin.w)}</span></div>`:""}`;
+}
+function poLabel(idx){const R=S.result,[id,k]=R.poOrder[idx];return `${R[id].label} · Game ${k+1}`}
+function poStage(lastIdx){ // bracket + button; optionally keep the game that just ended on screen
+  const R=S.result;show("live");stopAnim();renderStand();$("others").innerHTML="";
+  const inPO=S.prog.po>0, left=S.prog.po<R.poOrder.length, myIn=[R.s1.a,R.s1.b,R.s2.a,R.s2.b].includes(MY_SLOT);
+  $("liveHead").innerHTML=`<div><div class="lbl">KSSL Tournament</div><div class="otc">${left?(inPO?"Up next: "+poLabel(S.prog.po):"Playoff bracket"):"Tournament complete"}</div></div><div class="last">${inPO?"":myIn?"You made the tournament! 🎉":"You missed the top 4. Watch the tournament play out."}</div>${speedChips()}`;
+  $("bracketWrap").innerHTML=bracketHTML();
+  if(lastIdx!==undefined){const [id,k]=R.poOrder[lastIdx];const g=R[id].games[k];$("feature").innerHTML=bigGame(g,halves(g),poLabel(lastIdx))}
+  else $("feature").innerHTML="";
+  $("liveActions").innerHTML=left?`<button class="go" id="poBtn">${inPO?"Next game ▶":"Start Playoffs ▶"}</button>`:`<button class="go" id="poBtn">See final results ▶</button>`;
+  $("poBtn").onclick=()=>{if(!left){S.phase="done";save();showResults();submitResult();scrollTo(0,0);return}S.phase="playoffs";save();playPO()};
+}
+function playPO(){
+  const R=S.result,idx=S.prog.po,[id,k]=R.poOrder[idx],g=R[id].games[k];
+  $("liveActions").innerHTML="";
+  $("liveHead").innerHTML=`<div><div class="lbl">KSSL Tournament</div><div class="otc">${poLabel(idx)}</div></div><div class="last"></div>${speedChips()}`;
+  runGames([g],ks=>{$("feature").innerHTML=bigGame(g,ks[0],poLabel(idx))},()=>{S.prog.po++;save();poStage(idx)});
+}
+function showResults(){
+  show("results");
+  const R=S.result,me=S.teams[MY_SLOT];
+  $("finish").textContent=R.finish;
+  $("finishSub").innerHTML=`${esc(me.name)} · Pick #${MY_SLOT+1} · ${R.rec} (${ord(R.place)} place)`;
+  const cap=capOf(me.roster);
+  const lu=R.lineups[MY_SLOT];
+  const share=`⚾ KSSL Daily Draft ${DATE}\n${me.name} · Pick #${MY_SLOT+1}\nCaptain: ${cap}\nRecord: ${R.rec} (${ord(R.place)})\n${R.finish}`;
+  $("shareTxt").textContent=share;
+  $("copyBtn").onclick=()=>{navigator.clipboard.writeText(share).then(()=>$("copyBtn").textContent="Copied!")};
+  const nm=i=>esc(S.teams[i].name)+(i===MY_SLOT?" (You)":"");
+  const box=s=>`<div class="game"><div class="lbl">${s.label}</div><div class="row ${s.w===s.a?"w":""}"><span>${nm(s.a)}</span><span>${s.wa}</span></div><div class="row ${s.w===s.b?"w":""}"><span>${nm(s.b)}</span><span>${s.wb}</span></div><div class="gs">Games: ${s.gs.join(" · ")}</div></div>`;
+  $("playoffs").innerHTML=`<div class="bracket">${box(R.s1)}${box(R.s2)}${box(R.fin)}</div><div class="champ">★ Champion: <span>${nm(R.fin.w)}</span></div>`;
+  $("standings").innerHTML=R.stand.map((s,k)=>`<tr class="${k<4?"in":""} ${s.i===MY_SLOT?"you":""}"><td><span class="seed">${k+1}</span></td><td><b>${nm(s.i)}</b></td><td class="num">${s.w}-${s.l}</td><td class="num">${s.rd>0?"+":""}${s.rd}</td><td class="num">${s.off.toFixed(0)}</td><td class="num">${s.def.toFixed(0)}</td><td class="num">${s.chem>0?"+":""}${s.chem}</td></tr>`).join("");
+  $("myGames").innerHTML=R.games.map((g,k)=>`<div><span>G${k+1} vs ${esc(g.opp)}</span><span class="${g.f>g.a?"W":"L"}">${g.f>g.a?"W":"L"} ${g.f}-${g.a}</span></div>`).join("");
+  renderLB(DATE);
+  setSubmitMsg();
+  $("allTeams").innerHTML=S.teams.map((t,i)=>{const l=R.lineups[i];return `<article class="card ${t.me?"mine":""}"><div class="hd"><h3>${esc(t.name)}</h3><span class="rec">${R.stand.find(s=>s.i===i).w}-${R.stand.find(s=>s.i===i).l}</span></div><ol class="ros">${l.order.map((n,k)=>`<li><span class="n">${k<9?k+1:"B"}</span><span class="nm">${esc(n)}</span><span style="color:var(--gold);font-weight:800">${k<9?l.pos[n]||"":"Bench"}</span></li>`).join("")}</ol></article>`}).join("");
+}
+
+/* =================================================================
+   Leaderboard
+   ================================================================= */
+function setSubmitMsg(text,cls){
+  const m=$("submitMsg");
+  if(text===undefined){
+    if(DEV){text="Dev mode: results aren't sent to the leaderboard.";cls=""}
+    else if(S.submitted){text="✓ Posted to today's leaderboard.";cls="ok"}
+    else if(!S.manager){text="Add your name next time to join the leaderboard.";cls=""}
+    else {text="Posting to the leaderboard…";cls=""}
+  }
+  m.className="lb-msg "+(cls||"");m.innerHTML=text;
+}
+async function submitResult(){
+  if(DEV||S.submitted||!S.manager||!S.result) return;
+  const R=S.result,me=S.teams[MY_SLOT],lu=R.lineups[MY_SLOT];
+  setSubmitMsg("Posting to the leaderboard…","");
+  try{
+    const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({
+      kind:"daily",date:DATE,manager:S.manager,team:me.name,pick:MY_SLOT+1,captain:capOf(me.roster),
+      w:R.w,l:R.l,rd:R.rd,place:R.place,rank:R.rank,lineup:lu.order.slice(0,9).map(n=>`${n} (${lu.pos[n]})`).join(", ")})});
+    const j=await r.json();
+    if(!j.ok) throw new Error(j.error||"Not saved");
+    S.submitted=true;save();setSubmitMsg();renderLB(DATE);
+  }catch(e){
+    setSubmitMsg(`Couldn't post to the leaderboard (${esc(e.message)}). <button class="chip" id="retryBtn" style="min-height:36px;padding:6px 12px">Try again</button>`,"err");
+    $("retryBtn").onclick=submitResult;
+  }
+}
+function dayShift(k){const x=new Date();x.setDate(x.getDate()+k);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`}
+async function renderLB(day){
+  const boxes=document.querySelectorAll(".lb-box");
+  const head=`<div class="lb-head"><h3>Daily Leaderboard</h3><select class="lbDay">${[0,-1,-2].map(k=>{const d=dayShift(k);return `<option value="${d}" ${d===day?"selected":""}>${k===0?"Today":k===-1?"Yesterday":d}</option>`}).join("")}</select></div>`;
+  boxes.forEach(b=>b.innerHTML=head+`<div class="empty">Loading…</div>`);
+  let body;
+  try{
+    const r=await fetch(ENDPOINT+"?daily="+encodeURIComponent(day),{cache:"no-store"});
+    const j=await r.json();
+    if(!Array.isArray(j.entries)) throw new Error("off");
+    const rows=j.entries.sort((a,b)=>b.rank-a.rank||b.w-a.w||b.rd-a.rd||String(a.at).localeCompare(String(b.at)));
+    const mine=S&&S.manager?S.manager.toLowerCase():"";
+    body=rows.length?`<div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Manager</th><th>Result</th><th class="num">W-L</th><th class="num">RD</th></tr></thead><tbody>${rows.map((e,i)=>`<tr class="${day===DATE&&e.manager.toLowerCase()===mine?"me":""}"><td><span class="seed">${i<3?["🥇","🥈","🥉"][i]:i+1}</span></td><td><b>${esc(e.manager)}</b><small>${esc(e.team)} · Pick #${e.pick} · ${esc(e.captain)}</small></td><td>${esc(e.finish)}</td><td class="num">${e.w}-${e.l}</td><td class="num">${e.rd>0?"+":""}${e.rd}</td></tr>`).join("")}</tbody></table></div>`
+      :`<div class="empty">Nobody has finished ${day===DATE?"today's":"that day's"} draft yet. Be the first!</div>`;
+  }catch(e){
+    body=`<div class="empty">The leaderboard isn't available right now.</div>`;
+  }
+  boxes.forEach(b=>{b.innerHTML=head+body;b.querySelector(".lbDay").onchange=ev=>renderLB(ev.target.value)});
+}
+
+/* =================================================================
+   Boot
+   ================================================================= */
+function show(v){for(const k of ["intro","draft","lineup","live","results"])$("v-"+k).classList.toggle("hidden",k!==v)}
+$("dayInfo").innerHTML=`${DATE}${DEV?" · <b>DEV</b>":""} · You pick <b>#${MY_SLOT+1}</b>`;
+$("introSlot").textContent=ord(MY_SLOT+1);
+$("teamName").value=localStorage.getItem("kssl-draft-name")||"";
+$("mgrName").value=localStorage.getItem("kssl-draft-manager")||"";
+$("startBtn").onclick=()=>{
+  const n=$("teamName").value.trim()||"My Team", m=$("mgrName").value.trim();
+  localStorage.setItem("kssl-draft-name",n); localStorage.setItem("kssl-draft-manager",m);
+  S=newState(n,m); save(); show("draft"); step();
+};
+if(S){ if(S.phase==="draft"){show("draft");step()} else if(S.phase==="lineup"){toLineup()} else if(S.phase==="season"){show("live");playWeek()} else if(S.phase==="bracket"||S.phase==="playoffs"){poStage()} else {showResults();submitResult()} }
+else renderLB(DATE);
+</script>
+</body>
+</html>
