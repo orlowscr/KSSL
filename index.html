@@ -73,6 +73,21 @@ tr.in td{background:#43b04712}
 .scroll{overflow-x:auto;padding-bottom:8px}
 .standt th,.standt td{padding:10px 7px;vertical-align:middle}.standt th:first-child,.standt td:first-child{padding-left:12px}.standt th:last-child,.standt td:last-child{padding-right:12px}.standt td.tm{overflow-wrap:break-word;width:100%}@media(max-width:600px){.standt th,.standt td{padding:9px 5px;font-size:13.5px}}.standt td.tm b{line-height:1.15}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1.15fr) 44px minmax(0,1fr);grid-template-areas:"l ll f lr r";align-items:center;margin-top:8px}
+.bk-l{grid-area:l}.bk-r{grid-area:r}.bk-f{grid-area:f;display:grid;gap:10px}.bk-ln-l{grid-area:ll}.bk-ln-r{grid-area:lr}
+.bk-ln{height:3px;background:var(--line);position:relative}
+.bk-ln::after{content:"";position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:var(--gold);transform:translateY(-50%)}
+.bk-ln-l::after{right:-5px}.bk-ln-r::after{left:-5px}
+.bk-tag{text-align:center;font:400 15px "Lilita One",sans-serif;letter-spacing:1px;color:var(--gold);text-transform:uppercase}
+.bk-f .game{border-color:var(--gold);box-shadow:0 5px 0 var(--gold-d)}
+.bk .champ{margin-top:0;font-size:18px;padding:10px}
+.bk-join{display:none}
+.sd{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border-radius:6px;background:var(--line);color:var(--ink);font:400 12px "Lilita One",sans-serif;font-style:normal;vertical-align:1px}
+@media(max-width:760px){.bk{grid-template-columns:1fr 1fr;grid-template-areas:"l r" "j j" "f f";column-gap:10px}.bk-ln{display:none}
+.bk-join{display:block;grid-area:j;height:26px;margin:0 25%;border:3px solid var(--line);border-top:0;border-radius:0 0 14px 14px;position:relative}
+.bk-join::after{content:"";position:absolute;left:50%;bottom:-17px;width:3px;height:14px;background:var(--line)}
+.bk-f{margin-top:16px}.bk .lbl{flex-wrap:wrap;font-size:12px;gap:6px}.bk .lbl .gd{flex-basis:100%}.bk .game{padding:10px}}
+.game .lbl img{flex:none}
 .bracket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
 .game{background:var(--panel);border:3px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 5px 0 #0008}
 .game .lbl{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--mute);margin-bottom:4px}
@@ -274,9 +289,9 @@ function render(){
     return `<div>${confHd(cf)}<div class="scroll"><table class="standt"><thead><tr><th>#</th><th>Team</th><th class="num">W-L</th><th class="num hide-s">Conf</th><th class="num">Pct</th><th class="num">RD</th><th class="num hide-s">RF</th><th class="num hide-s">RA</th><th class="num">Strk</th></tr></thead><tbody>${rs.map(s=>{const c=M.calc[s.team]||{};const rd=+s.rd||0;
       return `<tr class="${+s.cs<=2?"in":""}"><td><span class="seed">${esc(s.cs)}</span></td><td class="tm"><b>${esc(s.team)}</b></td><td class="num">${c.W??0}-${c.L??0}</td><td class="num hide-s">${c.cW??0}-${c.cL??0}</td><td class="num">${esc(s.pct)}</td><td class="num">${rd>0?"+"+rd:rd}</td><td class="num hide-s">${c.RF??0}</td><td class="num hide-s">${c.RA??0}</td><td class="num">${esc(c.streak||"–")}</td></tr>`}).join("")}</tbody></table></div></div>`}).join("");
   // playoffs
-  const box=p=>{const s=score(p.res);const aw=s&&s[0]>s[1],hw=s&&s[1]>s[0];
-    const lg=/finals/i.test(p.title)?"":`<img src="${/mkc/i.test(p.title)?"assets/mkc.png":"assets/slc.png"}" alt="">`;return `<div class="game"><div class="lbl">${lg}${esc(p.title)}${p.date&&!/tbd/i.test(p.date)?` <span class="gd">· ${esc(p.date)}</span>`:""}</div><div class="row ${aw?"w":""}"><span>${esc(p.away||"TBD")}</span><span>${s?s[0]:""}</span></div><div class="row ${hw?"w":""}"><span>${esc(p.home||"TBD")}</span><span>${s?s[1]:""}</span></div>${p.potg?`<div class="potg">⭐ Player of the Game: <b>${esc(p.potg)}</b></div>`:""}</div>`};
-  $("playoffs").innerHTML=`<div class="bracket">${box(M.po[0])}${box(M.po[1])}${box(M.po[2])}</div><div class="champ">★ Champion: <span>${esc(M.champ&&M.champ!=="TBD"?M.champ:"To be decided")}</span></div><p class="note">Until the regular season ends, the matchups show the current top two seeds.</p>`;
+  const box=(p,seed)=>{const s=score(p.res);const aw=s&&s[0]>s[1],hw=s&&s[1]>s[0];
+    const lg=/finals/i.test(p.title)?"":`<img src="${/mkc/i.test(p.title)?"assets/mkc.png":"assets/slc.png"}" alt="">`;return `<div class="game"><div class="lbl">${lg}${esc(p.title)}${p.date&&!/tbd/i.test(p.date)?` <span class="gd">· ${esc(p.date)}</span>`:""}</div><div class="row ${aw?"w":""}"><span>${seed&&p.away&&p.away!=="TBD"?`<i class="sd">2</i>`:""}${esc(p.away||"TBD")}</span><span>${s?s[0]:""}</span></div><div class="row ${hw?"w":""}"><span>${seed&&p.home&&p.home!=="TBD"?`<i class="sd">1</i>`:""}${esc(p.home||"TBD")}</span><span>${s?s[1]:""}</span></div>${p.potg?`<div class="potg">⭐ Player of the Game: <b>${esc(p.potg)}</b></div>`:""}</div>`};
+  $("playoffs").innerHTML=`<div class="bk"><div class="bk-s bk-l">${box(M.po[0],1)}</div><div class="bk-ln bk-ln-l" aria-hidden="true"></div><div class="bk-f">${box(M.po[1])}<div class="champ">🏆 Champion<br><span>${esc(M.champ&&M.champ!=="TBD"?M.champ:"To be decided")}</span></div></div><div class="bk-ln bk-ln-r" aria-hidden="true"></div><div class="bk-s bk-r">${box(M.po[2],1)}</div><div class="bk-join" aria-hidden="true"></div></div><p class="note">Until the regular season ends, the matchups show the current top two seeds.</p>`;
   // results
   const lastPlayed=M.weeks.reduce((a,w,i)=>w.games.some(x=>score(x.res))?i:a,-1);
   $("results").innerHTML=M.weeks.map((w,i)=>{const played=w.games.filter(x=>score(x.res)).length;
