@@ -154,6 +154,26 @@ section[hidden]{display:none}
 .sw{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid #fff6}
 body.tv .sub,body.tv .sync{display:none}body.tv .top{padding-top:10px}body.tv .logo{width:52px;border-width:3px;box-shadow:0 3px 0 var(--red-d),0 0 0 4px var(--red)}body.tv h1{font-size:30px}body.tv nav{margin:10px 0 8px}body.tv header{padding-bottom:18px}body.tv header::after{height:18px}body.tv main{padding-top:14px}body.tv footer{display:none}
 body.tv .wrap{max-width:none;padding:0 24px}body.tv .clock{padding:8px 16px;margin-bottom:10px}body.tv .board td{height:clamp(30px,3.6vh,42px);padding:3px 4px}body.tv .board th{padding:5px 4px}body.tv .avh{margin:10px 0 6px;font-size:18px}body.tv .avail{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:3px 6px}body.tv .avail span{font-size:13px;padding:2px 7px}
+/* Draft board in full screen: no header, big readable board, smaller on-the-clock bar */
+body.fs header,body.fs footer{display:none}
+body.fs main{padding:10px 0 0}
+body.fs .wrap{max-width:none;padding:0 16px}
+body.fs #v-draft:not([hidden]){height:calc(100vh - 10px);display:flex;flex-direction:column}
+body.fs .clock{padding:5px 14px;gap:6px 24px;margin-bottom:8px;border-width:2px;border-radius:14px;box-shadow:0 3px 0 var(--gold-d);flex:none}
+body.fs .clock .lbl{font-size:10px}
+body.fs .otc{font-size:clamp(20px,2.1vw,30px)}
+body.fs .pk{font-size:13px}
+body.fs .last{font-size:clamp(14px,1.15vw,18px)}
+body.fs .clock .chip{min-height:34px;padding:6px 12px;font-size:14px}
+body.fs .scroll{flex:none;padding-bottom:0}
+body.fs .board{min-width:0;border-width:2px}
+body.fs .board th{font-size:clamp(14px,1.35vw,22px);padding:5px 4px}
+body.fs .board th img{width:clamp(22px,1.7vw,30px);height:clamp(22px,1.7vw,30px);margin-bottom:3px}
+body.fs .board td{font-size:clamp(14px,min(1.35vw,2.5vh),26px);font-weight:800;height:4.8vh;padding:2px 5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.fs .board th:first-child,body.fs .board td.rd{width:clamp(64px,5vw,90px);font-size:clamp(15px,1.3vw,22px)}
+body.fs .avh{margin:8px 0 6px;font-size:clamp(16px,1.35vw,22px);flex:none}
+body.fs .avail{flex:1;min-height:0;overflow:auto;align-content:start;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,11vw,210px),1fr));gap:4px 6px;padding-bottom:8px}
+body.fs .avail span{font-size:clamp(14px,1.1vw,18px);padding:3px 8px}
 .lu-top{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
 .lu-top label{display:grid;gap:4px;font-weight:800;font-size:13px;color:var(--mute);flex:1 1 180px}
 .lu-top select,.lu-top input{font:600 16px "Nunito",sans-serif;color:var(--ink);background:var(--panel);border:3px solid var(--line);border-radius:12px;padding:9px 12px;min-height:48px}
@@ -449,6 +469,7 @@ function route(){const v=(location.hash||"#rosters").slice(1);const ok=["rosters
 addEventListener("hashchange",route);
 $("q").addEventListener("input",render);
 $("fsBtn").addEventListener("click",()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}});
+document.addEventListener("fullscreenchange",()=>{const on=!!document.fullscreenElement;document.body.classList.toggle("fs",on);$("fsBtn").textContent=on?"Exit full screen":"Full screen"});
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render()}));
 route();render();
 
