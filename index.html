@@ -20,7 +20,7 @@ html{background:var(--bg)}
 a{color:inherit}
 header{position:relative;padding-bottom:30px}
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(180deg,var(--grass) 0 9px,var(--grass-d) 9px 12px,transparent 12px),repeating-linear-gradient(90deg,var(--dirt) 0 46px,#87481f 46px 48px),var(--dirt);border-top:3px solid #2b6e2e}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 max(4vw,16px)}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-top:26px}
 .brand{display:flex;align-items:center;gap:16px}
 .logo{width:clamp(64px,9vw,92px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 5px 0 var(--red-d),0 0 0 7px var(--red);background:var(--panel)}
@@ -42,10 +42,15 @@ h3{font:400 21px/1.15 "Lilita One",sans-serif;margin:0;letter-spacing:.4px}
 .conf img{width:52px;height:52px;border-radius:14px;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 0 #0009}
 .dot{width:16px;height:16px;border-radius:50%;flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.rgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.rgrid{grid-template-columns:1fr}}
 .card{background:var(--panel);border:3px solid var(--c,var(--line));border-radius:18px;padding:0 16px 12px;box-shadow:0 6px 0 #0008;overflow:hidden}
 .card .hd{display:flex;align-items:center;gap:10px;margin:0 -16px 10px;padding:12px 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,var(--panel2)),var(--panel2))}
 .card .hd img{width:34px;height:34px;border-radius:10px;object-fit:cover;border:2px solid #fff}
-.card .hd h3{flex:1}
+.card .hd h3{flex:1;min-width:0;overflow-wrap:break-word;line-height:1.1}
+.card .hd img,.card .hd .rec{flex:none}
+.rgrid .card .hd h3{font-size:clamp(16px,1.4vw,20px)}
 .card .meta{color:var(--mute);font-size:14px;margin:0 0 8px}
 .rec{font:400 16px/1 "Lilita One",sans-serif;background:#0007;border-radius:10px;padding:6px 10px;font-variant-numeric:tabular-nums}
 .cap{font-size:14px;margin-bottom:8px;font-weight:700}.cap b{color:var(--gold)}
@@ -270,10 +275,10 @@ function render(){
   const col=c=>/mkc/i.test(c)?"var(--mkc)":/slc/i.test(c)?"var(--slc)":(c===M.c1?"var(--slc)":"var(--mkc)");
   const confHd=cf=>`<div class="conf"><img src="${logoOf(cf)}" alt="">${esc(cf)}</div>`;
   // rosters
-  let h="";[M.c1,M.c2].forEach(cf=>{h+=confHd(cf)+`<div class="grid">`;
+  let h="";[M.c1,M.c2].forEach(cf=>{h+=confHd(cf)+`<div class="grid rgrid">`;
     M.teams.filter(t=>t.conf===cf).forEach(t=>{const list=M.rost[t.name]||[],c=M.calc[t.name]||{W:0,L:0};
       const meta=[t.mgr&&"Manager: "+t.mgr,t.stadium].filter(Boolean).map(esc).join(" · ")||"&nbsp;";
-      h+=`<article class="card" style="--c:${col(cf)}"><div class="hd"><img src="${logoOf(cf)}" alt=""><h3>${esc(t.name)}</h3><span class="rec">${c.W}-${c.L}</span></div><div class="meta">${meta}</div>`;
+      h+=`<article class="card" style="--c:${col(cf)}"><div class="hd"><img src="${logoOf(cf)}" alt=""><h3>${esc(t.name).replace(/\./g,"<wbr>.")}</h3><span class="rec">${c.W}-${c.L}</span></div><div class="meta">${meta}</div>`;
       if(t.captain)h+=`<div class="cap"><b>★</b> Captain: ${esc(t.captain)}</div>`;
       h+=list.length?`<ol class="ros">${list.map((p,i)=>{const info=M.pool[p]||{};const tag=info.type==="Mii"?'<span class="tag t-mii">Mii</span>':info.type==="Captain"?'<span class="tag t-cap">Captain</span>':"";return `<li><span class="n">${i+1}</span><span class="nm">${esc(p)}</span>${tag}</li>`}).join("")}</ol>`:`<div class="empty">No players yet. Rosters fill in on draft night.</div>`;
       h+=`</article>`});h+=`</div>`});
