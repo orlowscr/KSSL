@@ -90,12 +90,10 @@ ol.ros .nm{flex:1}
 @media(max-width:900px){.lu{grid-template-columns:1fr}}
 .lu-card{background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 0 #0008}
 .lu-h{font:400 20px/1 "Lilita One",sans-serif;letter-spacing:.4px;margin:2px 4px 10px;color:var(--gold)}
-.bench-h{margin-top:14px;color:var(--mute)}
 .order{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .order li{display:flex;align-items:center;gap:10px;background:linear-gradient(#22306a,#1a2452);border:3px solid #0006;border-radius:12px;padding:6px 8px;cursor:pointer;min-height:48px;box-shadow:0 3px 0 #0008;user-select:none}
 .order li.sel{border-color:var(--gold);background:linear-gradient(#4a3b08,#2e2405)}
 .order .num{display:grid;place-items:center;width:30px;height:30px;flex:0 0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,var(--gold) 45%,var(--gold-d));color:#4a3500;font:400 16px/1 "Lilita One",sans-serif}
-.bench .num{background:var(--panel2);color:var(--mute)}
 .order .who{flex:1;font-weight:800;line-height:1.2}
 .order .who small{display:block;font-weight:700;color:var(--mute);font-size:12px}
 .order select{font:400 15px "Lilita One",sans-serif;letter-spacing:.4px;color:#fff;background:var(--red);border:2px solid #fff4;border-radius:10px;padding:6px 8px;min-height:40px;width:74px}
@@ -231,7 +229,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
   <div class="how">
     <h3>Today's draft</h3>
     <ol>
-      <li>You pick <b id="introSlot"></b> overall in an 8-team, 10-round <b>snake draft</b>.</li>
+      <li>You pick <b id="introSlot"></b> overall in an 8-team, 9-round <b>snake draft</b>.</li>
       <li>Each team needs at least <b>one captain</b>. Your first captain leads the team and gets the star bonus. You can draft more captains as regular players.</li>
       <li>Ratings come from <b>Mario Super Sluggers</b> (Pitching, Batting, Fielding, Speed). <b>Chemistry</b> comes from the league sheet.</li>
       <li>Set your batting order and fielding positions. Good chemistry between batters next to each other in the order, and between fielders next to each other on the field, makes your team stronger.</li>
@@ -277,14 +275,12 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
 <!-- ============ LINEUP ============ -->
 <section id="v-lineup" class="hidden">
   <h2>Lineup Card</h2>
-  <p class="lede">Tap two hitters to swap their spots in the batting order. Tap two positions on the field to swap who plays there. Your 10th player sits on the bench.</p>
+  <p class="lede">Tap two hitters to swap their spots in the batting order. Tap two positions on the field to swap who plays there.</p>
   <div class="lu">
     <div class="lu-card">
       <div class="lu-h">Batting order</div>
       <p class="note" id="orderHint" style="margin:-4px 4px 10px"></p>
       <ol class="order" id="order"></ol>
-      <div class="lu-h bench-h">Bench</div>
-      <ol class="order bench" id="bench"></ol>
     </div>
     <div class="lu-card">
       <div class="lu-h">Field</div>
@@ -462,7 +458,7 @@ const NAME_B = ["Sluggers","Smashers","Bombers","Blasters","Crushers","Kings","C
 // Same Apps Script web app the Lineups page uses (see apps-script/Lineups.gs)
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbx1vgqFUIEh_VXNoktMv0r2Jb7de3Gjw96dITSYBEhCUxBSXI67PiuLdTlePIyy1p2J/exec";
 
-const ROUNDS = 10, TEAMS = 8, TOTAL = ROUNDS*TEAMS;
+const ROUNDS = 9, TEAMS = 8, TOTAL = ROUNDS*TEAMS;
 const POS = ["P","C","1B","2B","3B","SS","LF","CF","RF"];
 const SPOT = {P:[220,256],C:[220,370],"1B":[302,236],"2B":[272,176],SS:[168,176],"3B":[138,236],LF:[92,150],CF:[220,106],RF:[348,150]};
 // Fielders that work together (for fielding chemistry)
@@ -670,12 +666,11 @@ function autoLineup(names){
   const pitcher=[...ps].sort((a,b)=>(b.p*2.5)-(a.p*2.5)||b.f-a.f)[0];
   const val=p=>p.b+0.7*p.f+0.4*p.s;
   const rest=ps.filter(p=>p!==pitcher).sort((a,b)=>val(b)-val(a));
-  const bench=rest.pop();
   const pos={[pitcher.name]:"P"}; const pool=[...rest];
   const fit={SS:p=>p.f*0.9+p.s*0.3,CF:p=>p.f*0.6+p.s*0.6,"2B":p=>p.f*0.9+p.s*0.3,"3B":p=>p.f*0.9+p.s*0.3,LF:p=>p.f*0.6+p.s*0.6,RF:p=>p.f*0.6+p.s*0.6,"1B":p=>p.f*0.9+p.s*0.3,C:p=>p.f*0.8};
   for(const k of ["SS","CF","2B","3B","LF","RF","1B","C"]){pool.sort((a,b)=>fit[k](b)-fit[k](a));pos[pool.shift().name]=k}
   const nine=[pitcher,...rest].sort((a,b)=>(b.b+0.3*b.s)-(a.b+0.3*a.s));
-  return {order:[...nine.map(p=>p.name),bench.name],pos,cap:capOf(names)};
+  return {order:nine.map(p=>p.name),pos,cap:capOf(names)};
 }
 
 /* =================================================================
@@ -690,11 +685,10 @@ function toLineup(){
 function renderLineup(){
   const row=(n,i)=>{const p=P(n),pos=LU.pos[n]||"";
     const opts=["–",...POS].map(o=>`<option ${o===(pos||"–")?"selected":""}>${o}</option>`).join("");
-    return `<li class="${i===sel?"sel":""}" data-i="${i}" tabindex="0"><span class="num">${i<9?i+1:"B"}</span><span class="who">${esc(n)}${n===(LU.cap||capOf(LU.order))?' <span class="tag t-cap">C</span>':""}<small>P${p.p} · B${p.b} · F${p.f} · S${p.s}</small></span>${i<9?`<select class="${pos?"":"empty"}" data-i="${i}">${opts}</select>`:""}<span class="mv"><button data-up="${i}" aria-label="Move up">▲</button><button data-dn="${i}" aria-label="Move down">▼</button></span></li>`};
+    return `<li class="${i===sel?"sel":""}" data-i="${i}" tabindex="0"><span class="num">${i+1}</span><span class="who">${esc(n)}${n===(LU.cap||capOf(LU.order))?' <span class="tag t-cap">C</span>':""}<small>P${p.p} · B${p.b} · F${p.f} · S${p.s}</small></span><select class="${pos?"":"empty"}" data-i="${i}">${opts}</select><span class="mv"><button data-up="${i}" aria-label="Move up">▲</button><button data-dn="${i}" aria-label="Move down">▼</button></span></li>`};
   // chemistry links between consecutive batters
   let html=""; for(let i=0;i<9;i++){html+=row(LU.order[i],i); if(i<8){const c=chem(P(LU.order[i]),P(LU.order[i+1]));html+=`<span class="link ${c>0?"cg":c<0?"cb":""}">${c>0?"♥ good chemistry":c<0?"✕ bad chemistry":""}</span>`}}
   $("order").innerHTML=html;
-  $("bench").innerHTML=row(LU.order[9],9);
   // field
   const at={}; LU.order.slice(0,9).forEach(n=>{if(LU.pos[n])at[LU.pos[n]]=n});
   let f=`<defs><clipPath id="fan"><path d="M220 372 L8 160 A300 300 0 0 1 432 160 Z"/></clipPath></defs>
@@ -712,7 +706,7 @@ function renderLineup(){
     f+=`<g class="pos" data-p="${p}">${hot?`<circle cx="${x}" cy="${y}" r="27" fill="#fbd00055"/>`:""}<circle cx="${x}" cy="${y}" r="19" fill="${hot?"#b88a00":n?"#e52521":"#1c2650"}" stroke="${hot?"#fbd000":"#fff"}" stroke-width="${hot?5:3}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" fill="#fff">${p}</text>${n?`<text x="${x}" y="${y+34}" text-anchor="middle" font-size="12.5" fill="#fff" stroke="#0b1024" stroke-width="4" paint-order="stroke">${esc(n.length>15?n.slice(0,14)+"…":n)}</text>`:""}</g>`});
   $("field").innerHTML=f;
   $("fieldHint").innerHTML=selPos?`<b style="color:var(--gold)">${selPos}${at[selPos]?" · "+esc(at[selPos]):""}</b> selected. Tap another position to swap, or tap it again to cancel.`:"Tap a position, then tap another position to swap those two players.";
-  $("orderHint").innerHTML=sel>=0?`<b style="color:var(--gold)">${esc(LU.order[sel])}</b> selected. ${sel===9?"Tap a starter to swap them out. Your bench player takes over their position.":"Tap another hitter to swap batting order. Positions stay the same."}`:"Tap a hitter, then tap another hitter to swap their spots in the order. Positions don't change.";
+  $("orderHint").innerHTML=sel>=0?`<b style="color:var(--gold)">${esc(LU.order[sel])}</b> selected. Tap another hitter to swap batting order. Positions stay the same.`:"Tap a hitter, then tap another hitter to swap their spots in the order. Positions don't change.";
   // meters
   const r=rate(LU);
   $("meters").innerHTML=[["Offense",r.off.toFixed(0)],["Defense",r.def.toFixed(0)],["Bat chem",(r.batChem>0?"+":"")+r.batChem],["Field chem",(r.fieldChem>0?"+":"")+r.fieldChem]].map(([k,v])=>`<div class="meter"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
@@ -733,12 +727,9 @@ function swapPos(a,b){ // swap whoever plays position a with whoever plays b
   if(na) LU.pos[na]=b; if(nb) LU.pos[nb]=a;
 }
 function swap(i,j){
-  if(j<0||j>9) return;
+  if(j<0||j>8) return;
   const a=LU.order[i],b=LU.order[j];
   [LU.order[i],LU.order[j]]=[b,a];
-  // moving someone to the bench: the new starter takes their position
-  if(i===9||j===9){const bench=LU.order[9],starter=i===9?LU.order[j]:LU.order[i];
-    if(LU.pos[bench]){LU.pos[starter]=LU.pos[bench];delete LU.pos[bench]}}
   sel=sel===i?j:sel===j?i:sel;
 }
 $("v-lineup").addEventListener("click",e=>{
@@ -957,7 +948,7 @@ function showResults(){
   $("myGames").innerHTML=R.games.map((g,k)=>`<div><span>G${k+1} vs ${esc(g.opp)}</span><span class="${g.f>g.a?"W":"L"}">${g.f>g.a?"W":"L"} ${g.f}-${g.a}</span></div>`).join("");
   renderLB(DATE);
   setSubmitMsg();
-  $("allTeams").innerHTML=S.teams.map((t,i)=>{const l=R.lineups[i];return `<article class="card ${t.me?"mine":""}"><div class="hd"><h3>${esc(t.name)}</h3><span class="rec">${R.stand.find(s=>s.i===i).w}-${R.stand.find(s=>s.i===i).l}</span></div><ol class="ros">${l.order.map((n,k)=>`<li><span class="n">${k<9?k+1:"B"}</span><span class="nm">${esc(n)}</span><span style="color:var(--gold);font-weight:800">${k<9?l.pos[n]||"":"Bench"}</span></li>`).join("")}</ol></article>`}).join("");
+  $("allTeams").innerHTML=S.teams.map((t,i)=>{const l=R.lineups[i];return `<article class="card ${t.me?"mine":""}"><div class="hd"><h3>${esc(t.name)}</h3><span class="rec">${R.stand.find(s=>s.i===i).w}-${R.stand.find(s=>s.i===i).l}</span></div><ol class="ros">${l.order.map((n,k)=>`<li><span class="n">${k+1}</span><span class="nm">${esc(n)}</span><span style="color:var(--gold);font-weight:800">${l.pos[n]||""}</span></li>`).join("")}</ol></article>`}).join("");
 }
 
 /* =================================================================
