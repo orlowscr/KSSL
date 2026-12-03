@@ -156,9 +156,9 @@ body.tv .sub,body.tv .sync{display:none}body.tv .top{padding-top:10px}body.tv .l
 body.tv .wrap{max-width:none;padding:0 24px}body.tv .clock{padding:8px 16px;margin-bottom:10px}body.tv .board td{height:clamp(30px,3.6vh,42px);padding:3px 4px}body.tv .board th{padding:5px 4px}body.tv .avh{margin:10px 0 6px;font-size:18px}body.tv .avail{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:3px 6px}body.tv .avail span{font-size:13px;padding:2px 7px}
 /* Draft board in full screen: no header, big readable board, smaller on-the-clock bar */
 body.fs header,body.fs footer{display:none}
-body.fs main{padding:10px 0 0}
-body.fs .wrap{max-width:none;padding:0 16px}
-body.fs #v-draft:not([hidden]){height:calc(100vh - 10px);display:flex;flex-direction:column}
+
+body.fs .wrap{max-width:none;padding:0 2.5vw}body.fs main.wrap{padding:2vh 2.5vw 0}
+body.fs #v-draft:not([hidden]){height:96vh;display:flex;flex-direction:column}
 body.fs .clock{padding:5px 14px;gap:6px 24px;margin-bottom:8px;border-width:2px;border-radius:14px;box-shadow:0 3px 0 var(--gold-d);flex:none}
 body.fs .clock .lbl{font-size:10px}
 body.fs .otc{font-size:clamp(20px,2.1vw,30px)}
