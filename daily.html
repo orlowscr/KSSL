@@ -618,15 +618,36 @@ function legal(t,p,tk){
   return true;
 }
 function chemWith(t,p){let g=0,b=0;for(const n of t.roster){const c=chem(p,P(n));if(c>0)g++;else if(c<0)b++}return [g,b]}
+// CPU draft styles: each CPU team gets a different style every day, so draft boards change day to day
+const STYLES=[
+  {n:"Sluggers", b:1.5,f:0.8,s:0.8,p:0.7,ab:0.6,ch:1.0,cap:1.0},
+  {n:"Glove men",b:0.95,f:1.4,s:1.0,p:0.8,ab:1.7,ch:1.0,cap:1.0},
+  {n:"Speedsters",b:1.0,f:1.0,s:1.7,p:0.7,ab:1.0,ch:1.0,cap:1.0},
+  {n:"Aces",     b:1.0,f:0.9,s:0.8,p:1.9,ab:0.8,ch:1.0,cap:1.0},
+  {n:"Chemistry",b:1.0,f:1.0,s:1.0,p:1.0,ab:1.0,ch:2.6,cap:1.0},
+  {n:"Star chasers",b:1.15,f:1.0,s:1.0,p:1.0,ab:1.0,ch:0.8,cap:1.8},
+  {n:"Balanced", b:1.1,f:1.1,s:1.1,p:1.1,ab:1.1,ch:1.2,cap:1.1},
+];
+let DRAFT_SEED=SEED;
+const styleOf=ti=>STYLES[Math.floor(rngOf(DRAFT_SEED+"|style|"+ti)()*STYLES.length)];
+// How much a player is worth to a CPU team (matches what the sim rewards)
+function cpuValue(p,st){
+  const ab=p.abil?ABIL[p.abil].v:0;
+  const raw = st.b*1.1*p.b + st.f*0.8*p.f + st.s*0.6*p.s + st.p*(0.3*p.p+0.9*Math.max(0,p.p-6))
+            + st.ab*ab*0.9 + (p.star?3.2*st.cap:0);
+  const hype=(rngOf(DRAFT_SEED+"|hype|"+p.name)()-0.5)*12;  // the "buzz" on each player changes every day
+  return 40+(raw-12)*7.5+hype;
+}
 function cpuPick(ti){
-  const t=S.teams[ti],tk=taken();
+  const t=S.teams[ti],tk=taken(),st=styleOf(ti);
+  const hasArm=t.roster.some(n=>P(n).p>=7);
   let best=null,bs=-1e9;
   for(const p of POOL){
     if(!legal(t,p,tk)) continue;
     const [g,b]=chemWith(t,p);
-    let sc = p.ovr + g*1.6 - b*2.4 + rngOf(SEED+"|"+S.pick+"|"+p.name)()*7;
-    if(p.type==="Captain") sc += hasCap(t) ? -4 : 3 + t.roster.length;  // extra captains are just players (no star bonus)
-    if(p.p>=8 && !t.roster.some(n=>P(n).p>=8)) sc += 3;  // want a real pitcher
+    let sc = cpuValue(p,st) + st.ch*(g*1.8 - b*2.6) + rngOf(DRAFT_SEED+"|"+S.pick+"|"+p.name)()*8;
+    if(p.type==="Captain"&&!hasCap(t)) sc += 2 + t.roster.length*1.5;   // every team needs a captain
+    if(!hasArm&&p.p>=7&&t.roster.length>=3) sc += 4*st.p;             // need a real pitcher
     if(sc>bs){bs=sc;best=p}
   }
   return best;
