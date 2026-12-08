@@ -65,6 +65,7 @@ tr.no td{opacity:.35}
 .ovr{font:400 17px/1 "Lilita One",sans-serif;color:var(--gold)}
 .st{font-weight:800}.st.hi{color:#7be07f}.st.lo{color:var(--mute)}
 .tag{font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.t-ab{background:#173d2a;color:#9fe3ad}.fitok{color:#7be07f;font-weight:800}.fitno{color:#ffb070;font-weight:700}
 .t-mii{background:#20407a;color:#bcd6ff}.t-cap{background:var(--gold);color:#3a2a00}.t-pl{background:#0005;color:var(--mute)}
 .sw{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #fff6;margin-right:5px;vertical-align:middle}
 .cg{color:#9fe3ad;font-weight:800;font-size:13px}.cb{color:var(--bad);font-weight:800;font-size:13px}
@@ -233,6 +234,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
       <li>Each team needs at least <b>one captain</b>. Your first captain leads the team and gets the star bonus. You can draft more captains as regular players.</li>
       <li>Ratings come from <b>Mario Super Sluggers</b> (Pitching, Batting, Fielding, Speed). <b>Chemistry</b> comes from the league sheet.</li>
       <li>Set your batting order and fielding positions. Good chemistry between batters next to each other in the order, and between fielders next to each other on the field, makes your team stronger.</li>
+      <li><b>Special abilities count.</b> Fielding abilities like Hammer Bro's <b>Hammer Throw</b>, Yoshi's <b>Tongue Catch</b> or Luigi's <b>Super Jump</b> only pay off at the right positions, so put fielders where their ability fits (the lineup card tells you). Captains add their <b>Star Swing</b> at the plate and their <b>Star Pitch</b> on the mound, like Birdo's Suction Ball.</li>
       <li>We simulate a 14-game season. The top 4 play best-of-3 semis and a best-of-3 final.</li>
     </ol>
     <div class="lu-top">
@@ -464,6 +466,55 @@ const SPOT = {P:[220,256],C:[220,370],"1B":[302,236],"2B":[272,176],SS:[168,176]
 // Fielders that work together (for fielding chemistry)
 const ADJ = [["P","C"],["P","1B"],["P","2B"],["P","SS"],["P","3B"],["C","1B"],["C","3B"],["1B","2B"],["2B","SS"],["SS","3B"],["2B","CF"],["SS","CF"],["1B","RF"],["3B","LF"],["LF","CF"],["CF","RF"]];
 
+
+/* =================================================================
+   Special abilities (Mario Super Sluggers)
+   Fielding abilities only help at the positions where they matter.
+   Only captains have special Star Pitches / Star Swings.
+   ================================================================= */
+const ABIL = {
+  "Enlarge":        {pos:["CF","LF","RF","SS"], v:3,   txt:"grows huge with Enlarge and swallows up a sure hit"},
+  "Quick Throw":    {pos:["SS","3B","2B","C"],  v:2.5, txt:"guns down the runner with a Quick Throw"},
+  "Tongue Catch":   {pos:["CF","SS","2B","LF","RF"], v:3, txt:"snags a liner with a Tongue Catch"},
+  "Laser Beam":     {pos:["RF","CF","LF"],      v:2.5, txt:"cuts down a runner with a Laser Beam throw"},
+  "Clamber":        {pos:["CF","LF","RF"],      v:3,   txt:"climbs the wall with Clamber to rob a home run"},
+  "Spin Attack":    {pos:["1B","3B","2B","SS"], v:2,   txt:"knocks the ball down with a Spin Attack"},
+  "Super Jump":     {pos:["CF","LF","RF"],      v:3,   txt:"Super Jumps at the wall to rob a homer"},
+  "Super Dive":     {pos:["SS","2B","CF","3B"], v:2.5, txt:"lays out with a Super Dive"},
+  "Suction Catch":  {pos:["1B","SS","2B","3B"], v:2.5, txt:"reels it in with a Suction Catch"},
+  "Ball Dash":      {pos:["CF","LF","RF"],      v:2,   txt:"chases it down with a Ball Dash"},
+  "Burrow":         {pos:["2B","SS","3B","1B"], v:2,   txt:"pops up with Burrow to steal a hit"},
+  "Ink Dive":       {pos:["SS","2B","CF"],      v:2,   txt:"makes a diving grab with Ink Dive"},
+  "Angry Attack":   {pos:["CF","LF","RF"],      v:2,   txt:"charges in with Angry Attack for the catch"},
+  "Teleport":       {pos:["CF","LF","RF","SS"], v:2.5, txt:"Teleports under a deep fly ball"},
+  "Keeper Catch":   {pos:["C"],                 v:3,   txt:"blocks the plate with a Keeper Catch"},
+  "Hammer Throw":   {pos:["SS","2B","3B","1B"], v:3,   txt:"knocks down a line drive with a Hammer Throw"},
+  "Fireball Throw": {pos:["SS","2B","3B","1B"], v:3,   txt:"stops a line drive with a Fireball Throw"},
+  "Boomerang Throw":{pos:["SS","2B","3B","1B"], v:3,   txt:"snags a line drive with a Boomerang Throw"},
+  "Magical Catch":  {pos:["SS","2B","3B","1B","CF"], v:2.5, txt:"floats it into the glove with a Magical Catch"},
+  "Piranha Catch":  {pos:["1B","C","3B"],       v:2.5, txt:"chomps the ball out of the air with a Piranha Catch"},
+};
+function abilOf(n){
+  if(/Yoshi$/.test(n)) return "Tongue Catch";
+  if(/Shy Guy$/.test(n)) return "Super Dive";
+  if(/Kritter$/.test(n)) return "Keeper Catch";
+  if(/Magikoopa$/.test(n)) return "Magical Catch";
+  if(/^(Green|Red) Koopa$/.test(n)) return "Spin Attack";
+  return ({"Mario":"Enlarge","Baby Mario":"Enlarge","Peach":"Quick Throw","Waluigi":"Quick Throw","Baby Peach":"Quick Throw",
+    "Wario":"Laser Beam","Blue Pianta":"Laser Beam","King K. Rool":"Laser Beam",
+    "Donkey Kong":"Clamber","Diddy Kong":"Clamber","Baby DK":"Clamber","Dixie Kong":"Clamber",
+    "Bowser":"Spin Attack","Bowser Jr.":"Spin Attack","Luigi":"Super Jump","Baby Luigi":"Super Jump","Paragoomba":"Super Jump",
+    "Daisy":"Super Dive","Baby Daisy":"Super Dive","Birdo":"Suction Catch","Blue Noki":"Ball Dash","Goomba":"Ball Dash",
+    "Monty Mole":"Burrow","Blooper":"Ink Dive","Wiggler":"Angry Attack","Boo":"Teleport",
+    "Hammer Bro":"Hammer Throw","Fire Bro":"Fireball Throw","Boomerang Bro":"Boomerang Throw","Petey Piranha":"Piranha Catch"})[n]||null;
+}
+const STAR = {"Mario":["Fireball","Fire Swing"],"Luigi":["Tornado Ball","Tornado Swing"],"Peach":["Heart Ball","Heart Swing"],"Daisy":["Flower Ball","Flower Swing"],
+  "Yoshi":["Rainbow Ball","Egg Swing"],"Birdo":["Suction Ball","Cannon Swing"],"Wario":["Phony Ball","Phony Swing"],"Waluigi":["Liar Ball","Liar Swing"],
+  "Donkey Kong":["Barrel Ball","Barrel Swing"],"Diddy Kong":["Banana Ball","Banana Swing"],"Bowser":["Killer Ball","Breath Swing"],"Bowser Jr.":["Graffiti Ball","Graffiti Swing"]};
+// How well a fielder's ability fits where they play: full value at a listed spot, a little anywhere else, nothing on the mound
+function abilFit(p,pos){const a=p.abil&&ABIL[p.abil];if(!a||pos==="P")return 0;return a.pos.includes(pos)?a.v:a.v*0.25}
+function inPos(p,pos){const a=p.abil&&ABIL[p.abil];return !!a&&a.pos.includes(pos)}
+
 /* =================================================================
    Build player objects + chemistry
    ================================================================= */
@@ -485,7 +536,7 @@ function baseOf(n){
 function mk(name,type,color){
   const [p,b,f,s] = type==="Mii"?MII_STATS:STATS[name];
   const ch = type==="Mii"?CHEM[color+" Mii"]:CHEM[name];
-  const pl = {name,type,color,p,b,f,s,base:baseOf(name),good:ch.good,bad:ch.bad};
+  const pl = {name,type,color,p,b,f,s,base:baseOf(name),good:ch.good,bad:ch.bad,abil:type==="Mii"?null:abilOf(name),star:STAR[name]||null};
   const raw = 1.1*b+0.8*f+0.6*s+0.3*p+0.9*Math.max(0,p-6);
   pl.ovr = Math.round(40+(raw-12)*7.5+(type==="Captain"?4:0));
   return pl;
@@ -600,7 +651,8 @@ function statCell(v){return `<td class="num st ${v>=8?"hi":v<=3?"lo":""}">${v}</
 function nameCell(p){
   const sw=p.type==="Mii"?`<i class="sw" style="background:${MII_HEX[p.color]}"></i>`:"";
   const tag=p.type==="Captain"?' <span class="tag t-cap">Captain</span>':p.type==="Mii"?` <span class="tag t-mii">${p.color} Mii</span>`:"";
-  return `${sw}<b>${esc(p.name)}</b>${tag}`;
+  const ab=p.abil?` <span class="tag t-ab" title="Best at ${ABIL[p.abil].pos.join(", ")}">${esc(p.abil)}</span>`:"";
+  return `${sw}<b>${esc(p.name)}</b>${tag}${ab}`;
 }
 function renderDraft(){
   const me=S.teams[MY_SLOT],tk=taken();
@@ -642,23 +694,26 @@ function rate(lu){ // lu = {order:[10 names], pos:{name:pos}}
   // Offense: batting + a little speed, weighted by spot in the order
   let off=0; bat.forEach((p,i)=>off+=SLOT_W[i]*(p.b+0.3*p.s));
   let batChem=0; for(let i=0;i<9;i++){batChem+=chem(bat[i],bat[(i+1)%9])}
-  const cap=lu.cap||capOf(lu.order);
-  if(cap&&lu.order.slice(0,9).includes(cap)) off+=2;  // team captain's star swings
+  // Star Swings: only captains have a special swing
+  let stars=0; bat.forEach(p=>{if(p.star){off+=1.8;stars++}});
   off+=batChem*0.8;
   // Defense: pitcher matters most, then fielders by position
   let def=0;
   for(const pos of POS){const p=at[pos]; if(!p){def-=6;continue}
-    if(pos==="P") def+=p.p*2.5;
+    if(pos==="P"){def+=p.p*2.5; if(p.star){def+=4;stars++}}  // captains on the mound throw a Star Pitch
     else if(pos==="C") def+=p.f*0.8;
     else if(["1B","2B","3B","SS"].includes(pos)) def+=p.f*0.9+p.s*0.3;
     else def+=p.f*0.6+p.s*0.6;
   }
+  // Fielding abilities count most at the right positions
+  let abil=0; for(const pos of POS){const p=at[pos]; if(p) abil+=abilFit(p,pos)}
+  def+=abil*1.2;
   let fieldChem=0; for(const [a,b] of ADJ){if(at[a]&&at[b]) fieldChem+=chem(at[a],at[b])}
   def+=fieldChem>0?fieldChem*0.6:fieldChem*0.8;
   // Clubhouse chemistry: every pair in the starting 9
   let team=0; for(let i=0;i<9;i++)for(let j=i+1;j<9;j++)team+=chem(bat[i],bat[j]);
   off+=team*0.12; def+=team*0.12;
-  return {off,def,batChem,fieldChem,team,chem:batChem+fieldChem+team};
+  return {off,def,batChem,fieldChem,team,abil,stars,chem:batChem+fieldChem+team};
 }
 // Simple lineup builder (CPU + Auto-fill): good, not perfect — you can beat it
 function autoLineup(names){
@@ -668,7 +723,7 @@ function autoLineup(names){
   const rest=ps.filter(p=>p!==pitcher).sort((a,b)=>val(b)-val(a));
   const pos={[pitcher.name]:"P"}; const pool=[...rest];
   const fit={SS:p=>p.f*0.9+p.s*0.3,CF:p=>p.f*0.6+p.s*0.6,"2B":p=>p.f*0.9+p.s*0.3,"3B":p=>p.f*0.9+p.s*0.3,LF:p=>p.f*0.6+p.s*0.6,RF:p=>p.f*0.6+p.s*0.6,"1B":p=>p.f*0.9+p.s*0.3,C:p=>p.f*0.8};
-  for(const k of ["SS","CF","2B","3B","LF","RF","1B","C"]){pool.sort((a,b)=>fit[k](b)-fit[k](a));pos[pool.shift().name]=k}
+  for(const k of ["SS","CF","2B","3B","LF","RF","1B","C"]){pool.sort((a,b)=>(fit[k](b)+0.6*abilFit(b,k))-(fit[k](a)+0.6*abilFit(a,k)));pos[pool.shift().name]=k}
   const nine=[pitcher,...rest].sort((a,b)=>(b.b+0.3*b.s)-(a.b+0.3*a.s));
   return {order:nine.map(p=>p.name),pos,cap:capOf(names)};
 }
@@ -685,7 +740,7 @@ function toLineup(){
 function renderLineup(){
   const row=(n,i)=>{const p=P(n),pos=LU.pos[n]||"";
     const opts=["–",...POS].map(o=>`<option ${o===(pos||"–")?"selected":""}>${o}</option>`).join("");
-    return `<li class="${i===sel?"sel":""}" data-i="${i}" tabindex="0"><span class="num">${i+1}</span><span class="who">${esc(n)}${n===(LU.cap||capOf(LU.order))?' <span class="tag t-cap">C</span>':""}<small>P${p.p} · B${p.b} · F${p.f} · S${p.s}</small></span><select class="${pos?"":"empty"}" data-i="${i}">${opts}</select><span class="mv"><button data-up="${i}" aria-label="Move up">▲</button><button data-dn="${i}" aria-label="Move down">▼</button></span></li>`};
+    return `<li class="${i===sel?"sel":""}" data-i="${i}" tabindex="0"><span class="num">${i+1}</span><span class="who">${esc(n)}${n===(LU.cap||capOf(LU.order))?' <span class="tag t-cap">C</span>':""}<small>P${p.p} · B${p.b} · F${p.f} · S${p.s}${p.star?` · ⭐ ${esc(p.star[0])} / ${esc(p.star[1])}`:""}${p.abil?` · ${esc(p.abil)} ${pos&&pos!=="P"?(inPos(p,pos)?'<b class="fitok">✓ '+pos+'</b>':'<b class="fitno">best at '+ABIL[p.abil].pos.join("/")+'</b>'):''}`:""}</small></span><select class="${pos?"":"empty"}" data-i="${i}">${opts}</select><span class="mv"><button data-up="${i}" aria-label="Move up">▲</button><button data-dn="${i}" aria-label="Move down">▼</button></span></li>`};
   // chemistry links between consecutive batters
   let html=""; for(let i=0;i<9;i++){html+=row(LU.order[i],i); if(i<8){const c=chem(P(LU.order[i]),P(LU.order[i+1]));html+=`<span class="link ${c>0?"cg":c<0?"cb":""}">${c>0?"♥ good chemistry":c<0?"✕ bad chemistry":""}</span>`}}
   $("order").innerHTML=html;
@@ -709,7 +764,7 @@ function renderLineup(){
   $("orderHint").innerHTML=sel>=0?`<b style="color:var(--gold)">${esc(LU.order[sel])}</b> selected. Tap another hitter to swap batting order. Positions stay the same.`:"Tap a hitter, then tap another hitter to swap their spots in the order. Positions don't change.";
   // meters
   const r=rate(LU);
-  $("meters").innerHTML=[["Offense",r.off.toFixed(0)],["Defense",r.def.toFixed(0)],["Bat chem",(r.batChem>0?"+":"")+r.batChem],["Field chem",(r.fieldChem>0?"+":"")+r.fieldChem]].map(([k,v])=>`<div class="meter"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+  $("meters").innerHTML=[["Offense",r.off.toFixed(0)],["Defense",r.def.toFixed(0)],["Abilities",r.abil.toFixed(1)],["Star skills",r.stars],["Bat chem",(r.batChem>0?"+":"")+r.batChem],["Field chem",(r.fieldChem>0?"+":"")+r.fieldChem]].map(([k,v])=>`<div class="meter"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
   const nine=LU.order.slice(0,9).map(P),links=[];
   for(let i=0;i<9;i++)for(let j=i+1;j<9;j++){const c=chem(nine[i],nine[j]);if(c)links.push(`<span class="${c>0?"cg":"cb"}">${c>0?"♥":"✕"} ${esc(nine[i].name)} & ${esc(nine[j].name)}</span>`)}
   $("chemlist").innerHTML=`<div class="lu-h" style="font-size:16px;margin:4px 0 2px">Team chemistry (${r.team>0?"+":""}${r.team})</div>`+(links.join("")||'<span class="empty">No chemistry links among your starting 9.</span>');
@@ -767,7 +822,7 @@ function simulateAll(){
   const r=rngOf(SEED+"|season|"+JSON.stringify(S.lineup));
   const T=S.teams.map((t,i)=>{const lu=t.me?S.lineup:autoLineup(t.roster);return {i,lu,rt:rate(lu),w:0,l:0,rf:0,ra:0,bat:0}});
   const avgO=sum(T.map(t=>t.rt.off))/TEAMS, avgD=sum(T.map(t=>t.rt.def))/TEAMS;
-  const exp=(A,B)=>Math.max(0.6,4.6*Math.exp(0.045*(A.rt.off-avgO)-0.04*(B.rt.def-avgD)));
+  const exp=(A,B)=>Math.max(0.6,4.6*Math.exp(0.045*(A.rt.off-avgO)-0.045*(B.rt.def-avgD)));
   function play(T0,runs,hits,inn,top){ // describe a scoring half-inning
     const nine=T0.lu.order.slice(0,9), faced=3+hits+(r()<0.25?1:0);
     const who=nine[(T0.bat+faced-1)%9]; T0.bat=(T0.bat+faced)%9;
@@ -775,6 +830,7 @@ function simulateAll(){
     const b=P(who).b, hr=r()<(runs===1?0.14:0.22)+0.05*(b-5);
     let t;
     if(hr) t=runs===1?"solo home run":runs===4?"GRAND SLAM!":`${runs}-run homer`;
+    if(hr&&P(who).star&&r()<0.5) t+=` with the ${P(who).star[1]}`;
     else if(runs===1) t=r()<0.6?"RBI single":"RBI double";
     else if(runs<=3) t=r()<0.5?`${runs}-run double`:`${runs}-run single`;
     else t=`caps a ${runs}-run rally`;
@@ -789,6 +845,14 @@ function simulateAll(){
       arr.push(runs);harr.push(hits);
       const pl=play(T0,runs,hits,inn,top);
       if(pl) g.plays.push({hi:g.la.length+g.lh.length-1,inn,top,team:T0.i,...pl,sa:sum(g.la),sh:sum(g.lh)});
+      const D=T0===A?B:A; // fielding team
+      if(runs<=1){
+        const gems=POS.map(ps=>{const n=Object.keys(D.lu.pos).find(k=>D.lu.pos[k]===ps&&D.lu.order.slice(0,9).includes(k));return n&&inPos(P(n),ps)?P(n):null}).filter(Boolean);
+        if(gems.length&&r()<Math.min(0.25,0.04*gems.length)){const p=gems[Math.floor(r()*gems.length)];
+          g.plays.push({hi:g.la.length+g.lh.length-1,inn,top,team:D.i,who:p.name,t:"⭐ "+ABIL[p.abil].txt,gem:true,sa:sum(g.la),sh:sum(g.lh)})}
+        else{const pit=P(Object.keys(D.lu.pos).find(k=>D.lu.pos[k]==="P")||D.lu.order[0]);
+          if(pit.star&&!runs&&r()<0.12) g.plays.push({hi:g.la.length+g.lh.length-1,inn,top,team:D.i,who:pit.name,t:`⭐ strikes out the side with the ${pit.star[0]}`,gem:true,sa:sum(g.la),sh:sum(g.lh)});}
+      }
     };
     for(let inn=1;;inn++){
       half(A,la,g.la,g.ha,inn,true);
@@ -857,7 +921,7 @@ function bigGame(g,k,label,rc){
   return `<div class="gcard ${g.a===MY_SLOT||g.h===MY_SLOT?"mine":""}"><div class="gt"><h3>${label}</h3><span class="status ${fin?"fin":""}">${statusAt(g,k)}</span></div>
   <div class="scroll"><table class="ls"><thead><tr><th class="tm">Team</th>${Array.from({length:cols},(_,c)=>`<th>${c+1}</th>`).join("")}<th>R</th><th>H</th></tr></thead><tbody>
   ${row(g.a,g.la,s.t,s.sa,s.ha,false)}${row(g.h,g.lh,s.b,s.sh,s.hh,true)}</tbody></table></div>
-  <ul class="pbp">${plays.length?plays.map((p,j)=>`<li class="${j===0&&p.hi===k-1?"new":""}"><span class="inn">${p.top?"Top":"Bot"} ${ord(p.inn)}</span><span><b>${esc(p.who)}</b> (${esc(S.teams[p.team].name)}) ${esc(p.t)} · ${p.sa}-${p.sh}</span></li>`).join(""):`<li class="empty">No runs yet.</li>`}</ul>
+  <ul class="pbp">${plays.length?plays.map((p,j)=>`<li class="${j===0&&p.hi===k-1?"new":""}"><span class="inn">${p.top?"Top":"Bot"} ${ord(p.inn)}</span><span><b>${esc(p.who)}</b> (${esc(S.teams[p.team].name)}) ${esc(p.t)} · ${p.sa}-${p.sh}</span></li>`).join(""):`<li class="empty">No runs or big plays yet.</li>`}</ul>
   ${fin?`<div class="champ" style="font-size:18px;margin-top:10px">${g.w===MY_SLOT?"✅ ":""}<span>${tname(g.w)}</span> win ${Math.max(g.sa,g.sh)}-${Math.min(g.sa,g.sh)}</div>`:""}</div>`;
 }
 function miniGame(g,k,rc){
