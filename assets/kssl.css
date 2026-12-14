@@ -143,3 +143,7 @@ details[open] .res{animation:kssl-in .28s var(--ease)}
 main,main.wrap{padding-top:var(--s6)}
 .cd{margin-bottom:var(--s6)}
 .cd:not([hidden])+section h2,.cd:not([hidden])~section>h2:first-child{margin-top:0}
+/* Same buffer at the bottom: content never touches the footer */
+main,main.wrap{padding-bottom:var(--s6)}
+footer{padding-top:var(--s4);padding-bottom:var(--s6);border-top:2px solid var(--line);margin:var(--s5) auto 0;width:calc(min(var(--wrap,1400px),100%) - 2 * max(4vw,16px))}
+body.fs footer{display:none}
