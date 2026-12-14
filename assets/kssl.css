@@ -1,0 +1,141 @@
+/* =====================================================================
+   KSSL design system: shared tokens + polish layer for every page.
+   Loaded after each page's own <style>, so these rules win.
+   ===================================================================== */
+
+/* ---- Tokens: every neutral is the same night-blue hue (230) ---------- */
+:root{
+  --hue:230;
+  --bg:    hsl(var(--hue) 52% 9%);
+  --bg2:   hsl(var(--hue) 50% 13%);
+  --panel: hsl(var(--hue) 45% 16%);
+  --panel2:hsl(var(--hue) 44% 21%);
+  --panel3:hsl(var(--hue) 42% 25%);
+  --line:  hsl(var(--hue) 40% 30%);
+  --ink:   hsl(var(--hue) 100% 98%);
+  --mute:  hsl(var(--hue) 34% 78%);   /* brighter than before: small text stays readable */
+  /* Shadows are tinted with the colour they sit on, never plain black */
+  --sh:      hsl(var(--hue) 62% 4% / .78);
+  --sh-soft: hsl(var(--hue) 62% 4% / .5);
+  --sh-red:  hsl(1 78% 26%);
+  --sh-gold: hsl(45 100% 30%);
+  --sh-grass:hsl(123 49% 26%);
+  /* Spacing + radius scale */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+  --r-sm:10px;--r-md:14px;--r-lg:18px;
+  --pad:16px;                      /* one inner padding for every card, so text lines up */
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+
+/* ---- Numbers: tabular, with a slashed zero so 0 never reads as O ------ */
+.rec,.seed,.res .sc,td.num,th.num,.pb-t .sc,.bt .wn,.board td.rd,.sync,.meter .v,.big,.ovr,.share,.cd b,.otc,.pk,.ls td{
+  font-variant-numeric:tabular-nums slashed-zero;font-feature-settings:"tnum" 1,"zero" 1}
+
+/* ---- Fewer alignment lines: one inner padding everywhere --------------- */
+nav{padding-left:0;padding-right:0}
+.card{padding:0 var(--pad) var(--s3)}
+.card .hd{margin:0 calc(var(--pad) * -1) var(--s3);padding:var(--s3) var(--pad)}
+.game,.news-card,.lu-card{padding:var(--pad)}
+.how{padding:var(--pad) calc(var(--pad) + 4px)}
+summary{padding:var(--s3) var(--pad)}
+.res{padding:0 var(--pad) var(--pad)}
+.res>div{padding:var(--s3) var(--pad)}
+.clock{padding:var(--s3) var(--pad)}
+.conf img{box-shadow:0 4px 0 var(--sh)}
+
+/* ---- Buttons and tabs keep their label on one line --------------------- */
+nav a,.chip,.go,.dc,button,.rec,.tag,.seed,.order select{white-space:nowrap}
+nav{flex-wrap:wrap;overflow:visible}          /* tabs wrap to a 2nd row instead of scrolling sideways */
+
+/* ---- Highlights stick out without shifting anything -------------------- */
+nav a{border-width:3px;transition:transform .16s var(--ease),background-color .16s var(--ease)}
+nav a[aria-current=page]{position:relative}
+nav a[aria-current=page]::after{content:"";position:absolute;left:50%;bottom:-12px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--bg)}
+.order li,.order li.sel{border-width:3px}
+
+/* ---- Tinted shadows ------------------------------------------------------ */
+nav a,.chip{box-shadow:0 5px 0 var(--sh)}
+nav a[aria-current=page],.go{box-shadow:0 5px 0 var(--sh-red)}
+.chip[aria-pressed=true]{box-shadow:0 4px 0 var(--sh-gold)}
+.card,table,.lu-card,.news-card,.poolwrap{box-shadow:0 6px 0 var(--sh)}
+.poolwrap table{box-shadow:none}
+.game,.pb-m,.bm,.pb-c.tbd,.bc.tbd{box-shadow:0 5px 0 var(--sh)}
+.how,.clock,.champ,.pb-c,.bc{box-shadow:0 5px 0 var(--sh-gold)}
+.clock.mine{box-shadow:0 5px 0 var(--sh-grass)}
+.order li{box-shadow:0 3px 0 var(--sh)}
+h2{text-shadow:0 3px 0 var(--sh)}
+.otc{text-shadow:0 3px 0 var(--sh)}
+.dc{box-shadow:0 5px 0 hsl(235 55% 38%)}
+.sync{background:hsl(var(--hue) 55% 6% / .6)}
+.rec{background:hsl(var(--hue) 55% 6% / .55)}
+
+/* ---- Eased gradients (no hard band in the middle) ----------------------- */
+.card .hd{background:linear-gradient(180deg,
+  color-mix(in oklab,var(--c,var(--line)) 32%,var(--panel2)) 0%,
+  color-mix(in oklab,var(--c,var(--line)) 26%,var(--panel2)) 19%,
+  color-mix(in oklab,var(--c,var(--line)) 20%,var(--panel2)) 34%,
+  color-mix(in oklab,var(--c,var(--line)) 15%,var(--panel2)) 47%,
+  color-mix(in oklab,var(--c,var(--line)) 10%,var(--panel2)) 59%,
+  color-mix(in oklab,var(--c,var(--line)) 6%,var(--panel2)) 71%,
+  color-mix(in oklab,var(--c,var(--line)) 3%,var(--panel2)) 83%,
+  var(--panel2) 100%)}
+.champ,.pb-c,.bc{background:linear-gradient(180deg,hsl(45 100% 12%) 0%,hsl(45 100% 11%) 21%,hsl(45 100% 9.5%) 42%,hsl(45 100% 8%) 63%,hsl(45 100% 6.5%) 82%,hsl(45 100% 6%) 100%)}
+.order li{background:linear-gradient(180deg,var(--panel3) 0%,hsl(var(--hue) 43% 23%) 30%,hsl(var(--hue) 44% 21.5%) 60%,var(--panel2) 100%)}
+.order li.sel{background:linear-gradient(180deg,hsl(45 70% 17%) 0%,hsl(45 72% 14%) 40%,hsl(45 74% 11%) 100%)}
+.res>div{background:var(--panel2)}
+.res>div:nth-child(even){background:var(--panel3)}
+
+/* ---- Focus ring: always visible for keyboard users ---------------------- */
+:where(a,button,select,input,summary,textarea,[tabindex]):focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+#field .pos:focus-visible circle{stroke:var(--gold);stroke-width:5}
+
+/* ---- No thin small text --------------------------------------------------- */
+.note,.gday,.potg,.empty,.sub-card .when,.pb-ft,.bm .bg,.game .gs,footer{font-size:max(13px,.85rem);font-weight:700}
+.tag,.chips span{font-size:12.5px;font-weight:800}
+.link{font-size:12px}
+.order .who small{font-size:12.5px}
+td.chem,.card .meta{font-weight:700}
+
+/* ---- Urgency in words (not just a red colour) --------------------------- */
+.cd{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);margin:0 0 var(--s5)}
+.cd span{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--panel);border:3px solid var(--line);box-shadow:0 4px 0 var(--sh)}
+.cd span i{font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:var(--panel3);color:var(--ink)}
+.cd span.soon{border-color:var(--gold);box-shadow:0 4px 0 var(--sh-gold)}
+.cd span.soon i{background:var(--gold);color:hsl(45 100% 12%)}
+.cd span.now{border-color:var(--red);box-shadow:0 4px 0 var(--sh-red)}
+.cd span.now i{background:var(--red);color:#fff}
+.cd span.done{opacity:.85}
+details.wk-now{border-color:var(--gold);box-shadow:0 5px 0 var(--sh-gold)}
+details .tw{display:inline-block;margin-left:6px;font:800 12px/1 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:var(--gold);color:hsl(45 100% 12%);vertical-align:3px}
+
+/* ---- Hang the quote marks ------------------------------------------------- */
+.news-card p,.how p,.lede{hanging-punctuation:first allow-end}
+.news-card p.q{text-indent:-.42em}
+.news-card blockquote{margin:0;font:400 clamp(22px,3vw,30px)/1.15 "Lilita One",sans-serif;color:var(--gold);text-indent:-.45em}
+
+/* ---- Nothing scrolls sideways: draft board stacks on phones -------------- */
+@media(max-width:700px){
+  .board{min-width:0;table-layout:auto;border:0;background:none;box-shadow:none}
+  .board thead{display:none}
+  .board tbody,.board tr{display:block}
+  .board tr{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:10px;padding:8px;background:var(--panel);border:3px solid var(--line);border-radius:var(--r-md)}
+  .board td{height:auto;text-align:left;border:0;border-radius:8px;padding:6px 8px;background:var(--panel2);font-size:14px}
+  .board td::before{content:attr(data-l);display:block;font-size:12px;font-weight:800;color:var(--mute)}
+  .board td.rd{grid-column:1/-1;background:none;width:auto;font-size:17px;padding:2px 4px}
+  .board td.rd::before{content:"Round ";display:inline;font:inherit;color:inherit}
+  .scroll:has(.board){overflow:visible}
+}
+
+/* ---- Full-screen views use small-viewport units (no jump with the URL bar) */
+body{min-height:100vh;min-height:100svh}
+body.fs #v-draft:not([hidden]){height:96vh;height:96svh}
+
+/* ---- Smooth motion (60fps, transform/opacity only) ----------------------- */
+nav a:hover{transform:translateY(-2px)}
+details[open] .res{animation:kssl-in .28s var(--ease)}
+@keyframes kssl-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pbp li.new{animation:kssl-flash 1.1s var(--ease)}
+@keyframes kssl-flash{from{background:hsl(50 100% 49% / .22)}to{background:transparent}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cd[hidden]{display:none}
+@media(max-width:600px){nav{gap:8px}nav a{font-size:15px;padding:9px 12px;min-height:40px;border-radius:12px}}

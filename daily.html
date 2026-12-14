@@ -4,13 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KSSL Daily Draft</title>
+<meta name="description" content="KSSL Daily Draft: draft a Mario Super Sluggers team, set your lineup and play a full season in a minute. A new draft every day.">
+<meta name="theme-color" content="#0b1024">
+<link rel="icon" href="assets/mkc.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KSSL">
+<meta property="og:title" content="KSSL Daily Draft">
+<meta property="og:description" content="Draft a team, set your lineup and play a full season in a minute. New draft daily.">
+<meta property="og:url" content="https://kssl.randy-b.com/daily.html">
+<meta property="og:image" content="https://kssl.randy-b.com/assets/og-daily.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KSSL Daily Draft with the SLC and MKC conference logos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KSSL Daily Draft">
+<meta name="twitter:description" content="Draft a team, set your lineup and play a full season in a minute.">
+<meta name="twitter:image" content="https://kssl.randy-b.com/assets/og-daily.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b1024;--bg2:#121a38;--panel:#151d3b;--panel2:#1c2650;--line:#2a3669;--ink:#f4f6ff;--mute:#a3acd1;--red:#e52521;--red-d:#8e0f0c;--gold:#fbd000;--gold-d:#b88a00;--grass:#43b047;--grass-d:#2a7a2e;--dirt:#9c5a2b;--good:#43b047;--bad:#ff8a80}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;background:var(--bg);min-height:100vh;overflow-x:clip}
+body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;background:var(--bg);overflow-x:clip}
 header{position:relative;padding-bottom:30px}
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(180deg,var(--grass) 0 9px,var(--grass-d) 9px 12px,transparent 12px),repeating-linear-gradient(90deg,var(--dirt) 0 46px,#87481f 46px 48px),var(--dirt);border-top:3px solid #2b6e2e}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
@@ -203,6 +218,7 @@ tr.in .seed{background:radial-gradient(circle at 35% 30%,#fff3b0,var(--gold) 45%
 .lb-msg.ok{color:var(--good)}.lb-msg.err{color:var(--bad)}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
 </style>
+<link rel="stylesheet" href="assets/kssl.css">
 </head>
 <body>
 <header><div class="wrap">
@@ -776,8 +792,10 @@ function renderLineup(){
   <circle cx="220" cy="269" r="16" fill="#b5713b"/><rect x="214" y="265" width="12" height="4" fill="#fff"/>
   ${[[288,269],[220,201],[152,269]].map(([x,y])=>`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="#fff" transform="rotate(45 ${x} ${y})"/>`).join("")}
   <path d="M213 336 h14 v6 l-7 7 l-7 -7z" fill="#fff"/>`;
+  f+=`<g opacity=".9">`;
   for(const [a,b] of ADJ){if(!at[a]||!at[b])continue;const c=chem(P(at[a]),P(at[b]));if(!c)continue;const [x1,y1]=SPOT[a],[x2,y2]=SPOT[b];
-    f+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c>0?"#7be07f":"#ff5d5d"}" stroke-width="4" stroke-dasharray="${c>0?"0":"6 5"}" opacity=".9"/>`}
+    f+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c>0?"#7be07f":"#ff5d5d"}" stroke-width="4" stroke-dasharray="${c>0?"0":"6 5"}"/>`}
+  f+=`</g>`;
   POS.forEach(p=>{const [x,y]=SPOT[p],n=at[p],hot=selPos===p;
     f+=`<g class="pos" data-p="${p}">${hot?`<circle cx="${x}" cy="${y}" r="27" fill="#fbd00055"/>`:""}<circle cx="${x}" cy="${y}" r="19" fill="${hot?"#b88a00":n?"#e52521":"#1c2650"}" stroke="${hot?"#fbd000":"#fff"}" stroke-width="${hot?5:3}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" fill="#fff">${p}</text>${n?`<text x="${x}" y="${y+34}" text-anchor="middle" font-size="12.5" fill="#fff" stroke="#0b1024" stroke-width="4" paint-order="stroke">${esc(n.length>15?n.slice(0,14)+"…":n)}</text>`:""}</g>`});
   $("field").innerHTML=f;
@@ -1089,7 +1107,10 @@ async function renderLB(day){
    Boot
    ================================================================= */
 function show(v){for(const k of ["intro","draft","lineup","live","results"])$("v-"+k).classList.toggle("hidden",k!==v)}
-$("dayInfo").innerHTML=`${DATE}${DEV?" · <b>DEV</b>":""} · You pick <b>#${MY_SLOT+1}</b>`;
+function resetIn(){const n=new Date(),t=new Date(n);t.setHours(24,0,0,0);const m=Math.max(0,Math.round((t-n)/6e4));return m>=60?`${Math.floor(m/60)}h ${m%60}m`:`${m} min`}
+function dayPill(){const m=Math.round((new Date().setHours(24,0,0,0)-Date.now())/6e4);
+  $("dayInfo").innerHTML=`${DATE}${DEV?" · <b>DEV</b>":""} · You pick <b>#${MY_SLOT+1}</b> · ${m<=60?'<b style="color:var(--gold)">Last hour:</b> ':""}new draft in <b>${resetIn()}</b>`}
+dayPill(); setInterval(dayPill,60000);
 $("introSlot").textContent=ord(MY_SLOT+1);
 $("teamName").value=localStorage.getItem("kssl-draft-name")||"";
 $("mgrName").value=localStorage.getItem("kssl-draft-manager")||"";
