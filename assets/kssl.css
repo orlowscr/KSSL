@@ -139,3 +139,7 @@ details[open] .res{animation:kssl-in .28s var(--ease)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .cd[hidden]{display:none}
 @media(max-width:600px){nav{gap:8px}nav a{font-size:15px;padding:9px 12px;min-height:40px;border-radius:12px}}
+/* Consistent buffer between the grass strip and the page content */
+main,main.wrap{padding-top:var(--s6)}
+.cd{margin-bottom:var(--s6)}
+.cd:not([hidden])+section h2,.cd:not([hidden])~section>h2:first-child{margin-top:0}
