@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KSSL Daily Draft</title>
 <meta name="description" content="KSSL Daily Draft: draft a Mario Super Sluggers team, set your lineup and play a full season in a minute. A new draft every day.">
-<meta name="theme-color" content="#0b1024">
+<meta name="theme-color" content="#c4121f">
 <link rel="icon" href="assets/mkc.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KSSL">
@@ -20,225 +20,20 @@
 <meta name="twitter:description" content="Draft a team, set your lineup and play a full season in a minute.">
 <meta name="twitter:image" content="https://kssl.randy-b.com/assets/og-daily.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0b1024;--bg2:#121a38;--panel:#151d3b;--panel2:#1c2650;--line:#2a3669;--ink:#f4f6ff;--mute:#a3acd1;--red:#e52521;--red-d:#8e0f0c;--gold:#fbd000;--gold-d:#b88a00;--grass:#43b047;--grass-d:#2a7a2e;--dirt:#9c5a2b;--good:#43b047;--bad:#ff8a80}
-*{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;background:var(--bg);overflow-x:clip}
-header{position:relative;padding-bottom:30px}
-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(180deg,var(--grass) 0 9px,var(--grass-d) 9px 12px,transparent 12px),repeating-linear-gradient(90deg,var(--dirt) 0 46px,#87481f 46px 48px),var(--dirt);border-top:3px solid #2b6e2e}
-:root{--wrap:1240px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-top:26px}
-.brand{display:flex;align-items:center;gap:16px}
-.logo{width:clamp(64px,9vw,92px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 5px 0 var(--red-d),0 0 0 7px var(--red);background:var(--panel)}
-h1{font:400 clamp(32px,5.2vw,52px)/1 "Lilita One",sans-serif;margin:0;letter-spacing:1px;color:#fff;text-shadow:0 4px 0 var(--red-d),0 0 1px #000}
-h1 span{color:var(--gold);text-shadow:0 4px 0 var(--gold-d)}
-.sub{color:var(--mute);margin:8px 0 0;font-size:15px;font-weight:700}
-.sync{color:var(--mute);font-size:14px;font-weight:700;background:#0008;border:2px solid var(--line);border-radius:999px;padding:6px 14px}
-.sync b{color:var(--ink)}
-nav{display:flex;gap:10px;margin:22px 0 18px;overflow-x:auto;padding:4px 2px 8px}
-nav a{flex:0 0 auto;text-decoration:none;font:400 18px/1 "Lilita One",sans-serif;letter-spacing:.5px;padding:12px 20px;border-radius:14px;color:var(--ink);background:var(--panel2);border:3px solid #0006;box-shadow:0 5px 0 #0009;min-height:44px;transition:transform .08s}
-nav a:hover{transform:translateY(-2px)}
-nav a[aria-current=page]{background:var(--red);box-shadow:0 5px 0 var(--red-d);border-color:#fff3}
-main{padding:30px 0 70px}
-h2{font:400 32px/1.1 "Lilita One",sans-serif;margin:0 0 6px;letter-spacing:.6px;text-shadow:0 3px 0 #0009}
-h3{font:400 21px/1.15 "Lilita One",sans-serif;margin:0;letter-spacing:.4px}
-.lede{color:var(--mute);margin:0 0 22px}
-.note{color:var(--mute);font-size:13px;margin-top:10px}
-.hidden{display:none!important}
-.how{background:var(--panel);border:3px solid var(--gold);border-radius:18px;padding:18px 22px;box-shadow:0 6px 0 var(--gold-d);max-width:760px}
-.how ol{margin:10px 0 0;padding-left:22px}.how li{margin:6px 0}.how li::marker{color:var(--gold);font-weight:800}
-.lu-top{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
-.lu-top label{display:grid;gap:4px;font-weight:800;font-size:13px;color:var(--mute);flex:1 1 220px}
-.lu-top input{font:600 16px Nunito,sans-serif;color:var(--ink);background:var(--panel);border:3px solid var(--line);border-radius:12px;padding:9px 12px;min-height:48px}
-.go{font:400 20px/1 "Lilita One",sans-serif;letter-spacing:.6px;color:#fff;background:var(--red);border:3px solid #fff3;border-radius:14px;padding:12px 22px;min-height:50px;cursor:pointer;box-shadow:0 5px 0 var(--red-d)}
-.go:disabled{opacity:.5;cursor:not-allowed}
-.chip{font:400 16px/1 "Lilita One",sans-serif;letter-spacing:.4px;color:var(--ink);background:var(--panel2);border:3px solid #0006;border-radius:14px;padding:10px 16px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 #0009}
-.chip[aria-pressed=true]{background:var(--gold);color:#3a2a00;box-shadow:0 4px 0 var(--gold-d)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-input[type=search]{flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:3px solid var(--line);border-radius:14px;padding:10px 14px;min-height:48px}
-.clock{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;background:var(--panel);border:3px solid var(--gold);border-radius:18px;padding:12px 18px;margin-bottom:14px;box-shadow:0 5px 0 var(--gold-d)}
-.clock .lbl{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
-.otc{font:400 clamp(24px,3vw,38px)/1.05 "Lilita One",sans-serif;color:var(--gold);text-shadow:0 3px 0 #0009}
-.clock.mine{border-color:var(--grass);box-shadow:0 5px 0 var(--grass-d)}
-.clock.mine .otc{color:#7be07f}
-.last{flex:1;font-weight:700;font-size:16px}
-.dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
-@media(max-width:900px){.dgrid{grid-template-columns:1fr}}
-.scroll{overflow:auto}
-.poolwrap{max-height:620px;overflow:auto;border-radius:18px;box-shadow:0 6px 0 #0008}
-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:3px solid var(--line);border-radius:18px;overflow:hidden}
-.poolwrap table{box-shadow:none}
-th,td{padding:9px 10px;text-align:left;border-bottom:2px solid var(--line);vertical-align:middle}
-th{font:400 14px/1.2 "Lilita One",sans-serif;letter-spacing:.4px;color:var(--gold);background:var(--panel2);position:sticky;top:0;z-index:1}
-tr:last-child td{border-bottom:0}
-td.num,th.num{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.can{cursor:pointer}
-tr.can:hover td{background:#fbd0000f}
-tr.no td{opacity:.35}
-.ovr{font:400 17px/1 "Lilita One",sans-serif;color:var(--gold)}
-.st{font-weight:800}.st.hi{color:#7be07f}.st.lo{color:var(--mute)}
-.tag{font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;white-space:nowrap}
-.t-ab{background:#173d2a;color:#9fe3ad}.fitok{color:#7be07f;font-weight:800}.fitno{color:#ffb070;font-weight:700}
-.t-mii{background:#20407a;color:#bcd6ff}.t-cap{background:var(--gold);color:#3a2a00}.t-pl{background:#0005;color:var(--mute)}
-.sw{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #fff6;margin-right:5px;vertical-align:middle}
-.cg{color:#9fe3ad;font-weight:800;font-size:13px}.cb{color:var(--bad);font-weight:800;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
-.card{background:var(--panel);border:3px solid var(--c,var(--line));border-radius:18px;padding:0 14px 10px;box-shadow:0 6px 0 #0008;overflow:hidden}
-.card .hd{display:flex;align-items:center;gap:10px;margin:0 -14px 8px;padding:10px 14px;background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--line)) 30%,var(--panel2)),var(--panel2))}
-.card .hd h3{flex:1;font-size:18px}
-.card.mine{--c:var(--grass)}
-.card.otc-now{--c:var(--gold)}
-.rec{font:400 15px/1 "Lilita One",sans-serif;background:#0007;border-radius:10px;padding:5px 9px;font-variant-numeric:tabular-nums}
-ol.ros{list-style:none;margin:0;padding:0}
-ol.ros li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:2px dotted var(--line);font-size:14px;font-weight:600}
-ol.ros li:last-child{border-bottom:0}
-ol.ros .n{color:var(--gold);width:22px;flex:0 0 auto;font:400 14px/1.5 "Lilita One",sans-serif}
-ol.ros .nm{flex:1}
-.empty{color:var(--mute);font-size:14px;padding:6px 0}
-.log{max-height:220px;overflow:auto;font-size:14px;font-weight:600}
-.log div{padding:3px 0;border-bottom:1px dotted var(--line)}
-.log .me{color:#7be07f}
-.sec{margin-top:28px}
-/* lineup */
-.lu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}
-@media(max-width:900px){.lu{grid-template-columns:1fr}}
-.lu-card{background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 0 #0008}
-.lu-h{font:400 20px/1 "Lilita One",sans-serif;letter-spacing:.4px;margin:2px 4px 10px;color:var(--gold)}
-.order{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.order li{display:flex;align-items:center;gap:10px;background:linear-gradient(#22306a,#1a2452);border:3px solid #0006;border-radius:12px;padding:6px 8px;cursor:pointer;min-height:48px;box-shadow:0 3px 0 #0008;user-select:none}
-.order li.sel{border-color:var(--gold);background:linear-gradient(#4a3b08,#2e2405)}
-.order .num{display:grid;place-items:center;width:30px;height:30px;flex:0 0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,var(--gold) 45%,var(--gold-d));color:#4a3500;font:400 16px/1 "Lilita One",sans-serif}
-.order .who{flex:1;font-weight:800;line-height:1.2}
-.order .who small{display:block;font-weight:700;color:var(--mute);font-size:12px}
-.order select{font:400 15px "Lilita One",sans-serif;letter-spacing:.4px;color:#fff;background:var(--red);border:2px solid #fff4;border-radius:10px;padding:6px 8px;min-height:40px;width:74px}
-.order select.empty{background:var(--panel2);color:var(--mute)}
-.order .mv{display:flex;flex-direction:column;gap:2px}
-.order .mv button{font:700 12px/1 sans-serif;color:var(--ink);background:#0006;border:0;border-radius:6px;width:30px;height:20px;cursor:pointer}
-.link{display:block;text-align:center;font-size:11px;font-weight:800;height:14px;line-height:14px;margin:-3px 0}
-#field{width:100%;height:auto;display:block}
-#field .pos{cursor:pointer}
-#field text{font-family:"Lilita One",sans-serif;pointer-events:none}
-.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.meter{background:var(--panel2);border-radius:12px;padding:8px 10px;text-align:center}
-.meter .v{font:400 26px/1 "Lilita One",sans-serif;color:var(--gold)}
-.meter .k{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
-.lu-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap}
-.lu-msg{margin-top:8px;font-weight:800;min-height:1.4em;color:var(--bad)}
-.chemlist{font-size:13px;font-weight:700;margin-top:10px;display:grid;gap:3px}
-/* results */
-.champ{margin-top:14px;text-align:center;background:linear-gradient(#3a2c00,#1d1600);border:3px solid var(--gold);border-radius:16px;padding:14px;font:400 22px/1.2 "Lilita One",sans-serif;letter-spacing:.5px;box-shadow:0 5px 0 var(--gold-d)}
-.champ span{color:var(--gold)}
-.bracket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
-@media(max-width:700px){.bracket{grid-template-columns:1fr}.meters{grid-template-columns:repeat(2,1fr)}}
-/* tournament bracket */
-.bk{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,.7fr);grid-template-rows:1fr 1fr;row-gap:18px;align-items:center;margin:8px 0 6px}
-.bm{background:var(--panel);border:3px solid var(--line);border-radius:16px;box-shadow:0 5px 0 #0008;overflow:hidden}
-.bm.s1{grid-column:1;grid-row:1}.bm.s2{grid-column:1;grid-row:2}.bm.fn{grid-column:3;grid-row:1/3}
-.bm .bl{font-weight:800;font-size:12px;color:var(--mute);padding:8px 12px 6px;text-transform:uppercase;letter-spacing:.06em}
-.bm.fn .bl{color:var(--gold)}
-.bt{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:2px solid var(--line);font-weight:800}
-.bt .sd{display:inline-grid;place-items:center;width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:var(--panel2);border:2px solid var(--line);font:400 14px/1 "Lilita One",sans-serif;color:var(--mute)}
-.bt .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bt .wn{font:400 22px/1 "Lilita One",sans-serif;min-width:22px;text-align:center}
-.bt.win{background:#fbd00018;color:var(--gold)}
-.bt.win .sd{background:radial-gradient(circle at 35% 30%,#fff3b0,var(--gold) 45%,var(--gold-d));color:#4a3500;border-color:#fff8}
-.bt.lose{opacity:.5}
-.bt.tbd{color:var(--mute);font-style:italic;font-weight:700}
-.bm .bg{font-size:12px;font-weight:700;color:var(--mute);padding:6px 12px 8px;border-top:2px solid var(--line)}
-.cn{align-self:stretch;position:relative;grid-row:1/3}
-.cn.c1{grid-column:2}.cn.c2{grid-column:4}
-.cn.c1::before{content:"";position:absolute;left:0;right:50%;top:calc(25% - 4.5px);bottom:calc(25% - 4.5px);border:3px solid var(--line);border-left:0;border-radius:0 12px 12px 0}
-.cn::after{content:"";position:absolute;right:0;top:calc(50% - 1.5px);border-top:3px solid var(--line)}
-.cn.c1::after{left:50%}.cn.c2::after{left:0}
-.cn.on::before,.cn.on::after{border-color:var(--gold)}
-.bc{grid-column:5;grid-row:1/3;text-align:center;background:linear-gradient(#3a2c00,#1d1600);border:3px solid var(--gold);border-radius:16px;padding:16px 10px;box-shadow:0 5px 0 var(--gold-d)}
-.bc.tbd{background:var(--panel);border-color:var(--line);box-shadow:0 5px 0 #0008}
-.bc .trophy{font-size:36px;line-height:1}
-.bc .bl{font-weight:800;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
-.bc .cnm{font:400 20px/1.15 "Lilita One",sans-serif;color:var(--gold);margin-top:4px;overflow-wrap:anywhere}
-.bc.tbd .cnm{color:var(--mute)}
-@media(max-width:760px){.bk{grid-template-columns:1fr;grid-template-rows:none;row-gap:12px}.cn{display:none}.bm.s1,.bm.s2,.bm.fn,.bc{grid-column:1;grid-row:auto}.bm.s2{order:1}.bm.fn{order:2}.bc{order:3}}
-.game{background:var(--panel);border:3px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 5px 0 #0008}
-.game .lbl{font-weight:800;font-size:13px;color:var(--mute);margin-bottom:4px}
-.game .row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-weight:700}
-.game .row.w{color:var(--gold)}
-.game .gs{font-size:12px;color:var(--mute);margin-top:4px}
-.big{font:400 clamp(40px,7vw,64px)/1 "Lilita One",sans-serif;color:var(--gold);text-shadow:0 4px 0 var(--gold-d);margin:6px 0}
-.share{white-space:pre;background:var(--bg);border:2px dashed var(--line);border-radius:12px;padding:12px 14px;font:700 14px/1.5 ui-monospace,Consolas,monospace;display:inline-block;text-align:left;margin-top:10px}
-tr.in td{background:#43b04712}
-tr.you td{color:#7be07f;font-weight:800}
-.seed{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--panel2);font:400 15px/1 "Lilita One",sans-serif;border:2px solid var(--line)}
-tr.in .seed{background:radial-gradient(circle at 35% 30%,#fff3b0,var(--gold) 45%,var(--gold-d));color:#4a3500}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
-.res{display:grid;gap:4px;font-size:14px;font-weight:700}
-.res div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:3px 0}
-.W{color:#7be07f}.L{color:var(--bad)}
-#v-intro{max-width:760px;margin:0 auto}
-#v-intro>h2,#v-intro>.lede{text-align:center}
-.live{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;margin-top:14px}
-@media(max-width:900px){.live{grid-template-columns:1fr}}
-.speed{display:flex;gap:6px;flex-wrap:wrap}
-.speed .chip{min-height:40px;padding:8px 12px;font-size:15px}
-.gcard{background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 6px 0 #0008}
-.gcard.mine{border-color:var(--grass)}
-.gcard .gt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.gcard .gt h3{font-size:20px}
-.status{font:400 15px/1 "Lilita One",sans-serif;letter-spacing:.4px;background:var(--red);color:#fff;border-radius:10px;padding:6px 10px;white-space:nowrap}
-.status.fin{background:var(--panel2);color:var(--gold)}
-.ls{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;border-radius:12px;overflow:hidden;border:3px solid var(--line);box-shadow:none}
-.ls th,.ls td{padding:7px 4px;text-align:center;border-bottom:2px solid var(--line);font-weight:800;font-size:15px}
-.ls th{position:static;font-size:13px}
-.ls td.tm,.ls th.tm{text-align:left;padding-left:10px;width:40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
-.ls td.tot{color:var(--gold);font:400 19px/1 "Lilita One",sans-serif;background:#0003}
-.ls td.now{background:#fbd00022}
-.ls .lead{color:var(--gold)}
-.ls small{color:var(--mute);font-weight:700;font-size:12px;margin-left:6px}
-.pbp{list-style:none;margin:10px 0 0;padding:0;max-height:170px;overflow:auto;font-size:14px;font-weight:700}
-.pbp li{padding:5px 2px;border-bottom:1px dotted var(--line);display:flex;gap:8px}
-.pbp li .inn{color:var(--gold);flex:0 0 58px;font-weight:800}
-.pbp li.new{animation:flash 1s}
-@keyframes flash{from{background:#fbd00033}to{background:transparent}}
-.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin-top:14px}
-.mini{background:var(--panel);border:3px solid var(--line);border-radius:14px;padding:8px 12px;box-shadow:0 4px 0 #0008;font-weight:800;font-size:14px}
-.mini .r{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
-.mini .r b{font:400 17px/1.2 "Lilita One",sans-serif}
-.mini .r.lead{color:var(--gold)}
-.mini .s{font-size:12px;color:var(--mute);margin-top:2px}
-.mini-st{box-shadow:none}
-.mini-st td{padding:7px 8px;font-size:14px}
-.lb-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 10px}
-.lb-head h3{flex:1}
-.lb-head select{font:600 15px Nunito,sans-serif;color:var(--ink);background:var(--panel);border:3px solid var(--line);border-radius:12px;padding:6px 10px;min-height:42px}
-.lb td small{display:block;color:var(--mute);font-size:12px;font-weight:700}
-.lb tr.me td{background:#43b04722}
-.medal{font-size:18px}
-.lb-msg{font-weight:800;margin-top:8px;color:var(--mute)}
-.lb-msg.ok{color:var(--good)}.lb-msg.err{color:var(--bad)}
-footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
-</style>
-<link rel="stylesheet" href="assets/kssl.css?v=1797289847">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kssl.css?v=1797445715">
+<script src="assets/theme.js?v=1797445715"></script>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="top">
-    <div class="brand"><img class="logo" src="https://cdn.discordapp.com/icons/1329513753934299480/62c936fd8753a20443be0e6833bd7c6d.webp?size=256" alt="KSSL logo" onerror="this.remove()"><div><h1>KSSL <span>Daily Draft</span></h1><p class="sub">Mario Super Sluggers fantasy league</p></div></div>
-    <div class="sync" id="dayInfo"></div>
-  </div>
-  <nav aria-label="Pages">
-    <a href="./#rosters">Rosters</a>
-    <a href="./#waivers">Waivers</a>
-    <a href="./#standings">Scores &amp; Standings</a>
-    <a href="./#lineup">Lineups</a>
-    <a href="./#draft">Draft Board</a>
-    <a href="./#news">Announcements</a>
-    <a href="#" aria-current="page">Daily Draft</a>
-  </nav>
+<header class="mast"><div class="wrap">
+  <a class="brand" href="./"><img class="logo" src="https://cdn.discordapp.com/icons/1329513753934299480/62c936fd8753a20443be0e6833bd7c6d.webp?size=256" width="38" height="38" alt="" onerror="this.remove()"><h1>KSSL <span>Daily Draft</span></h1></a>
+  <nav aria-label="Pages"><a href="./#standings"><span class="l">Scores &amp; Standings</span><span class="s">Scores</span></a><a href="./#rosters">Rosters</a><a href="./#waivers">Waivers</a><a href="./#lineup">Lineups</a><a href="./#draft"><span class="l">Draft Board</span><span class="s">Draft</span></a><a href="./#news"><span class="l">Announcements</span><span class="s">News</span></a><a href="#" aria-current="page"><span class="l">Daily Draft</span><span class="s">Daily</span></a></nav>
+  <button class="tbtn" id="themeBtn" type="button" aria-label="Switch theme"><i class="ic ic-theme"></i></button>
 </div></header>
 
 <main class="wrap">
+<div class="meta-row"><div class="sync" id="dayInfo"></div></div>
 
 <!-- ============ INTRO ============ -->
 <section id="v-intro">
@@ -298,20 +93,20 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
   <div class="lu">
     <div class="lu-card">
       <div class="lu-h">Batting order</div>
-      <p class="note" id="orderHint" style="margin:-4px 4px 10px"></p>
+      <p class="note" id="orderHint" style="margin:-4px 0 12px"></p>
       <ol class="order" id="order"></ol>
     </div>
     <div class="lu-card">
       <div class="lu-h">Field</div>
       <svg id="field" viewBox="0 0 440 420" role="group" aria-label="Fielding positions"></svg>
-      <p class="note" id="fieldHint" style="text-align:center;margin-top:4px"></p>
+      <p class="note" id="fieldHint" style="text-align:center;margin:8px auto 0"></p>
       <div class="meters" id="meters"></div>
       <div class="chemlist" id="chemlist"></div>
     </div>
   </div>
   <div class="lu-actions">
     <button class="chip" id="autoBtn">Auto-fill</button>
-    <button class="go" id="playBtn">Play Season ▶</button>
+    <button class="go" id="playBtn">Play Season</button>
   </div>
   <div class="lu-msg" id="luMsg"></div>
 </section>
@@ -333,7 +128,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
 <!-- ============ RESULTS ============ -->
 <section id="v-results" class="hidden">
   <div class="how" style="max-width:none;text-align:center">
-    <div class="note" style="margin:0">Today's result</div>
+    <div class="note" style="margin-top:0">Today's result</div>
     <div class="big" id="finish"></div>
     <div id="finishSub" style="font-weight:800"></div>
     <div><div class="share" id="shareTxt"></div></div>
@@ -700,7 +495,7 @@ function renderDraft(){
   const last=S.log[0];
   cl.innerHTML = ti<0?`<div class="otc">Draft complete!</div>`:
    `<div><div class="lbl">Round ${Math.floor(S.pick/TEAMS)+1} · Pick ${S.pick+1}</div><div class="otc">${mine?"You're on the clock":esc(S.teams[ti].name)}</div></div>
-    <div class="last">${last?`Last pick: <b>${esc(last.p)}</b> to ${esc(S.teams[last.t].name)}`:"First pick of the draft"}${!mine&&until?` · <span style="color:var(--gold)">${until}</span>`:""}${mine&&!hasCap(me)&&ROUNDS-me.roster.length===1?` · <span style="color:var(--gold)">Last pick: you must take a captain</span>`:""}</div>`;
+    <div class="last">${last?`Last pick: <b>${esc(last.p)}</b> to ${esc(S.teams[last.t].name)}`:"First pick of the draft"}${!mine&&until?` · <span class="hl">${until}</span>`:""}${mine&&!hasCap(me)&&ROUNDS-me.roster.length===1?` · <span class="hl">Last pick: you must take a captain</span>`:""}</div>`;
 
   const q=$("search").value.toLowerCase();
   const rows=POOL.filter(p=>!tk.has(p.name)&&(filter==="all"||p.type===filter)&&(!q||p.name.toLowerCase().includes(q)||(p.color||"").toLowerCase().includes(q)))
@@ -778,14 +573,14 @@ function toLineup(){
 function renderLineup(){
   const row=(n,i)=>{const p=P(n),pos=LU.pos[n]||"";
     const opts=["–",...POS].map(o=>`<option ${o===(pos||"–")?"selected":""}>${o}</option>`).join("");
-    return `<li class="${i===sel?"sel":""}" data-i="${i}" tabindex="0"><span class="num">${i+1}</span><span class="who">${esc(n)}${n===(LU.cap||capOf(LU.order))?' <span class="tag t-cap">C</span>':""}<small>P${p.p} · B${p.b} · F${p.f} · S${p.s}${p.star?` · ⭐ ${esc(p.star[0])} / ${esc(p.star[1])}`:""}${p.abil?` · ${esc(p.abil)} ${pos&&pos!=="P"?(inPos(p,pos)?'<b class="fitok">✓ '+pos+'</b>':'<b class="fitno">best at '+ABIL[p.abil].pos.join("/")+'</b>'):''}`:""}</small></span><select class="${pos?"":"empty"}" data-i="${i}">${opts}</select><span class="mv"><button data-up="${i}" aria-label="Move up">▲</button><button data-dn="${i}" aria-label="Move down">▼</button></span></li>`};
+    return `<li class="${i===sel?"sel":""}" data-i="${i}" tabindex="0"><span class="num">${i+1}</span><span class="who">${esc(n)}${n===(LU.cap||capOf(LU.order))?' <span class="tag t-cap">C</span>':""}<small>P${p.p} · B${p.b} · F${p.f} · S${p.s}${p.star?` · <i class="ic ic-star"></i> ${esc(p.star[0])} / ${esc(p.star[1])}`:""}${p.abil?` · ${esc(p.abil)} ${pos&&pos!=="P"?(inPos(p,pos)?'<b class="fitok">✓ '+pos+'</b>':'<b class="fitno">best at '+ABIL[p.abil].pos.join("/")+'</b>'):''}`:""}</small></span><select class="${pos?"":"empty"}" data-i="${i}">${opts}</select><span class="mv"><button data-up="${i}" aria-label="Move up"><i class="ic ic-up"></i></button><button data-dn="${i}" aria-label="Move down"><i class="ic ic-down"></i></button></span></li>`};
   // chemistry links between consecutive batters
   let html=""; for(let i=0;i<9;i++){html+=row(LU.order[i],i); if(i<8){const c=chem(P(LU.order[i]),P(LU.order[i+1]));html+=`<span class="link ${c>0?"cg":c<0?"cb":""}">${c>0?"♥ good chemistry":c<0?"✕ bad chemistry":""}</span>`}}
   $("order").innerHTML=html;
   // field
   const at={}; LU.order.slice(0,9).forEach(n=>{if(LU.pos[n])at[LU.pos[n]]=n});
   let f=`<defs><clipPath id="fan"><path d="M220 372 L8 160 A300 300 0 0 1 432 160 Z"/></clipPath></defs>
-  <rect x="0" y="0" width="440" height="420" rx="18" fill="#23692b"/>
+  <rect x="0" y="0" width="440" height="420" fill="#23692b"/>
   <path d="M220 372 L8 160 A300 300 0 0 1 432 160 Z" fill="#2f8f3a" stroke="#1d5e25" stroke-width="4"/>
   <g clip-path="url(#fan)">${[-3,-1,1,3].map(k=>{const a=k*Math.PI/16;return `<path d="M220 372 L${220+420*Math.sin(a)} ${372-420*Math.cos(a)}" stroke="#ffffff0d" stroke-width="40"/>`}).join("")}</g>
   <path d="M220 364 L322 262 Q220 110 118 262 Z" fill="#b5713b"/>
@@ -800,8 +595,8 @@ function renderLineup(){
   POS.forEach(p=>{const [x,y]=SPOT[p],n=at[p],hot=selPos===p;
     f+=`<g class="pos" data-p="${p}">${hot?`<circle cx="${x}" cy="${y}" r="27" fill="#fbd00055"/>`:""}<circle cx="${x}" cy="${y}" r="19" fill="${hot?"#b88a00":n?"#e52521":"#1c2650"}" stroke="${hot?"#fbd000":"#fff"}" stroke-width="${hot?5:3}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" fill="#fff">${p}</text>${n?`<text x="${x}" y="${y+34}" text-anchor="middle" font-size="12.5" fill="#fff" stroke="#0b1024" stroke-width="4" paint-order="stroke">${esc(n.length>15?n.slice(0,14)+"…":n)}</text>`:""}</g>`});
   $("field").innerHTML=f;
-  $("fieldHint").innerHTML=selPos?`<b style="color:var(--gold)">${selPos}${at[selPos]?" · "+esc(at[selPos]):""}</b> selected. Tap another position to swap, or tap it again to cancel.`:"Tap a position, then tap another position to swap those two players.";
-  $("orderHint").innerHTML=sel>=0?`<b style="color:var(--gold)">${esc(LU.order[sel])}</b> selected. Tap another hitter to swap batting order. Positions stay the same.`:"Tap a hitter, then tap another hitter to swap their spots in the order. Positions don't change.";
+  $("fieldHint").innerHTML=selPos?`<b class="hl">${selPos}${at[selPos]?" · "+esc(at[selPos]):""}</b> selected. Tap another position to swap, or tap it again to cancel.`:"Tap a position, then tap another position to swap those two players.";
+  $("orderHint").innerHTML=sel>=0?`<b class="hl">${esc(LU.order[sel])}</b> selected. Tap another hitter to swap batting order. Positions stay the same.`:"Tap a hitter, then tap another hitter to swap their spots in the order. Positions don't change.";
   // meters
   const r=rate(LU);
   $("meters").innerHTML=[["Offense",r.off.toFixed(0)],["Defense",r.def.toFixed(0)],["Abilities",r.abil.toFixed(1)],["Star skills",r.stars],["Bat chem",(r.batChem>0?"+":"")+r.batChem],["Field chem",(r.fieldChem>0?"+":"")+r.fieldChem]].map(([k,v])=>`<div class="meter"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
@@ -962,7 +757,7 @@ function bigGame(g,k,label,rc){
   <div class="scroll"><table class="ls"><thead><tr><th class="tm">Team</th>${Array.from({length:cols},(_,c)=>`<th>${c+1}</th>`).join("")}<th>R</th><th>H</th></tr></thead><tbody>
   ${row(g.a,g.la,s.t,s.sa,s.ha,false)}${row(g.h,g.lh,s.b,s.sh,s.hh,true)}</tbody></table></div>
   <ul class="pbp">${plays.length?plays.map((p,j)=>`<li class="${j===0&&p.hi===k-1?"new":""}"><span class="inn">${p.top?"Top":"Bot"} ${ord(p.inn)}</span><span><b>${esc(p.who)}</b> (${esc(S.teams[p.team].name)}) ${esc(p.t)} · ${p.sa}-${p.sh}</span></li>`).join(""):`<li class="empty">No runs or big plays yet.</li>`}</ul>
-  ${fin?`<div class="champ" style="font-size:18px;margin-top:10px">${g.w===MY_SLOT?"✅ ":""}<span>${tname(g.w)}</span> win ${Math.max(g.sa,g.sh)}-${Math.min(g.sa,g.sh)}</div>`:""}</div>`;
+  ${fin?`<div class="champ">${g.w===MY_SLOT?"✅ ":""}<span>${tname(g.w)}</span> win ${Math.max(g.sa,g.sh)}-${Math.min(g.sa,g.sh)}</div>`:""}</div>`;
 }
 function miniGame(g,k,rc){
   const s=scoreAt(g,k),fin=k>=halves(g);
@@ -987,7 +782,7 @@ function playWeek(){
   show("live");$("bracketWrap").innerHTML="";$("liveActions").innerHTML="";
   const wk=S.prog.week, games=[...R.weeks[wk]].sort((x,y)=>(y.a===MY_SLOT||y.h===MY_SLOT)-(x.a===MY_SLOT||x.h===MY_SLOT));
   const rc=recs(), me=rc[MY_SLOT];
-  $("liveHead").innerHTML=`<div><div class="lbl">Regular season</div><div class="otc">Week ${wk+1} of ${R.weeks.length}</div></div><div class="last">Your record: <b>${me.w}-${me.l}</b></div>${speedChips(`<button class="chip" id="skipBtn">Skip to playoffs ⏭</button>`)}`;
+  $("liveHead").innerHTML=`<div><div class="lbl">Regular season</div><div class="otc">Week ${wk+1} of ${R.weeks.length}</div></div><div class="last">Your record: <b>${me.w}-${me.l}</b></div>${speedChips(`<button class="chip" id="skipBtn">Skip to playoffs</button>`)}`;
   $("skipBtn").onclick=()=>{stopAnim();S.prog.week=R.weeks.length;save();renderStand();playWeek()};
   renderStand();
   runGames(games,ks=>{
@@ -1014,7 +809,7 @@ function drawBracket(full){ // full = show every result (results screen); otherw
     <div class="cn c1 ${x1.done&&x2.done?"on":""}"></div>
     ${match(R.fin,xf,x1.done?R.fin.a:null,x2.done?R.fin.b:null,"fn")}
     <div class="cn c2 ${xf.done?"on":""}"></div>
-    <div class="bc ${xf.done?"":"tbd"}"><div class="trophy">🏆</div><div class="bl">Champion</div><div class="cnm">${xf.done?tname(R.fin.w):"TBD"}</div></div>
+    <div class="bc ${xf.done?"":"tbd"}"><div class="trophy"><i class="ic ic-trophy"></i></div><div class="bl">Champion</div><div class="cnm">${xf.done?tname(R.fin.w):"TBD"}</div></div>
     ${match(R.s2,x2,R.s2.a,R.s2.b,"s2")}
   </div>`;
 }
@@ -1027,7 +822,7 @@ function poStage(lastIdx){ // bracket + button; optionally keep the game that ju
   $("bracketWrap").innerHTML=bracketHTML();
   if(lastIdx!==undefined){const [id,k]=R.poOrder[lastIdx];const g=R[id].games[k];$("feature").innerHTML=bigGame(g,halves(g),poLabel(lastIdx))}
   else $("feature").innerHTML="";
-  $("liveActions").innerHTML=left?`<button class="go" id="poBtn">${inPO?"Next game ▶":"Start Playoffs ▶"}</button>`:`<button class="go" id="poBtn">See final results ▶</button>`;
+  $("liveActions").innerHTML=left?`<button class="go" id="poBtn">${inPO?"Next game":"Start Playoffs"}</button>`:`<button class="go" id="poBtn">See final results</button>`;
   $("poBtn").onclick=()=>{if(!left){S.phase="done";save();showResults();submitResult();scrollTo(0,0);return}S.phase="playoffs";save();playPO()};
 }
 function playPO(){
@@ -1052,7 +847,7 @@ function showResults(){
   $("myGames").innerHTML=R.games.map((g,k)=>`<div><span>G${k+1} vs ${esc(g.opp)}</span><span class="${g.f>g.a?"W":"L"}">${g.f>g.a?"W":"L"} ${g.f}-${g.a}</span></div>`).join("");
   renderLB(DATE);
   setSubmitMsg();
-  $("allTeams").innerHTML=S.teams.map((t,i)=>{const l=R.lineups[i];return `<article class="card ${t.me?"mine":""}"><div class="hd"><h3>${esc(t.name)}</h3><span class="rec">${R.stand.find(s=>s.i===i).w}-${R.stand.find(s=>s.i===i).l}</span></div><ol class="ros">${l.order.map((n,k)=>`<li><span class="n">${k+1}</span><span class="nm">${esc(n)}</span><span style="color:var(--gold);font-weight:800">${l.pos[n]||""}</span></li>`).join("")}</ol></article>`}).join("");
+  $("allTeams").innerHTML=S.teams.map((t,i)=>{const l=R.lineups[i];return `<article class="card ${t.me?"mine":""}"><div class="hd"><h3>${esc(t.name)}</h3><span class="rec">${R.stand.find(s=>s.i===i).w}-${R.stand.find(s=>s.i===i).l}</span></div><ol class="ros">${l.order.map((n,k)=>`<li><span class="n">${k+1}</span><span class="nm">${esc(n)}</span><span class="hl">${l.pos[n]||""}</span></li>`).join("")}</ol></article>`}).join("");
 }
 
 /* =================================================================
@@ -1110,7 +905,7 @@ async function renderLB(day){
 function show(v){for(const k of ["intro","draft","lineup","live","results"])$("v-"+k).classList.toggle("hidden",k!==v)}
 function resetIn(){const n=new Date(),t=new Date(n);t.setHours(24,0,0,0);const m=Math.max(0,Math.round((t-n)/6e4));return m>=60?`${Math.floor(m/60)}h ${m%60}m`:`${m} min`}
 function dayPill(){const m=Math.round((new Date().setHours(24,0,0,0)-Date.now())/6e4);
-  $("dayInfo").innerHTML=`${DATE}${DEV?" · <b>DEV</b>":""} · You pick <b>#${MY_SLOT+1}</b> · ${m<=60?'<b style="color:var(--gold)">Last hour:</b> ':""}new draft in <b>${resetIn()}</b>`}
+  $("dayInfo").innerHTML=`${DATE}${DEV?" · <b>DEV</b>":""} · You pick <b>#${MY_SLOT+1}</b> · ${m<=60?'<b class="hl">Last hour:</b> ':""}new draft in <b>${resetIn()}</b>`}
 dayPill(); setInterval(dayPill,60000);
 $("introSlot").textContent=ord(MY_SLOT+1);
 $("teamName").value=localStorage.getItem("kssl-draft-name")||"";
