@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/kssl.css?v=1797445715">
-<script src="assets/theme.js?v=1797445715"></script>
+<link rel="stylesheet" href="assets/kssl.css?v=1797451218">
+<script src="assets/theme.js?v=1797451218"></script>
 </head>
 <body>
 <header class="mast"><div class="wrap">
@@ -143,20 +143,26 @@ function render(){
   const played=p=>{const s=score(p.res);return s&&s[0]!==s[1]};
   const champ=M.champ&&!/^tbd$/i.test(M.champ)?M.champ:"";
   $("playoffs").innerHTML=`<div class="pb">${match(M.po[0],"a")}<div class="pb-cn c1 ${played(M.po[0])&&played(M.po[2])?"on":""}" aria-hidden="true"></div>${match(M.po[1],"f",1)}<div class="pb-cn c2 ${champ?"on":""}" aria-hidden="true"></div><div class="pb-c ${champ?"":"tbd"}"><div class="tr"><i class="ic ic-trophy"></i></div><div class="lb">Champion</div><div class="cn">${champ?esc(champ):"TBD"}</div></div>${match(M.po[2],"b")}</div><p class="note">Until the regular season ends, the matchups show the current top two seeds.</p>`;
-  // results
-  const lastPlayed=M.weeks.reduce((a,w,i)=>w.games.some(x=>score(x.res))?i:a,-1);
+  // results: the regular-season weeks, then the two playoff rounds
+  const poG=i=>({...M.po[i],title:M.po[i].title.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()).replace(/\b(Slc|Mkc)\b/g,c=>c.toUpperCase())});
+  const cc=[0,2].filter(i=>M.po[i].title).map(poG),fn=[1].filter(i=>M.po[i].title).map(poG);
+  const regDone=M.weeks.length>0&&M.weeks.every(w=>w.games.every(x=>score(x.res)));
+  const rounds=M.weeks.map((w,i)=>({...w,short:w.label.replace(/\D+/g,"")||String(i+1)}));
+  if(rounds.length&&cc.length)rounds.push({label:"Conference Championships",short:"Conf. Champ.",po:1,games:cc,note:regDone?"":"Matchups if the season ended today"});
+  if(rounds.length&&fn.length)rounds.push({label:"Finals",short:"Finals",po:1,games:fn});
+  const lastPlayed=rounds.reduce((a,w,i)=>w.games.some(x=>score(x.res))?i:a,-1);
   const today=new Date();today.setHours(0,0,0,0);
-  const nowWk=M.weeks.findIndex(w=>w.games.some(x=>{const d=gameDate(x.date);return d&&d>=today}));
+  const nowWk=rounds.findIndex(w=>w.games.some(x=>{const d=gameDate(x.date);return d&&d>=today}));
   const curWk=nowWk>=0?nowWk:Math.max(lastPlayed,0);
-  const ti=pickWk<0||pickWk>=M.weeks.length?curWk:pickWk;
-  const W=M.weeks[ti],dates=w=>{const d=[...new Set(w.games.map(x=>x.date).filter(Boolean))];return d.length>1?d[0]+" & "+d[d.length-1]:d[0]||""};
+  const ti=pickWk<0||pickWk>=rounds.length?curWk:pickWk;
+  const W=rounds[ti],dates=w=>{const d=[...new Set(w.games.map(x=>x.date).filter(Boolean))];return d.length>1?d[0]+" & "+d[d.length-1]:d[0]||""};
   const recOf=n=>{const c=M.calc[n];return c?`${c.W}-${c.L}`:""};
   const sides=x=>{const s=score(x.res);return [[x.away,s&&s[0],s&&s[0]<s[1]],[x.home,s&&s[1],s&&s[1]<s[0]]]};
   const badge=n=>confOf(n)?`<img src="${logoOf(confOf(n))}" alt="">`:"";
-  $("results").innerHTML=W?`<div class="wkbar"><h2>Scores</h2><div class="wks" role="group" aria-label="Week">${M.weeks.map((w,i)=>`<button type="button" data-wk="${i}" class="${i===nowWk?"up":""}" aria-pressed="${i===ti}" aria-label="${esc(w.label)}">${esc(w.label.replace(/\D+/g,"")||i+1)}</button>`).join("")}</div></div>
-    <p class="wk-i"><b>${esc(W.label)}</b>${dates(W)?" · "+esc(dates(W)):""} · ${W.games.filter(x=>score(x.res)).length} of ${W.games.length} played${ti===nowWk?" · Up next":""}</p>
-    <div class="gms">${W.games.map(x=>{const fin=score(x.res);return `<article class="gm"><div class="d">${fin?`<b>Final</b>`:""}<span>${esc(x.date||"Date TBD")}</span></div>${sides(x).map(([n,v,l])=>`<div class="r ${l?"lose":""}">${badge(n)}<span class="tn">${esc(n)}</span><small>${recOf(n)}</small>${fin?`<span class="sc">${v}</span>`:""}</div>`).join("")}${x.potg?`<div class="potg"><i class="ic ic-star"></i>Player of the Game: <b>${esc(x.potg)}</b></div>`:""}</article>`}).join("")}</div>`:`<h2>Scores</h2><div class="empty">The schedule isn't posted yet.</div>`;
-  const C=M.weeks[curWk];
+  $("results").innerHTML=W?`<div class="wkbar"><h2>Scores</h2><div class="wks" role="group" aria-label="Choose a week"><span class="wk-l" aria-hidden="true">Week</span>${rounds.map((w,i)=>`<button type="button" data-wk="${i}" class="${i===nowWk?"up":""}${w.po?" po":""}" aria-pressed="${i===ti}" aria-label="${esc(w.label)}">${esc(w.short)}</button>`).join("")}</div></div>
+    <p class="wk-i"><b>${esc(W.label)}</b>${dates(W)?" · "+esc(dates(W)):""} · ${W.games.filter(x=>score(x.res)).length} of ${W.games.length} played${ti===nowWk?" · Up next":""}${W.note?" · "+W.note:""}</p>
+    <div class="gms">${W.games.map(x=>{const fin=score(x.res);return `<article class="gm"><div class="d">${fin?`<b>Final</b>`:""}<span>${x.title&&W.games.length>1?esc(x.title)+" · ":""}${esc(x.date||"Date TBD")}</span></div>${sides(x).map(([n,v,l])=>`<div class="r ${l?"lose":""}">${badge(n)}<span class="tn">${esc(n)}</span><small>${recOf(n)}</small>${fin?`<span class="sc">${v}</span>`:""}</div>`).join("")}${x.potg?`<div class="potg"><i class="ic ic-star"></i>Player of the Game: <b>${esc(x.potg)}</b></div>`:""}</article>`}).join("")}</div>`:`<h2>Scores</h2><div class="empty">The schedule isn't posted yet.</div>`;
+  const C=rounds[curWk];
   $("strip").innerHTML=C?`<div class="wrap"><div class="st-h"><b>${esc(C.label)}</b><span>${esc(dates(C))}</span></div>${C.games.slice(0,4).map(x=>{const fin=score(x.res);return `<a class="st-g" href="#standings"><span class="d ${fin?"fin":""}">${fin?"Final":esc(x.date||"TBD")}</span>${sides(x).map(([n,v,l])=>`<span class="r ${l?"lose":""}">${badge(n)}<span>${esc(n)}</span>${fin?`<b>${v}</b>`:""}</span>`).join("")}</a>`}).join("")}</div>`:"";
   $("strip").hidden=!C||/^#?(standings|draft)?$/.test(location.hash);
   potgRender(M);
