@@ -10,6 +10,6 @@ Everything is in `index.html`; GitHub Pages serves it from the `main` branch.
 
 A once-a-day mini game: an 8-team snake draft against 7 CPU managers using the league's character pool, Super Sluggers ratings and the sheet's chemistry, then a lineup card, a simulated 14-game season and a 4-team tournament. Everyone gets the same draft slot on a given day.
 
-Results post to a daily leaderboard through the same Apps Script web app as lineups (`apps-script/Lineups.gs`), which writes them to a "Daily Draft" tab it creates in the master sheet. After changing the script, redeploy it as a new version of the existing deployment so the URL stays the same.
+Results post to a daily leaderboard through the same Apps Script web app as lineups (`apps-script/Lineups.gs`), which writes them to a "Daily Draft" tab it creates in the master sheet. The Lineup column holds a short `code:` string (pool number + position per hitter) that `daily.html` decodes when you open a leaderboard entry. After changing the script, redeploy it as a new version of the existing deployment so the URL stays the same.
 
 Add `?dev=1` to the address to replay with a fresh random draft (dev runs are not posted).

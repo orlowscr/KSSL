@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/kssl.css?v=1797451218">
-<script src="assets/theme.js?v=1797451218"></script>
+<link rel="stylesheet" href="assets/kssl.css?v=1797453345">
+<script src="assets/theme.js?v=1797453345"></script>
 </head>
 <body>
 <header class="mast"><div class="wrap">
@@ -863,6 +863,20 @@ function setSubmitMsg(text,cls){
   }
   m.className="lb-msg "+(cls||"");m.innerHTML=text;
 }
+// The sheet keeps at most 80 characters of a lineup, too few for nine names, so each
+// hitter is saved as three: pool number (2, base 36) + position number, in batting order.
+const packLineup=lu=>"code:"+lu.order.slice(0,9).map(n=>POOL.findIndex(p=>p.name===n).toString(36).padStart(2,"0")+POS.indexOf(lu.pos[n])).join("");
+// -> [{n,p}] in batting order. Entries from before the code format hold names, cut off partway.
+function unpackLineup(t){
+  t=String(t||"");
+  const code=/^code:((?:[0-9a-z]{2}[0-8]){9})$/.exec(t);
+  if(code) return code[1].match(/.{3}/g).map(c=>({n:(POOL[parseInt(c.slice(0,2),36)]||{name:"Unknown player"}).name,p:POS[+c[2]]}));
+  return [...t.matchAll(/([^,(]+) \((P|C|1B|2B|3B|SS|LF|CF|RF)\)/g)].map(m=>({n:m[1].trim(),p:m[2]}));
+}
+function lbTeam(e){
+  const lu=unpackLineup(e.lineup);
+  return `<h4>${esc(e.team)}</h4>`+(lu.length?`<ol class="lb-lu">${lu.map((x,k)=>`<li><span class="n">${k+1}</span><span class="nm">${esc(x.n)}${x.n===e.captain?' <span class="tag t-cap">Captain</span>':""}</span><span class="ps">${x.p}</span></li>`).join("")}</ol>${lu.length<9?`<p class="note">Only the first ${lu.length} hitters were saved for this entry. New entries show all nine.</p>`:""}`:`<p class="note">No lineup was saved for this entry.</p>`);
+}
 async function submitResult(){
   if(DEV||S.submitted||!S.manager||!S.result) return;
   const R=S.result,me=S.teams[MY_SLOT],lu=R.lineups[MY_SLOT];
@@ -870,7 +884,7 @@ async function submitResult(){
   try{
     const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({
       kind:"daily",date:DATE,manager:S.manager,team:me.name,pick:MY_SLOT+1,captain:capOf(me.roster),
-      w:R.w,l:R.l,rd:R.rd,place:R.place,rank:R.rank,lineup:lu.order.slice(0,9).map(n=>`${n} (${lu.pos[n]})`).join(", ")})});
+      w:R.w,l:R.l,rd:R.rd,place:R.place,rank:R.rank,lineup:packLineup(lu)})});
     const j=await r.json();
     if(!j.ok) throw new Error(j.error||"Not saved");
     S.submitted=true;save();setSubmitMsg();renderLB(DATE);
@@ -891,12 +905,13 @@ async function renderLB(day){
     if(!Array.isArray(j.entries)) throw new Error("off");
     const rows=j.entries.sort((a,b)=>b.rank-a.rank||b.w-a.w||b.rd-a.rd||String(a.at).localeCompare(String(b.at)));
     const mine=S&&S.manager?S.manager.toLowerCase():"";
-    body=rows.length?`<div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Manager</th><th>Result</th><th class="num">W-L</th><th class="num">RD</th></tr></thead><tbody>${rows.map((e,i)=>`<tr class="${day===DATE&&e.manager.toLowerCase()===mine?"me":""}"><td><span class="seed">${i<3?["🥇","🥈","🥉"][i]:i+1}</span></td><td><b>${esc(e.manager)}</b><small>${esc(e.team)} · Pick #${e.pick} · ${esc(e.captain)}</small></td><td>${esc(e.finish)}</td><td class="num">${e.w}-${e.l}</td><td class="num">${e.rd>0?"+":""}${e.rd}</td></tr>`).join("")}</tbody></table></div>`
+    body=rows.length?`<div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Manager</th><th>Result</th><th class="num">W-L</th><th class="num">RD</th></tr></thead><tbody>${rows.map((e,i)=>`<tr class="lb-r ${day===DATE&&e.manager.toLowerCase()===mine?"me":""}"><td><span class="seed">${i<3?["🥇","🥈","🥉"][i]:i+1}</span></td><td><button type="button" class="lb-b" aria-expanded="false">${esc(e.manager)}<i class="ic ic-down"></i></button><small>${esc(e.team)} · Pick #${e.pick} · ${esc(e.captain)}</small></td><td>${esc(e.finish)}</td><td class="num">${e.w}-${e.l}</td><td class="num">${e.rd>0?"+":""}${e.rd}</td></tr><tr class="lb-d" hidden><td colspan="5">${lbTeam(e)}</td></tr>`).join("")}</tbody></table></div><p class="note">Tap a manager to see their team and lineup.</p>`
       :`<div class="empty">Nobody has finished ${day===DATE?"today's":"that day's"} draft yet. Be the first!</div>`;
   }catch(e){
     body=`<div class="empty">The leaderboard isn't available right now.</div>`;
   }
-  boxes.forEach(b=>{b.innerHTML=head+body;b.querySelector(".lbDay").onchange=ev=>renderLB(ev.target.value)});
+  boxes.forEach(b=>{b.innerHTML=head+body;b.querySelector(".lbDay").onchange=ev=>renderLB(ev.target.value);
+    b.querySelectorAll(".lb-r").forEach(r=>r.onclick=()=>{const t=r.nextElementSibling;t.hidden=!t.hidden;r.classList.toggle("open",!t.hidden);r.querySelector(".lb-b").setAttribute("aria-expanded",String(!t.hidden))})});
 }
 
 /* =================================================================
